@@ -11,6 +11,11 @@
     "lint": "eslint src tests targets --max-warnings 0",
     "test": "vitest run",
     "test:sandbox": "npm run build && vitest run --config vitest.sandbox.config.js",
+    "night": "node dist/crew/cli.js night",
+    "night:status": "node dist/crew/cli.js status",
+    "night:verify": "node dist/crew/cli.js verify",
+    "night:report": "node dist/crew/cli.js report",
+    "demo:plug": "vitest run tests/integration/plug.test.ts",
     "rehearse": "node dist/cli.js",
     "coverage:all": "npm run build && vitest run --config vitest.all.config.js --coverage --coverage.reporter=text --coverage.reporter=lcov",
     "coverage": "npm test -- --coverage --coverage.reporter=text --coverage.reporter=lcov"
