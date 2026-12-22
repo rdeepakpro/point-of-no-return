@@ -13,7 +13,10 @@ export function unsupported(code: string) {
 
 export function databaseQuery(db: PGlite): Execute {
   return async ({ sql, parameters }) => {
-    const results = parameters.length ? [await db.query<Row>(sql, parameters)] : await db.exec(sql);
+    const results = parameters.length ? [await db.query<Row>(sql, parameters, {
+      // The worker already encoded bytea as PostgreSQL hex input (OID 17).
+      serializers: { 17: String },
+    })] : await db.exec(sql);
     // pg returns an array of Results for a batch: TypeORM reads its (absent) .rows.
     const [result] = results;
     if (!result || results.length !== 1) return undefined;

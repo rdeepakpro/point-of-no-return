@@ -43,7 +43,10 @@ it('rejects invalid ranges, missing options and existing output without starting
   const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
   try {
     const base = ['--migrations', directory, '--out', 'package.json'];
-    for (const args of [[], ['--bogus'], base, [...base, '--to', '1'],
+    const manifest = ['--manifest', 'tests/fixtures/ordered/manifest.json', '--out', 'package.json'];
+    for (const args of [[], ['--bogus'], base, [...base, '--to', '1'], [...base, '--root', '.'],
+      [...manifest, '--migrations', directory], [...manifest, '--from', '2'],
+      [...manifest, '--from', 'Check2', '--to', 'Start2'],
       [...base, '--from', '1700000000002', '--to', '1700000000001']]) {
       expect(await cli(args)).toBe(2);
     }
@@ -67,6 +70,12 @@ it('distinguishes unsupported, genuine down SQLSTATEs and inconclusive observati
   }
   expect(verdict({ ...base, failure: { phase: 'down', message: 'timeout' } })).toBe('UNTESTED');
   expect(verdict({ ...base, failure: { phase: 'down', sqlstate: '42P01', message: 'absent' } })).toBe('BROKEN');
+  const crash = { ...base, verdict: 'BROKEN' as const, durationMs: 1, failure: failure('down', new Error('crash')) };
+  expect(aggregate('UNTESTED', crash)).toBe('BROKEN');
+  expect(aggregate(crash, 'UNTESTED')).toBe('BROKEN');
+  expect(aggregate('BROKEN', 'UNTESTED')).toBe('UNTESTED');
+  expect(aggregate('DRIFT', 'SAFE')).toBe('DRIFT');
+  expect(aggregate('DRIFT', 'LOSSY')).toBe('LOSSY');
   expect(aggregate('SAFE', 'LOSSY')).toBe('LOSSY');
   expect(aggregate('SAFE', 'UNTESTED')).toBe('UNTESTED');
 });

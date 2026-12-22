@@ -1,10 +1,28 @@
 {
+  "setup": "setup.sql",
+  "sources": {
+    "./background/1871000000000-ReshapeFlowRunListIndexesForBarrierChildren": "packages/server/api/src/app/database/migration/postgres/background/1871000000000-ReshapeFlowRunListIndexesForBarrierChildren.ts",
+    "./background/1874000000000-BackfillPieceTranslation": "packages/server/api/src/app/database/migration/postgres/background/1874000000000-BackfillPieceTranslation.ts"
+  },
   "imports": {
+    "./shims.js": "./shims.ts",
+    "../../../helper/encryption": "./encryption.ts",
+    "zod": "./zod.ts",
+    "semver": "./unsupported.ts",
+    "dayjs": "./default.ts",
+    "crypto": "./crypto.ts",
+    "decompress": "./default.ts",
+    "@activepieces/pieces-framework": "./pieces-framework.ts",
+    "../../migration-helpers": "./migration-helpers.ts",
+    "../../../migration-helpers": "./migration-helpers.ts",
+    "../../background-migration-runner": "./background-migration-runner.ts",
+    "../../sqlite-connection": "./sqlite-connection.ts",
+    "../sqlite/1754477404726-AddTriggerSqlite": "./schedules.ts",
     "../../../helper/system/system": "./shims.ts",
     "../../../helper/system/system-props": "./shims.ts",
     "../../database-common": "./shims.ts",
     "../../database-type": "./shims.ts",
-    "@activepieces/shared": "./shims.ts",
-    "@activepieces/core-utils": "./shims.ts"
+    "@activepieces/shared": "./shared.ts",
+    "@activepieces/core-utils": "./core-utils.ts"
   }
 }

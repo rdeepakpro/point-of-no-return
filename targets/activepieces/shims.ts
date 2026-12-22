@@ -25,7 +25,7 @@ export const system = strict('system', {
     switch (setting) {
       case AppSystemProp.DB_TYPE: return DatabaseType.PGLITE;
       case AppSystemProp.EDITION: return ApEdition.COMMUNITY;
-      case AppSystemProp.ENVIRONMENT: return ApEnvironment.PRODUCTION;
+      case AppSystemProp.ENVIRONMENT: return ApEnvironment.TESTING;
       default: return missing(`system.get(${String(setting)})`);
     }
   },
@@ -61,8 +61,55 @@ function unavailable(name: string) {
   });
 }
 
-export const TemplateStatus = unavailable('TemplateStatus');
-export const RoleType = unavailable('RoleType');
-export const AIProviderName = unavailable('AIProviderName');
-export const flowStructureUtil = unavailable('flowStructureUtil');
-export const encryption = unavailable('encryption');
+export const TemplateStatus = strict('TemplateStatus', { PUBLISHED: 'PUBLISHED', ARCHIVED: 'ARCHIVED' });
+export const RoleType = strict('RoleType', { DEFAULT: 'DEFAULT', CUSTOM: 'CUSTOM' });
+export const AIProviderName = strict('AIProviderName', { ACTIVEPIECES: 'activepieces' });
+export const flowStructureUtil = new Proxy(() => missing('flowStructureUtil'), {
+  get: (_, key) => () => missing(`flowStructureUtil.${String(key)}`),
+});
+export const ActionBase = unavailable('ActionBase');
+export const tryCatch = () => missing('tryCatch');
+export const sanitizeObjectForPostgresql = () => missing('sanitizeObjectForPostgresql');
+export function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export const encryptUtils = strict('encryptUtils', {
+  encryptObject: (value: unknown) => ({ rehearsalPlaintext: value }),
+  decryptObject(value: unknown) {
+    if (!isObject(value) || !Object.hasOwn(value, 'rehearsalPlaintext')) missing('decryptObject of external data');
+    return value.rehearsalPlaintext;
+  },
+});
+
+interface Runner { query(sql: string): Promise<unknown> }
+interface IndexOptions {
+  queryRunner: Runner;
+  name: string;
+  table: string;
+  columns: string;
+  unique?: boolean;
+  where?: string;
+}
+const quote = (id: string) => `"${id.replaceAll('"', '""')}"`;
+export const BACKGROUND_MIGRATIONS_TABLE = 'background_migrations';
+export const migrationHelpers = strict('migrationHelpers', {
+  withBackgroundMigrationLock<T>({ fn }: { fn: () => T }) { return fn(); },
+  async createIndexConcurrently({ queryRunner, table, name, columns, unique, where }: IndexOptions) {
+    await queryRunner.query(`CREATE ${unique ? 'UNIQUE ' : ''}INDEX IF NOT EXISTS ${quote(name)} ` +
+      `ON ${quote(table)} (${columns})${where ? ` WHERE ${where}` : ''}`);
+  },
+  async dropIndexConcurrently({ queryRunner, name }: Pick<IndexOptions, 'queryRunner' | 'name'>) {
+    await queryRunner.query(`DROP INDEX IF EXISTS ${quote(name)}`);
+  },
+});
+
+// Chaining only describes a schema. Never use it to validate or transform data.
+function schema(): object {
+  return new Proxy(() => schema(), {
+    get: (_, key) => /parse|decode|encode|validate/i.test(String(key))
+      ? () => missing(`zod.${String(key)}`) : schema(),
+  });
+}
+export const z = schema();
+export const DateOrString = schema();

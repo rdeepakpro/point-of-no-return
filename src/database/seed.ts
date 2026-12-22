@@ -8,6 +8,7 @@ function value(column: Column, ordinal: number) {
   const { type, label } = column;
   if (label !== null) return label;
   if (type.endsWith('[]')) return '{}';
+  if (type === 'bytea') return `\\x${Buffer.from(`seed_${ordinal}`).toString('hex')}`;
   if (type === 'boolean') return 'true';
   if (type === 'uuid') return `01234567-89ab-4def-8123-${String(ordinal).padStart(12, '0')}`;
   if (/^(smallint|integer|bigint|real|double precision|money)/.test(type)) return String(100 + ordinal);
@@ -22,19 +23,23 @@ function value(column: Column, ordinal: number) {
 }
 
 async function foreignValues(db: PGlite, table: Table) {
-  const result = new Map<string, string>();
+  const result = new Map<string, string | null>();
   for (const fk of table.references) {
     const names = fk.remote.map(quote);
     const cells = names.map(name => `${name}::text`);
     const sql = `SELECT ARRAY[${cells.join(',')}] AS vals FROM ${fk.parent}
       WHERE ${names.map(name => `${name} IS NOT NULL`).join(' AND ')} ORDER BY 1 LIMIT 1`;
     const [row] = (await db.query<{ vals: string[] }>(sql)).rows;
+    if (!row) {
+      // MATCH SIMPLE only needs one null component. PostgreSQL checks stricter constraints.
+      const nullable = table.columns.filter(c => c.nullable && fk.local.includes(c.name));
+      if (!nullable.length) throw new Error(`Missing referenced row: ${fk.parent}`);
+      for (const column of nullable) result.set(column.name, null);
+      continue;
+    }
     fk.local.forEach((name, i) => {
-      const cell = row?.vals[i];
+      const cell = row.vals[i];
       if (cell !== undefined) result.set(name, cell);
-      else if (!table.columns.find(column => column.name === name)?.nullable) {
-        throw new Error(`Missing referenced row: ${fk.parent}`);
-      }
     });
   }
   return result;
@@ -45,11 +50,11 @@ async function insert(db: PGlite, table: Table, minimal: boolean) {
   const columns = table.columns.filter(c => !c.generated && !c.identity &&
     (keys.has(c.name) || (/\b(now|current_timestamp|current_date|clock_timestamp|gen_random_uuid|uuid_generate_v4|random)\b/i.test(c.expression ?? '')) ||
       (c.expression === null && (!minimal || !c.nullable))));
-  const params = columns.map((c, i) => keys.get(c.name) ?? value(c, i + 1));
+  const params = columns.map((c, i) => keys.has(c.name) ? keys.get(c.name) : value(c, i + 1));
   const names = columns.map(c => quote(c.name));
   const args = params.map((_, i) => `$${String(i + 1)}`);
   const values = names.length ? `(${names.join(',')}) VALUES (${args.join(',')})` : 'DEFAULT VALUES';
-  const result = await db.query(`INSERT INTO ${table.name} ${values} RETURNING 1`, params);
+  const result = await db.query(`INSERT INTO ${table.name} ${values} RETURNING 1`, params, { serializers: { 17: String } });
   if (!result.rows.length) throw new Error('Insert produced no row');
   await db.exec('SET CONSTRAINTS ALL IMMEDIATE');
 }
@@ -86,15 +91,21 @@ async function emptyTables(db: PGlite, tables: Table[]) {
 // Called inside a transaction, including a short preparation transaction on copies.
 export async function seed(db: PGlite, tables: Table[]) {
   const pending = await emptyTables(db, tables);
-  const failures: Unseeded[] = [];
   while (pending.size) {
-    const ready = [...pending.values()].filter(t => !t.references.some(f => pending.has(f.parent)));
-    const batch = ready.length ? ready : [...pending.values()];
-    for (const table of batch) {
-      const failure = await attempt(db, table);
-      if (failure) failures.push(failure);
-      pending.delete(table.name);
+    const failures: Unseeded[] = [];
+    const count = pending.size;
+    // Exhaust dependency order before breaking a cycle with nullable references.
+    const remaining = new Map(pending);
+    while (remaining.size) {
+      const ready = [...remaining.values()].filter(t => !t.references.some(f => remaining.has(f.parent)));
+      for (const table of ready.length ? ready : [...remaining.values()]) {
+        remaining.delete(table.name);
+        const failure = await attempt(db, table);
+        if (failure) failures.push(failure);
+        else pending.delete(table.name);
+      }
     }
+    if (pending.size === count) return failures;
   }
-  return failures;
+  return [];
 }

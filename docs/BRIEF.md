@@ -24,8 +24,9 @@ Verdicts:
 | Verdict | Meaning |
 |---|---|
 | `SAFE` | Schema and data both return exactly |
-| `BROKEN` | `down` throws, or the schema differs |
-| `LOSSY` | Schema returns, but some original values do not |
+| `BROKEN` | `down` fails, or a table, column or enum value is missing, extra or differently typed |
+| `LOSSY` | Rows differ without structural breakage, even if schema details also drift |
+| `DRIFT` | Rows and structure return but other schema details differ (defaults, nullability, constraints or indexes) |
 | `POINT_OF_NO_RETURN` | `up` destroys data; no `down` can restore it. Needs a human |
 | `UNTESTED` | The rehearsal could not run it. Always reported, never counted as safe |
 

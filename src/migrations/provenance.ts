@@ -15,14 +15,22 @@ function literal(expression: ts.Expression | undefined): unknown {
   return { expression: expression.getText() };
 }
 
+async function declaration(file: string) {
+  const text = await readFile(await sourceFile(file), 'utf8');
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const classes = source.statements.filter(ts.isClassDeclaration).filter(node =>
+    node.members.some(m => ts.isMethodDeclaration(m) && m.name.getText() === 'up'));
+  return classes.length === 1 ? classes[0] : undefined;
+}
+
+export async function className(file: string) {
+  return (await declaration(file))?.name?.text;
+}
+
 export async function declarations(file: string): Promise<Partial<Metadata> | null> {
   try {
-    const text = await readFile(await sourceFile(file), 'utf8');
-    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-    const classes = source.statements.filter(ts.isClassDeclaration).filter(node =>
-      node.members.some(m => ts.isMethodDeclaration(m) && m.name.getText() === 'up'));
-    const [migration] = classes;
-    if (!migration || classes.length !== 1) return null;
+    const migration = await declaration(file);
+    if (!migration) return null;
     const meta: Partial<Metadata> = {};
     for (const member of migration.members) {
       if (!ts.isPropertyDeclaration(member)) continue;

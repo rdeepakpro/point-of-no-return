@@ -42,10 +42,10 @@ const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS
     WHERE conrelid=c.oid ORDER BY conname) AS constraints,
   ARRAY(SELECT pg_get_indexdef(indexrelid) FROM pg_index WHERE indrelid=c.oid ORDER BY 1) AS indexes
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-  WHERE c.relkind IN ('r','p') AND ${userSchema} ORDER BY 1`;
+  WHERE c.relkind IN ('r','p') AND ${userSchema} AND c.oid <> $1::oid ORDER BY 1`;
 
-export async function catalog(db: PGlite) {
-  return (await db.query<Table>(tables)).rows;
+export async function catalog(db: PGlite, excludedOid = 0) {
+  return (await db.query<Table>(tables, [excludedOid])).rows;
 }
 
 export interface Snapshot {
@@ -60,8 +60,8 @@ function rowQuery(table: Table, index: number) {
   return `SELECT ${index} AS i, ARRAY[${cells.join(',')}]::text[]::text AS value FROM ONLY ${table.name}`;
 }
 
-// Compare serialized cells by UTF-16 code unit. Locale collation can tie distinct rows.
-function compareRows(left: string, right: string) {
+// Locale collation can tie distinct rows or enum labels.
+export function compareCodeUnits(left: string, right: string) {
   if (left === right) return 0;
   return left < right ? -1 : 1;
 }
@@ -92,6 +92,6 @@ export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapsho
       if (table) data.get(table.name)?.push(row.value);
     }
   }
-  for (const rows of data.values()) rows.sort(compareRows);
+  for (const rows of data.values()) rows.sort(compareCodeUnits);
   return { schema, data };
 }
