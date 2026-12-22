@@ -6,7 +6,7 @@ export type Query = { sql: string; parameters: Parameter[] };
 export type Raw = Row[] | [Row[], number] | undefined;
 export type Metadata = { transaction: boolean; breaking?: unknown; release?: unknown };
 export class MigrationError extends Error {}
-export type Request = Query | { start: Metadata } | { done: true; transaction: boolean } |
+export type Request = Query | { coverage: unknown } | { start: Metadata } | { done: true; transaction: boolean } |
   { error: string; migration?: boolean };
 export type Reply = { rows: Raw } | { batch: true } | { error: string };
 const limit = 1024 * 1024;
@@ -30,6 +30,10 @@ export function query(sql: unknown, parameters: unknown): Query {
 
 export function request(value: unknown): Request {
   if (!record(value)) throw new Error('Invalid worker message');
+  if ('coverage' in value) {
+    if (Object.keys(value).length !== 1) throw new Error('Invalid coverage message');
+    return { coverage: value.coverage };
+  }
   if (typeof value.error === 'string') return value.migration === true
     ? { error: value.error, migration: true } : { error: value.error };
   if (value.done === true && typeof value.transaction === 'boolean') {
@@ -54,6 +58,15 @@ export function reply(value: unknown): Raw {
     if (Array.isArray(value.rows) && value.rows.every(record)) return value.rows;
   }
   throw new Error('Invalid database response');
+}
+
+export function counters() {
+  const files = (globalThis as { __rehearsal__?: Record<string, Record<string, unknown>> }).__rehearsal__ ?? {};
+  for (const file of Object.values(files)) {
+    delete file.hash;
+    delete file._coverageSchema;
+  }
+  return files;
 }
 
 export function encode(message: Request | Reply): string {

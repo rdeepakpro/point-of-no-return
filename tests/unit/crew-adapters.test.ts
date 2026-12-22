@@ -54,9 +54,16 @@ it('targets only the fork and uses an exact-head merge', async () => {
 });
 it('reads Sonar status, exact SHA and unresolved findings', async () => {
   const query = sonar(config(), new AbortController().signal, url => {
+    if (typeof url === 'string' && url.endsWith(`/api/qualitygates/project_status?projectKey=${config().sonar.project}&pullRequest=7`)) {
+      return Promise.resolve(Response.json({ projectStatus: { conditions: [
+        { status: 'OK', metricKey: 'new_coverage' },
+        { status: 'ERROR', metricKey: 'new_duplicated_lines_density', comparator: 'GT', actualValue: '5', errorThreshold: '3' },
+      ] } }));
+    }
     if (typeof url === 'string' && url.includes('issues/search')) return Promise.resolve(Response.json({ issues: [{ line: 9, rule: 'lint', message: 'fix' }] }));
     return Promise.resolve(Response.json({ pullRequests: [{ key: '7', status: { qualityGateStatus: 'ERROR' }, commit: { sha: 'head' } }] }));
   });
-  expect(await query(7)).toEqual({ sha: 'head', status: 'ERROR', issues: 'lint line 9: fix' });
+  expect(await query(7)).toEqual({ sha: 'head', status: 'ERROR', issues: 'lint line 9: fix',
+    conditions: 'duplicated lines density on new code is 5%, needs at most 3%', coverageOnly: false });
   expect(await query(8)).toMatchObject({ status: 'PENDING', sha: '' });
 });

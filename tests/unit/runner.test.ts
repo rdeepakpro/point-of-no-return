@@ -27,14 +27,14 @@ class Peer extends EventEmitter {
   }
 }
 
-function simulate(action: (peer: Peer) => void, execute: Execute, deadline = 1000) {
+function simulate(action: (peer: Peer) => void, execute: Execute, deadline = 1000, collect?: (value: unknown) => void) {
   const start = vi.fn();
   const peer = new Peer();
   spawn.mockImplementationOnce(() => {
     setImmediate(() => action(peer));
     return peer;
   });
-  const result = runBundle('', 'down', 'unsandboxed', deadline, { execute, start });
+  const result = runBundle('', 'down', 'unsandboxed', deadline, { execute, start, collect });
   return { result, peer, start };
 }
 
@@ -63,6 +63,37 @@ it('retains trusted parent SQLSTATE instead of trusting a worker error string', 
   }, () => Promise.reject(error));
   await expect(result).rejects.toBe(error);
   expect(peer.signalCode).toBe('SIGKILL');
+});
+
+it('requires one coverage frame immediately before completion', async () => {
+  const coverage = '{"coverage":{"file":{}}}\n', done = '{"done":true,"transaction":true}\n';
+  const collect = vi.fn();
+  function send(text: string) {
+    return simulate(peer => { peer.stdout.write(text); peer.finish(0); }, () => Promise.resolve([]), 1000, collect).result;
+  }
+  for (const invalid of [done, coverage + coverage + done, coverage + done + coverage,
+    coverage + '{"start":{"transaction":true}}\n' + done, '{"coverage":{},"done":true}\n']) {
+    await expect(send(invalid)).rejects.toThrow(/coverage|completion/);
+  }
+  expect(collect).not.toHaveBeenCalled();
+  await expect(send(coverage + done)).resolves.toBe(true);
+  await expect(send(coverage + '{"error":"failed","migration":true}\n')).rejects.toThrow('failed');
+  expect(collect).toHaveBeenCalledTimes(2);
+  expect(collect).toHaveBeenCalledWith({ file: {} });
+});
+
+it('collects after a query error without replacing the trusted SQLSTATE', async () => {
+  const failure = Object.assign(new Error('missing'), { code: '42P01' });
+  const collect = vi.fn();
+  const { result } = simulate(peer => {
+    peer.stdin.once('data', () => {
+      peer.stdout.write('{"coverage":{}}\n{"error":"other"}\n');
+      peer.finish(0);
+    });
+    peer.stdout.write('{"sql":"DROP TABLE absent","parameters":[]}\n');
+  }, () => Promise.reject(failure), 1000, collect);
+  await expect(result).rejects.toBe(failure);
+  expect(collect).toHaveBeenCalledOnce();
 });
 
 it('handles timeout, truncation, launch errors and extra messages', async () => {

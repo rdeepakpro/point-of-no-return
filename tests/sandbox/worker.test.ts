@@ -1,6 +1,6 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { cli } from '../../src/cli.js';
@@ -18,6 +18,24 @@ it('runs a real CLI rehearsal using a profile shim and the declared copy method'
   } finally {
     await rm(dir, { recursive: true });
   }
+}, 60000);
+
+it('flushes real worker counters on both success and a midway down crash', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'worker-coverage-'));
+  try {
+    const out = join(dir, 'out'), coverage = join(dir, 'lcov.info');
+    await writeFile(join(dir, '1800000000001-Crash.ts'), `export class Crash {
+      async up(q: QueryRunner) { await q.query('SELECT 1'); }
+      async down(q: QueryRunner) {
+        await q.query('SELECT 2');
+        throw new Error('failed');
+        await q.query('SELECT 3');
+      }
+    }`);
+    expect(await cli(['--migrations', dir, '--out', out, '--coverage', coverage])).toBe(1);
+    expect(JSON.parse(await readFile(out, 'utf8')) as unknown).toMatchObject({ verdict: 'BROKEN' });
+    expect(await readFile(coverage, 'utf8')).toContain('DA:2,2\nDA:4,2\nDA:5,2\nDA:6,0\n');
+  } finally { await rm(dir, { recursive: true }); }
 }, 60000);
 
 it('carries worker provenance and trusted database evidence through the real CLI', async () => {

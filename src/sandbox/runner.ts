@@ -9,7 +9,7 @@ import type { Execute } from '../database/query-runner.js';
 import { bundleMigration } from '../migrations/load.js';
 import type { Direction } from './execute.js';
 import { launch, type Network } from './launch.js';
-import { encode, messages, MigrationError, reason, request, type Metadata } from './protocol.js';
+import { encode, messages, MigrationError, reason, request, type Metadata, type Query } from './protocol.js';
 
 const worker = fileURLToPath(new URL('../../dist/sandbox/worker.mjs', import.meta.url));
 
@@ -26,29 +26,66 @@ type Result = { network: Network } & (
 );
 
 interface Session {
+  collect?: ((value: unknown) => void) | undefined;
   execute: Execute;
   start: (meta: Metadata) => void;
+}
+
+async function* frames(child: ChildProcessWithoutNullStreams, collect: Session['collect']) {
+  let counters: unknown;
+  let ended = false;
+  for await (const value of messages(child.stdout)) {
+    if (ended) throw new Error('Unexpected message after completion');
+    const message = request(value);
+    if ('coverage' in message) {
+      if (!collect || counters !== undefined) throw new Error('Unexpected coverage message');
+      counters = message.coverage;
+      continue;
+    }
+    ended = 'error' in message || 'done' in message;
+    if (collect && ended && counters === undefined) throw new Error('Missing coverage message');
+    if (!ended && counters !== undefined) throw new Error('Expected terminal message after coverage');
+    yield message;
+  }
+  if (ended) collect?.(counters);
 }
 
 async function exchange(child: ChildProcessWithoutNullStreams, session: Session) {
   let transaction: boolean | undefined;
   let count = 0;
-  for await (const value of messages(child.stdout)) {
-    if (transaction !== undefined) throw new Error('Unexpected message after completion');
-    const message = request(value);
+  let failure: Error | undefined;
+  for await (const message of frames(child, session.collect)) {
     if ('error' in message) {
-      if (message.migration) throw new MigrationError(message.error);
-      throw new Error(message.error);
+      failure ??= message.migration ? new MigrationError(message.error) : new Error(message.error);
+      if (!session.collect) throw failure;
+      continue;
     }
-    if ('done' in message) transaction = message.transaction;
-    else if ('start' in message) session.start(message.start);
-    else {
-      if (++count > 10000) throw new Error('Query limit exceeded');
-      const rows = await session.execute(message);
-      child.stdin.write(encode(rows === undefined ? { batch: true } : { rows }));
+    if ('done' in message) {
+      transaction = message.transaction;
+      continue;
     }
+    if ('start' in message) {
+      session.start(message.start);
+      continue;
+    }
+    if (++count > 10000) throw new Error('Query limit exceeded');
+    if (failure) throw failure;
+    failure = await respond(child, session, message);
   }
+  if (failure) throw failure;
   return transaction;
+}
+
+async function respond(child: ChildProcessWithoutNullStreams, session: Session, query: Query) {
+  try {
+    const rows = await session.execute(query);
+    child.stdin.write(encode(rows === undefined ? { batch: true } : { rows }));
+  } catch (error) {
+    // Let the measured worker flush counters, but retain the parent's SQLSTATE.
+    if (!session.collect || !(error instanceof Error)) throw error;
+    child.stdin.write(encode({ error: 'Query failed' }));
+    return error;
+  }
 }
 
 async function supervise(child: ChildProcessWithoutNullStreams, session: Session, deadline: number) {
@@ -86,6 +123,7 @@ export async function runBundle(bundle: string, direction: Direction, network: N
     const file = join(await realpath(cwd), 'migration.mjs');
     await writeFile(file, bundle, { mode: 0o400 });
     const { command, args } = launch(worker, file, direction, network);
+    if (session.collect) args.push('--coverage');
     const child = spawn(command, args, { cwd, env: {}, stdio: 'pipe' });
     return await supervise(child, session, deadline);
   } finally {
