@@ -1,13 +1,47 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { seed } from '../../src/database/seed.js';
 import { catalog, snapshot } from '../../src/database/snapshot.js';
+import { discover } from '../../src/migrations/discover.js';
+import { bundleMigration } from '../../src/migrations/load.js';
+import { loadProfile } from '../../src/migrations/profile.js';
+import { executeMigration } from '../../src/sandbox/execute.js';
+import { migrationSource } from '../fixtures/activepieces.js';
 import { compare } from '../../src/rehearsal/compare.js';
 import { rehearse, type Step } from '../../src/rehearsal/trial.js';
 
 const db = new PGlite();
 beforeAll(async () => { await db.waitReady; }, 30000);
 afterAll(async () => { await db.close(); });
+
+it('bundles and rehearses our Activepieces profile fixture without a worker', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'profile-'));
+  try {
+    await writeFile(join(directory, '1900000000001-ProfileProbe.ts'), migrationSource);
+    const migrations = await discover(directory);
+    const [migration] = migrations;
+    if (!migration) throw new Error('Missing profile fixture');
+    const profile = await loadProfile('targets/activepieces/profile.json', migrations);
+    expect(profile.skip.size).toBe(0);
+    const code = await bundleMigration(migration.file, [], profile.imports);
+    // Only our own fixed fixture and shims are trusted for in-process execution.
+    const url = `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
+    for (const seeded of [true, false]) {
+      const step: Step = { migration, copy: false, execute: async (_, direction, query, start) => {
+        const fixture: unknown = await import(`${url}#${seeded}-${direction}`);
+        await executeMigration(fixture, direction, query, start);
+      } };
+      expect(await rehearse(db, step, seeded)).toMatchObject({ verdict: 'SAFE', method: 'transaction',
+        up: { data: [{ name: 'public.probe', afterCount: 2, after: '{ce,000000000000000000001}' }] },
+        down: { data: [], schema: [] } });
+    }
+  } finally {
+    await rm(directory, { recursive: true });
+  }
+});
 
 it('seeds composite references, generated columns, defaults, enums and typed values reproducibly', async () => {
   await db.exec(`CREATE TYPE mood AS ENUM ('happy', 'calm');
@@ -60,6 +94,19 @@ it('compares unordered multisets without rounding, collapsing nulls or losing sc
   }
   await db.exec(`ALTER TYPE level ADD VALUE 'c'; ALTER TABLE facts ADD CHECK (v>0)`);
   expect(compare(before, await snapshot(db)).schema.map(diff => diff.name)).toEqual(['enum public.level', 'public.facts']);
+});
+
+it('orders distinct Unicode spellings exactly, regardless of insertion order', async () => {
+  await db.exec(`CREATE TABLE spellings (v text);
+    INSERT INTO spellings VALUES ('é'), ('e\u0301'), ('Z'), ('a'), ('é')`);
+  try {
+    const expected = ['{Z}', '{a}', '{e\u0301}', '{é}', '{é}'];
+    expect((await snapshot(db)).data.get('public.spellings')).toEqual(expected);
+    await db.exec(`DELETE FROM spellings WHERE v='é'; INSERT INTO spellings VALUES ('é'), ('é')`);
+    expect((await snapshot(db)).data.get('public.spellings')).toEqual(expected);
+  } finally {
+    await db.exec('DROP TABLE spellings');
+  }
 });
 
 it('detects self-managed transaction batches before they can commit to the history', async () => {

@@ -1,0 +1,10 @@
+{
+  "imports": {
+    "../../../helper/system/system": "./shims.ts",
+    "../../../helper/system/system-props": "./shims.ts",
+    "../../database-common": "./shims.ts",
+    "../../database-type": "./shims.ts",
+    "@activepieces/shared": "./shims.ts",
+    "@activepieces/core-utils": "./shims.ts"
+  }
+}
