@@ -8,8 +8,8 @@ export interface Run {
 }
 
 export const colors: Record<Look, string> = {
-  SAFE: '#8f9a8c', BROKEN: '#c23a2e', LOSSY: '#e08a7c', DRIFT: '#7fb0c4', UNTESTED: '#8a6a45',
-  POINT_OF_NO_RETURN: '#ffffff', full: '#e3a748', partial: '#e3a748',
+  SAFE: '#ffffff', BROKEN: '#f0301d', LOSSY: '#ff9d8b', DRIFT: '#1a1a1a', UNTESTED: '#7f9fca',
+  POINT_OF_NO_RETURN: '#000000', full: '#ffb21e', partial: '#ffb21e',
 };
 export const meaning: Record<Look, [string, string]> = {
   SAFE: ['Solid', 'The rollback ran and put everything back.'],

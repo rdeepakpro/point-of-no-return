@@ -3,12 +3,22 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { Look } from './run.js';
 
-/** One full turn of the well. Only the turns near the camera are drawn: the rest is lost in the dark. */
+/** One full turn of the well. Only the turns near the camera are drawn: the rest is lost in the haze. */
 const turn = 48;
 const tread = 0.3, rise = 0.17, flight = 12, half = 3.4, inner = 1.8;
 const models: Record<Look, string> = {
   SAFE: 'step_safe', DRIFT: 'step_safe', BROKEN: 'step_broken', LOSSY: 'step_lossy', UNTESTED: 'step_untested',
   POINT_OF_NO_RETURN: 'step_safe', full: 'step_full', partial: 'step_partial',
+};
+/** Sound steps are white. Colour is kept for what went wrong and what was put right. */
+const tints: Record<string, Record<string, string>> = {
+  step_safe: { terrazzo: '#f7faff', iron: '#b9cdea' },
+  step_broken: { terrazzo: '#ff4d3a', aggregate: '#e23a29', steel: '#c22a1c' },
+  step_lossy: { terrazzo: '#ffc2b4', aggregate: '#ff7f69', steel: '#e0503c', iron: '#ee9a88' },
+  step_untested: { formwork: '#a9c1e2' },
+  step_full: { terrazzo: '#f7faff', aggregate: '#d5e2f4', brass: '#ffb21e', iron: '#c98200' },
+  step_partial: { terrazzo: '#f7faff', aggregate: '#d5e2f4', brass: '#ffb21e' },
+  door: { 'door-paint': '#1070f8', iron: '#ffffff', brass: '#ffb21e' },
 };
 const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
 const up = new THREE.Vector3(0, 1, 0);
@@ -22,61 +32,48 @@ function place(i: number, look: Look = 'SAFE') {
   return m;
 }
 
-function plaster(depth: number) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 512;
-  const g = canvas.getContext('2d');
-  if (!g) throw new Error('No canvas');
-  g.fillStyle = '#d8cfb9';
-  g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 2600; i++) {
-    const s = 1 + Math.random() * 26;
-    g.fillStyle = `rgba(${Math.random() < 0.5 ? '90,80,60' : '255,250,235'},${Math.random() * 0.035})`;
-    g.fillRect(Math.random() * 512, Math.random() * 512, s, s * (0.4 + Math.random() * 2.4));
-  }
-  const t = new THREE.CanvasTexture(canvas);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(2, depth / 3.4);
-  return t;
-}
-
-/** The painted band that follows every flight, as in an old public stairwell. */
-function dado(count: number) {
-  const points: number[] = [], normals: number[] = [];
-  const quad = (a: number[], b: number[], c: number[], d: number[], n: THREE.Vector3) => {
-    for (const p of [a, b, c, a, c, d]) points.push(...p);
-    for (let i = 0; i < 6; i++) normals.push(n.x, n.y, n.z);
-  };
-  const flights = Math.ceil(count / flight), high = 1.15, low = 0.32, x = -half + 0.006;
+/** The beam that carries the outer end of every step, all the way down. */
+function stringer(count: number) {
+  const points: number[] = [], thick = 0.14, high = 0.05, low = 0.42;
+  const flights = Math.ceil(count / flight), far = half + thick;
   for (let f = 0; f < flights; f++) {
-    const turn = new THREE.Matrix4().makeRotationY(f * Math.PI / 2);
-    const p = (y: number, z: number) => new THREE.Vector3(x, y, z).applyMatrix4(turn).toArray();
+    const m = new THREE.Matrix4().makeRotationY(f * Math.PI / 2);
     const y0 = -f * flight * rise, y1 = y0 - flight * rise;
-    const n = new THREE.Vector3(1, 0, 0).applyMatrix4(turn);
-    quad(p(y0 - low, -inner), p(y1 - low, inner), p(y1 + high, inner), p(y0 + high, -inner), n);
-    quad(p(y0 - low, -half), p(y0 - low, -inner), p(y0 + high, -inner), p(y0 + high, -half), n);
-    quad(p(y1 - low, inner), p(y1 - low, half), p(y1 + high, half), p(y1 + high, inner), n);
+    // The line it follows: along the landing, down the flight, along the next landing.
+    const line: [number, number, number][] = [[y0, -half, -far], [y0, -inner, -inner], [y1, inner, inner], [y1, half, far]];
+    for (let i = 0; i < 3; i++) {
+      const a = line[i], b = line[i + 1];
+      if (!a || !b) continue;
+      const at = (l: [number, number, number], outside: boolean, top: boolean) =>
+        new THREE.Vector3(outside ? -far : -half, l[0] + (top ? high : -low), outside ? l[2] : l[1]).applyMatrix4(m).toArray();
+      const quad = (p: number[], q: number[], u: number[], v: number[]) => points.push(...p, ...q, ...u, ...p, ...u, ...v);
+      quad(at(a, true, true), at(a, true, false), at(b, true, false), at(b, true, true));
+      quad(at(a, false, true), at(b, false, true), at(b, false, false), at(a, false, false));
+      quad(at(a, false, true), at(a, true, true), at(b, true, true), at(b, false, true));
+      quad(at(a, false, false), at(b, false, false), at(b, true, false), at(a, true, false));
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  g.computeVertexNormals();
   return g;
 }
 
 export class Stairs {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(52, 1, 0.1, 120);
+  private readonly camera = new THREE.PerspectiveCamera(34, 1, 0.5, 160);
   private readonly sets = new Map<string, THREE.InstancedMesh[]>();
-  private readonly lamp = new THREE.Group();
-  private readonly glow = new THREE.PointLight('#ffcf96', 19, 15, 1.6);
+  private readonly sun = new THREE.DirectionalLight('#fffaf0', 2.9);
   private readonly falls = new Map<number, number>();
-  private readonly target = new THREE.Vector3();
   private readonly eye = new THREE.Vector3();
   private readonly look = new THREE.Vector3();
+  private readonly pin = new THREE.Vector3();
   private shown: (Look | undefined)[] = [];
-  private lampAt = 0;
+  private at = 0;
+  private angle = 0.6;
+  private away = 1;
+  private above = 0;
   private slow = 0;
   private readonly drawn = new THREE.Vector3(0, 99, 0);
   private readonly drawnLook = new THREE.Vector3();
@@ -87,10 +84,10 @@ export class Stairs {
   scanning = true;
 
   private constructor(private readonly canvas: HTMLCanvasElement, private readonly count: number) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -105,52 +102,44 @@ export class Stairs {
 
   private build(assets: THREE.Group) {
     const { scene, count } = this;
-    const depth = count * rise + 14;
-    scene.background = new THREE.Color('#0b1613');
-    scene.fog = new THREE.FogExp2('#0b1613', 0.062);
+    scene.fog = new THREE.FogExp2('#dcecff', 0.024);
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.16;
+    scene.environmentIntensity = 0.12;
     pmrem.dispose();
-    scene.add(new THREE.HemisphereLight('#cfe6d8', '#24261c', 0.6));
+    scene.add(new THREE.HemisphereLight('#e4efff', '#2f7df0', 0.95));
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.bias = -0.0008;
+    this.sun.shadow.normalBias = 0.03;
+    this.sun.shadow.radius = 3;
+    const box = this.sun.shadow.camera;
+    box.left = box.bottom = -8;
+    box.right = box.top = 8;
+    box.far = 34;
+    scene.add(this.sun, this.sun.target);
 
-    const wall = new THREE.MeshStandardMaterial({ map: plaster(depth), roughness: 0.95 });
-    const paint = new THREE.MeshStandardMaterial({ color: '#3f8f73', roughness: 0.4 });
-    for (let s = 0; s < 4; s++) {
-      const w = new THREE.Mesh(new THREE.PlaneGeometry(half * 2, depth), wall);
-      w.position.set(-half, -depth / 2 + 6, 0).applyAxisAngle(up, s * Math.PI / 2);
-      w.rotation.y = Math.PI / 2 + s * Math.PI / 2;
-      w.receiveShadow = true;
-      scene.add(w);
-    }
-    const band = new THREE.Mesh(dado(count), paint);
-    paint.side = THREE.DoubleSide;
-    band.receiveShadow = true;
-    scene.add(band);
-
+    const beam = new THREE.Mesh(stringer(count), new THREE.MeshStandardMaterial({ color: '#e9f1fc', roughness: 0.8, side: THREE.DoubleSide }));
+    beam.castShadow = beam.receiveShadow = true;
+    scene.add(beam);
     for (const name of new Set(Object.values(models))) this.sets.set(name, this.instances(assets, name, count));
     this.landings();
-    this.lights(assets);
-
-    const lamp = assets.getObjectByName('lamp');
-    if (lamp) this.lamp.add(lamp.clone());
-    this.glow.position.set(0, 0.42, 0);
-    this.glow.castShadow = true;
-    this.glow.shadow.mapSize.set(512, 512);
-    this.glow.shadow.bias = -0.004;
-    this.glow.shadow.normalBias = 0.03;
-    this.lamp.add(this.glow);
-    scene.add(this.lamp);
 
     const door = assets.getObjectByName('door')?.clone();
     if (door) {
-      // The way in, above the newest step. It opens forward only.
-      door.position.set(-half + 0.85, 0.17, -half + 0.12);
+      // The way in, above the newest step.
+      door.traverse(o => { if (o instanceof THREE.Mesh) { o.material = this.tint('door', o.material as THREE.Material); o.castShadow = true; } });
+      door.position.set(-half + 0.8, 0, -half + 0.12);
       scene.add(door);
     }
     this.show([]);
-    this.lampAt = 0;
-    this.pose(1);
+    this.at = this.focus = count - 1;
+    this.pose(1, 0);
+  }
+
+  private tint(model: string, from: THREE.Material) {
+    const color = tints[model]?.[from.name];
+    return color ? new THREE.MeshStandardMaterial({ color, roughness: from.name === 'brass' ? 0.38 : 0.75 }) : from;
   }
 
   private instances(assets: THREE.Group, name: string, count: number) {
@@ -158,8 +147,9 @@ export class Stairs {
     const turns = Math.ceil(count / turn);
     assets.getObjectByName(name)?.traverse(o => {
       if (!(o instanceof THREE.Mesh)) return;
+      const material = this.tint(name, o.material as THREE.Material);
       for (let t = 0; t < turns; t++) {
-        const mesh = new THREE.InstancedMesh(o.geometry as THREE.BufferGeometry, o.material as THREE.Material, turn);
+        const mesh = new THREE.InstancedMesh(o.geometry as THREE.BufferGeometry, material, turn);
         for (let i = 0; i < turn; i++) mesh.setMatrixAt(i, hidden);
         mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, -(t + 0.5) * turn * rise, 0), 7);
         mesh.castShadow = mesh.receiveShadow = true;
@@ -173,26 +163,15 @@ export class Stairs {
 
   private landings() {
     const flights = Math.ceil(this.count / flight) + 1, size = half - inner;
-    const stone = new THREE.MeshStandardMaterial({ color: '#cfc6b0', roughness: 0.7 });
+    const stone = new THREE.MeshStandardMaterial({ color: '#f7faff', roughness: 0.8 });
     const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, rise, size), stone, flights);
     for (let f = 0; f < flights; f++) {
       // The corner before flight f, level with its first step.
       mesh.setMatrixAt(f, new THREE.Matrix4().makeRotationY(f * Math.PI / 2)
-        .multiply(new THREE.Matrix4().makeTranslation(-half + size / 2, -f * flight * rise + rise / 2, -inner - size / 2)));
+        .multiply(new THREE.Matrix4().makeTranslation(-half + size / 2, -f * flight * rise - rise / 2, -inner - size / 2)));
     }
     mesh.castShadow = mesh.receiveShadow = true;
     this.scene.add(mesh);
-  }
-
-  private lights(assets: THREE.Group) {
-    const source = assets.getObjectByName('bulkhead');
-    if (!source) return;
-    for (let f = 1; f * flight < this.count; f += 3) {
-      const o = source.clone();
-      o.position.set(-half + 0.01, -(f * flight + 6) * rise + 2.05, 0).applyAxisAngle(up, f * Math.PI / 2);
-      o.rotation.y = f * Math.PI / 2 + Math.PI / 2;
-      this.scene.add(o);
-    }
   }
 
   /** Draw exactly these steps. A step that has just turned to brass drops into place. */
@@ -224,26 +203,43 @@ export class Stairs {
     }
   }
 
-  private pose(ease: number) {
-    this.lampAt += (this.focus - this.lampAt) * ease;
-    const i = Math.min(this.count - 1, Math.max(0, this.lampAt));
-    const angle = Math.floor(i / flight) * Math.PI / 2;
-    const along = -inner + (i % flight + 0.5) * tread;
-    this.target.set(-half + 0.42, -i * rise, along).applyAxisAngle(up, angle);
-    this.lamp.position.lerp(this.target, Math.min(1, ease * 2.4));
-    const middle = new THREE.Vector3(-half + 0.9, -i * rise - 0.15, along).applyAxisAngle(up, angle);
-    const eye = this.scanning ? new THREE.Vector3(1.3, -i * rise + 5.2, along * 0.3 + 1).applyAxisAngle(up, angle)
-      : new THREE.Vector3(0.75, -i * rise + 1.75, along * 0.5 + 1.15).applyAxisAngle(up, angle);
-    if (this.overview) {
-      eye.set(0.5, 3.6, 0.5);
-      middle.set(-0.35, -30, -0.35);
+  private pose(ease: number, dt: number) {
+    this.at += (this.focus - this.at) * ease;
+    const i = Math.min(this.count - 1, Math.max(0, this.at));
+    const spot = (n: number) => new THREE.Vector3(-half + 0.8, -n * rise, -inner + (n % flight + 0.5) * tread)
+      .applyAxisAngle(up, Math.floor(n / flight) * Math.PI / 2);
+    this.pin.copy(spot(Math.round(this.focus)));
+
+    // Circle slowly while the whole flight is being walked; otherwise come round to the step in hand by the short way.
+    if (this.scanning) this.angle += dt * 0.22;
+    else {
+      const want = Math.PI - Math.floor(this.focus / flight) * Math.PI / 2 - 0.3;
+      this.angle += Math.atan2(Math.sin(want - this.angle), Math.cos(want - this.angle)) * ease;
     }
-    const at = Math.floor(-this.eye.y / rise / turn);
-    for (const set of this.sets.values()) for (const m of set) m.visible = Math.abs((m.userData.turn as number) - at - 0.8) < 2;
-    this.eye.lerp(eye, ease);
-    this.look.lerp(middle, ease);
+    this.away += ((this.scanning ? 1 : 0) - this.away) * ease;
+    this.above += ((this.overview ? 1 : 0) - this.above) * ease;
+    const narrow = this.camera.aspect < 0.8 ? 1.25 : 1;
+    const radius = (13.5 + this.away * 9) * narrow, high = (8 + this.away * 1.5) * narrow, y = -i * rise;
+    this.eye.set(Math.cos(this.angle) * radius, y + high, Math.sin(this.angle) * radius);
+    this.look.set(this.pin.x * 0.45 * (1 - this.away), y - 0.7, this.pin.z * 0.45 * (1 - this.away));
+    if (this.above > 0.001) {
+      const s = this.above * this.above * (3 - 2 * this.above);
+      this.eye.lerp(new THREE.Vector3(0.4, 17, 0.9), s);
+      this.look.lerp(new THREE.Vector3(0, -30, 0), s);
+    }
+    const middle = Math.floor(-(this.overview ? 0 : y) / rise / turn);
+    for (const set of this.sets.values()) for (const m of set) m.visible = Math.abs((m.userData.turn as number) - middle) < 5;
     this.camera.position.copy(this.eye);
     this.camera.lookAt(this.look);
+    const lit = this.overview ? 0 : y;
+    this.sun.target.position.set(0, lit - 1, 0);
+    this.sun.position.set(Math.cos(this.angle + 1.1) * 11, lit + 13, Math.sin(this.angle + 1.1) * 11);
+  }
+
+  /** Where the step in hand is on screen, in CSS pixels. */
+  anchor() {
+    const p = this.pin.clone().setY(this.pin.y + 0.3).project(this.camera);
+    return { x: (p.x + 1) / 2 * this.canvas.clientWidth, y: (1 - p.y) / 2 * this.canvas.clientHeight };
   }
 
   /** On a busy machine, give up sharpness before smoothness. */
@@ -264,17 +260,16 @@ export class Stairs {
       this.dirty = true;
       this.renderer.setSize(w, h, false);
       this.camera.aspect = w / h;
-      // The card and title sit on the left, so move the subject right on wide screens.
-      // On narrow ones the card is below it, so move the subject up.
-      this.camera.setViewOffset(w, h, w > 800 ? -w * 0.13 : 0, w > 800 ? 0 : h * 0.13, w, h);
+      // The title sits on the left, so move the subject right on wide screens and down on narrow ones.
+      this.camera.setViewOffset(w, h, w > 860 ? -w * 0.2 : 0, -h * 0.06, w, h);
       this.camera.updateProjectionMatrix();
     }
     this.settle(dt);
-    this.pose(still ? 1 : 1 - Math.exp(-dt * 2.3));
-    // Shadows change only when the lamp or a step moves.
-    if (this.falls.size || this.lit.distanceTo(this.lamp.position) > 0.02) {
+    this.pose(still ? 1 : 1 - Math.exp(-dt * 2.3), dt);
+    // Shadows change only when the sun or a step moves.
+    if (this.falls.size || this.lit.distanceTo(this.sun.position) > 0.05) {
       this.renderer.shadowMap.needsUpdate = true;
-      this.lit.copy(this.lamp.position);
+      this.lit.copy(this.sun.position);
       this.dirty = true;
     }
     // Draw nothing while nothing moves: this page may share a machine with a working crew.
