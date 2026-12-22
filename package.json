@@ -11,6 +11,11 @@
     "lint": "eslint src tests targets --max-warnings 0",
     "test": "vitest run",
     "test:sandbox": "npm run build && vitest run --config vitest.sandbox.config.js",
+    "night": "node dist/crew/cli.js night",
+    "night:status": "node dist/crew/cli.js status",
+    "night:verify": "node dist/crew/cli.js verify",
+    "night:report": "node dist/crew/cli.js report",
+    "demo:plug": "vitest run tests/integration/plug.test.ts",
     "rehearse": "node dist/cli.js",
     "coverage:all": "npm run build && vitest run --config vitest.all.config.js --coverage --coverage.reporter=text --coverage.reporter=lcov",
     "coverage": "npm test -- --coverage --coverage.reporter=text --coverage.reporter=lcov"
@@ -33,16 +38,19 @@
   "private": true,
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-model-provider-adapter": "1.9.0",
     "esbuild": "^0.28.2",
-    "typeorm": "^1.1.4"
+    "eslint": "^10.17.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "typeorm": "^1.1.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.17.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   }
 }

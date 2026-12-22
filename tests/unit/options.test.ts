@@ -70,7 +70,7 @@ it('distinguishes unsupported, genuine down SQLSTATEs and inconclusive observati
   }
   expect(verdict({ ...base, failure: { phase: 'down', message: 'timeout' } })).toBe('UNTESTED');
   expect(verdict({ ...base, failure: { phase: 'down', sqlstate: '42P01', message: 'absent' } })).toBe('BROKEN');
-  const crash = { ...base, verdict: 'BROKEN' as const, durationMs: 1, failure: failure('down', new Error('crash')) };
+  const crash = { ...base, recovery: { kind: 'none' as const, lost: [] }, verdict: 'BROKEN' as const, durationMs: 1, failure: failure('down', new Error('crash')) };
   expect(aggregate('UNTESTED', crash)).toBe('BROKEN');
   expect(aggregate(crash, 'UNTESTED')).toBe('BROKEN');
   expect(aggregate('BROKEN', 'UNTESTED')).toBe('UNTESTED');
@@ -82,8 +82,8 @@ it('distinguishes unsupported, genuine down SQLSTATEs and inconclusive observati
 
 it('separates explicit migration exceptions from unsupported APIs and records static metadata', async () => {
   class Fails {
-    static breaking = true;
-    static release = 3;
+    static readonly breaking = true;
+    static readonly release = 3;
     up() { throw new Error('Unsupported QueryRunner.method'); }
     down() { throw new Error('refuse rollback'); }
   }
@@ -115,7 +115,7 @@ it('writes each result before asking the producer for the next one', async () =>
   const dir = await mkdtemp(join(tmpdir(), 'empty-'));
   try {
     const path = join(dir, 'output');
-    const mode = { verdict: 'SAFE' as const, method: 'transaction' as const, durationMs: 1, unseeded: [] };
+    const mode = { recovery: { kind: 'full' as const, lost: [] }, verdict: 'SAFE' as const, method: 'transaction' as const, durationMs: 1, unseeded: [] };
     const row = { version: 1 as const, file: 'test', timestamp: 1, network: 'blocked' as const, metadata: null,
       assumptions: [], seeded: mode, empty: mode, verdict: mode.verdict, durationMs: 2 };
     async function* results() {

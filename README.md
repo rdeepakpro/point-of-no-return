@@ -2,9 +2,33 @@
 
 > You have a rollback plan. Has anyone ever run it?
 
-Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), with and without synthetic data. The longer-term goal is an [Omega](https://github.com/future-agi/omega) crew that asks [Tirion](https://tirioncode.com) to repair broken rollbacks and gates repairs on rehearsal and SonarQube.
+Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), with and without synthetic data. The [Omega](https://github.com/future-agi/omega) night crew asks [Tirion](https://tirioncode.com) to repair failing `down` methods on a fork. It never treats a successful SQL statement as proof that the data came back.
 
-**Status:** Fixture-stage rehearsal engine and JSONL CLI. No third-party corpus has been validated, no real rollback failures confirmed, and no repair agents or reporting UI are included. See the [brief](docs/BRIEF.md) and [plan](docs/PLAN.md).
+## Pull the plug — no accounts or keys
+
+With dependencies present and Node ≥22.18, run **`npm run demo:plug`**. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.
+
+## Night crew
+
+The [crew design](docs/CREW.md) takes precedence over the [brief](docs/BRIEF.md). The Rehearser scans the pinned Activepieces history in one ordered replay. Released BROKEN migrations go first, followed by other BROKEN, LOSSY and DRIFT, newest first in each tier. Surveyor diagnoses the source and synthetic evidence; Mender edits an isolated sparse worktree. Code checks a single changed file and compares all bytes outside the TypeScript `down` body. `check_diff` compares SonarJS recommended findings in memory with the TypeScript parser, excluding rules that need type information. New findings go back to the Mender. A SAFE candidate or a proven partial repair of a BROKEN migration can reach the Inspector. LOSSY and DRIFT must reach SAFE; an already partial LOSSY rollback gets a diagnosis but no edit. Diff, rehearsal, review and SonarQube share a budget of two returns. Landing polls between jobs, requires OK on the exact PR head, merges with a head match, then rehearses the merged revision. A late or stale gate leaves the PR open. A failed post-merge rehearsal is reported, not automatically reverted.
+
+### Running a real night
+
+Build first. Use a dedicated POSIX host with a working rehearsal isolation mechanism, `ps`, a configured Git author and fork credentials, `gh` authenticated for the fork, and a working Tirion login. The public SonarQube US project must already analyze PRs. Review `crew.config.json` before starting. The host must be able to resolve the brief's abbreviated pin `43b27a2` unambiguously. The run records the resolved full commit. The checkout lives in `.worktrees/<id>/`; leave it and `runs/<id>/` intact for recovery.
+
+```sh
+npm run build
+npm run night -- --run trial --limit 1 --dry-run
+npm run night:status
+npm run night:verify
+npm run night:report
+```
+
+`--dry-run` still clones, rehearses, uses model quota and creates local commits. It never pushes, opens or merges. For publication use a **different** ID without that flag. `--limit N` counts repair items, not prerequisite migrations. `--until <ISO time>` shortens the configured wall clock. Without a limit, idle time is spent polling upstream HEAD for new or changed migrations. Ctrl+C records an interruption. After a power loss or kill rerun the same command and ID; do not change the base or dry-run mode. The other commands default to the latest ID and also accept `-- --run <id>`.
+
+`runs/<id>/events.jsonl` is the synced source of truth. `night-shift.log` is the readable projection; `report.json` and `report.md` summarize facts, including incomplete and irreversible work. Clerk prose with unrecognized numbers is discarded. Verification checks sequence and SHA-256 linkage and reports gaps and the longest uninterrupted interval. A partial final line is archived in `torn.log` on recovery. This detects accidental damage or later edits, **not** a full rewrite or removal of a complete suffix. Keep private journals, checkpoints, worktrees and engine evidence confidential: they can contain source, model answers and synthetic row contents. Never supply production data or secrets.
+
+**Limits:** The first Activepieces trial observed a repaired crash with a row still missing. That is not proof of a successful landing; live publication and analysis must still be verified. The demo proves recovery against fakes, not distributed exactly-once delivery if a remote service loses or delays acknowledgements. A killed scan can replay its unfinished batch. Replaying prerequisites for one migration can take about a minute. Patrol uses the reviewed manifest plus discoverable timestamped migration classes; changes to registration order, removed files, imports or the target's application behavior may require a human profile update. The fork must contain the relevant upstream base before publication. Unseeded tables, unsupported operations and excluded registrations are not proof of safety. Model refusals, limits, exhausted retries and quarantine remain visible in the log. Token totals depend on Tirion's completion lines.
 
 ## Build and test
 
@@ -67,6 +91,14 @@ Before each history the engine creates `public.migrations` and records each succ
 
 Version 1 includes `name` in manifest mode, `file`, `timestamp`, `network`, `assumptions`, `metadata`, `seeded`, `empty`, aggregate `verdict` and `durationMs`. Presence of `metadata.breaking` or `metadata.release` reports a field and its value, never a verdict input. If no instance ran, the parent can report simple declarations without evaluation (complex initializers as expression text, unavailable metadata as `null`). Each mode records method, elapsed time, unseeded tables, available before→up and before→down differences, and failures with phase, message and SQLSTATE when available.
 
+Each mode also records `recovery.kind` and `recovery.lost` (table, optional columns and row count). These are separate from verdicts. The morning report counts verified merges separately:
+
+- **Full repair**: SAFE in both modes.
+- **Partial repair**: BROKEN becomes LOSSY. Both modes finish and the full snapshots prove that only dropped tables or columns lost data. Removed tables stay empty; removed columns contain nulls or their original literal default. Only a removed column's NOT NULL requirement may be relaxed. The report names the remaining loss; it never adds a partial repair to SAFE.
+- **No repair**: missing proof or a failed check cannot authorize publication. A failed post-merge check is reported separately.
+
+Rehearsal verdicts:
+
 - **SAFE**: observed schema and unordered row multisets return exactly in both modes.
 - **BROKEN**: genuine rollback failure or a missing, extra or differently typed table, column or enum value.
 - **LOSSY**: rows differ without a structural break. Evidence includes both schema and data differences, counts and the first mismatching sorted row. For unambiguous single-row changes, `restoredDefaults` identifies re-added columns whose changed value matches PostgreSQL’s recorded constant default.
@@ -85,7 +117,7 @@ The worker starts with an empty environment, a 128 MiB V8 old-space limit, a 30-
 ## Tools used
 
 - **Tirion** wrote the project.
-- **Claude Code** was used for research, the brief, repository setup and review.
+- **Claude Code** planned, reviewed and tested the project, and helped with research, the brief and repository setup.
 
 ## License
 

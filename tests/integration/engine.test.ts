@@ -101,8 +101,8 @@ it('produces identical evidence across named shards split inside a timestamp tie
   try {
     const all = await shard('all');
     expect(all).toMatchObject([
-      { name: 'Excluded1', verdict: 'UNTESTED', metadata: null },
-      { name: 'Start2', timestamp: 2, verdict: 'SAFE' },
+      { name: 'Excluded1', verdict: 'UNTESTED', metadata: null, seeded: { recovery: { kind: 'none' } } },
+      { name: 'Start2', timestamp: 2, verdict: 'SAFE', seeded: { recovery: { kind: 'full' } }, empty: { recovery: { kind: 'full' } } },
       { name: 'Skip2', verdict: 'UNTESTED' },
       { name: 'Check2', verdict: 'SAFE', assumptions: [{ name: 'Excluded1' }, { name: 'Skip2' }] },
       { name: 'Last3', verdict: 'DRIFT' },

@@ -9,3 +9,4 @@ coverage/
 !runs/**/*.log
 .worktrees/
 state/
+runs/*/private/
