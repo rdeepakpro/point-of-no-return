@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Point of No Return</title>
+<meta name="description" content="Every database rollback in Activepieces, rehearsed and drawn as a staircase. Replay the night an unattended crew repaired it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="well" aria-hidden="true"></canvas>
+  <div class="title">
+    <h1 id="headline">Going back is a staircase. Some of the steps are missing.</h1>
+    <p id="intro">Each step is one database change. To undo a release, you walk down.</p>
+  </div>
+  <aside class="card" id="card" aria-live="polite">
+    <p class="who" id="who"></p>
+    <h2 id="name"></h2>
+    <p id="what"></p>
+    <a id="link" hidden></a>
+  </aside>
+  <nav class="gauge" id="gauge" aria-label="All steps, newest at the top"></nav>
+  <div class="controls">
+    <button id="play" type="button">Pause</button>
+    <label for="time" class="sr">Time in the run</label>
+    <input id="time" type="range" min="0" max="1000" value="0">
+    <output id="clock" for="time"></output>
+    <button id="view" type="button" aria-pressed="false">Look down</button>
+  </div>
+</header>
+<main>
+  <section class="band key">
+    <h2>How to read the steps</h2>
+    <ul id="key"></ul>
+  </section>
+  <section class="band">
+    <h2 id="listTitle">Look up any step</h2>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <ol id="list"></ol>
+  </section>
+  <footer class="band"><p id="proof"></p></footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
