@@ -5,12 +5,14 @@ import { sourceFile } from './discover.js';
 
 // Resolve only against the caller's explicit list, never via a target's package
 // metadata, tsconfig, plugins or application entry point.
-function sources(entry: string, approved: Set<string>): Plugin {
+function sources(entry: string, approved: Set<string>, shims: ReadonlyMap<string, string>): Plugin {
   return {
     name: 'approved-sources',
     setup(builder) {
       builder.onResolve({ filter: /.*/ }, ({ kind, path, importer }) => {
         if (kind === 'entry-point') return { path: entry, namespace: 'source' };
+        const shim = shims.get(path);
+        if (shim) return { path: shim, namespace: 'source' };
         if (/^\.\.?\//.test(path)) {
           const base = resolve(dirname(importer), path);
           const candidates = [base, `${base}.ts`, base.replace(/\.js$/, '.ts'), resolve(base, 'index.ts')];
@@ -26,11 +28,14 @@ function sources(entry: string, approved: Set<string>): Plugin {
   };
 }
 
-export async function bundleMigration(file: string, dependencies: readonly string[] = []): Promise<string> {
+export async function bundleMigration(file: string, dependencies: readonly string[] = [],
+  imports: ReadonlyMap<string, string> = new Map()): Promise<string> {
   const entry = await sourceFile(file);
   const approved = new Set(await Promise.all(dependencies.map(sourceFile)));
+  const shims = new Map<string, string>();
+  for (const [name, path] of imports) shims.set(name, await sourceFile(path));
   const result = await build({
-    entryPoints: ['migration'], plugins: [sources(entry, approved)],
+    entryPoints: ['migration'], plugins: [sources(entry, approved, shims)],
     bundle: true, platform: 'neutral', format: 'esm', target: 'node22',
     tsconfigRaw: {}, write: false, logLevel: 'silent',
   });

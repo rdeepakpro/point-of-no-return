@@ -2,7 +2,7 @@ import type { QueryRunner } from 'typeorm';
 
 export class Unsupported {
   async up(runner: QueryRunner) {
-    await runner.hasTable('items');
+    await runner.getTable('items');
   }
 
   async down(runner: QueryRunner) {

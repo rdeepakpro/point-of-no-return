@@ -13,7 +13,12 @@ it('binds parameters and returns raw rows from the parent-owned database', async
     expect(await runner.query('SELECT * FROM items')).toEqual([{ label, active: false }]);
     await runner.query('DELETE FROM items WHERE label = $1', [label]);
     expect((await db.query('SELECT * FROM items')).rows).toEqual([]);
-    expect(() => { Reflect.get(runner, 'hasTable'); }).toThrow('Unsupported QueryRunner.hasTable');
+    expect(await runner.hasTable('items')).toBe(true);
+    expect(await runner.hasColumn('public.items', 'active')).toBe(true);
+    expect(await runner.hasColumn('items', 'missing')).toBe(false);
+    expect(await runner.query('SELECT 1; SELECT 2')).toBeUndefined();
+    expect(await runner.query('UPDATE items SET active=true')).toEqual([[], 0]);
+    expect(() => { Reflect.get(runner, 'getTable'); }).toThrow('Unsupported QueryRunner.getTable');
     expect(() => runner.query('SELECT 1', [], true)).toThrow('Unsupported QueryRunner.query options');
   } finally {
     await db.close();

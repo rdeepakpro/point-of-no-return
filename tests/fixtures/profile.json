@@ -1,0 +1,4 @@
+{
+  "imports": { "../helper.js": "./helper.ts" },
+  "skip": { "1800000000003": "Fixture omits index removal" }
+}

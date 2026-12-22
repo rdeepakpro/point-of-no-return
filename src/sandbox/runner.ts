@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PGlite } from '@electric-sql/pglite';
-import { databaseQuery } from '../database/pglite.js';
+import { databaseQuery, sqlstate, unsupported } from '../database/pglite.js';
 import type { Execute } from '../database/query-runner.js';
 import { bundleMigration } from '../migrations/load.js';
 import type { Direction } from './execute.js';
 import { launch, type Network } from './launch.js';
-import { encode, messages, reason, request, type Query } from './protocol.js';
+import { encode, messages, MigrationError, reason, request, type Metadata } from './protocol.js';
 
 const worker = fileURLToPath(new URL('../../dist/sandbox/worker.mjs', import.meta.url));
 
@@ -21,34 +21,37 @@ interface Options {
 
 type Result = { network: Network } & (
   | { status: 'completed'; transaction: boolean }
-  | { status: 'UNTESTED'; reason: string }
+  | { status: 'database-error'; phase: Direction; sqlstate: string; reason: string }
+  | { status: 'UNTESTED'; reason: string; sqlstate?: string; phase?: Direction }
 );
 
-async function answer(query: Query, execute: Execute) {
-  try {
-    return encode({ rows: await execute(query) });
-  } catch (error) {
-    return encode({ error: reason(error).slice(0, 8192) });
-  }
+interface Session {
+  execute: Execute;
+  start: (meta: Metadata) => void;
 }
 
-async function exchange(child: ChildProcessWithoutNullStreams, execute: Execute) {
+async function exchange(child: ChildProcessWithoutNullStreams, session: Session) {
   let transaction: boolean | undefined;
   let count = 0;
   for await (const value of messages(child.stdout)) {
     if (transaction !== undefined) throw new Error('Unexpected message after completion');
     const message = request(value);
-    if ('error' in message) throw new Error(message.error);
+    if ('error' in message) {
+      if (message.migration) throw new MigrationError(message.error);
+      throw new Error(message.error);
+    }
     if ('done' in message) transaction = message.transaction;
+    else if ('start' in message) session.start(message.start);
     else {
       if (++count > 10000) throw new Error('Query limit exceeded');
-      child.stdin.write(await answer(message, execute));
+      const rows = await session.execute(message);
+      child.stdin.write(encode(rows === undefined ? { batch: true } : { rows }));
     }
   }
   return transaction;
 }
 
-async function supervise(child: ChildProcessWithoutNullStreams, execute: Execute, deadline: number) {
+async function supervise(child: ChildProcessWithoutNullStreams, session: Session, deadline: number) {
   let diagnostic = '';
   let expired = false;
   child.stderr.setEncoding('utf8').on('data', (text: string) => {
@@ -62,7 +65,7 @@ async function supervise(child: ChildProcessWithoutNullStreams, execute: Execute
     child.kill('SIGKILL');
   }, deadline);
   try {
-    const transaction = await exchange(child, execute);
+    const transaction = await exchange(child, session);
     const code = await closed;
     if (expired) throw new Error(`Migration deadline exceeded (${deadline} ms)`);
     if (code !== 0 || transaction === undefined) {
@@ -76,15 +79,15 @@ async function supervise(child: ChildProcessWithoutNullStreams, execute: Execute
   }
 }
 
-async function runBundle(bundle: string, direction: Direction, network: Network,
-  deadline: number, execute: Execute) {
+export async function runBundle(bundle: string, direction: Direction, network: Network,
+  deadline: number, session: Session) {
   const cwd = await mkdtemp(join(tmpdir(), 'rehearse-'));
   try {
     const file = join(await realpath(cwd), 'migration.mjs');
     await writeFile(file, bundle, { mode: 0o400 });
     const { command, args } = launch(worker, file, direction, network);
     const child = spawn(command, args, { cwd, env: {}, stdio: 'pipe' });
-    return await supervise(child, execute, deadline);
+    return await supervise(child, session, deadline);
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }
@@ -99,9 +102,12 @@ export async function runMigration(db: PGlite, file: string, direction: Directio
       throw new Error('Invalid migration deadline');
     }
     const bundle = await bundleMigration(file, options.dependencies);
-    const transaction = await runBundle(bundle, direction, network, deadline, databaseQuery(db));
+    const transaction = await runBundle(bundle, direction, network, deadline, { execute: databaseQuery(db), start: () => undefined });
     return { status: 'completed', transaction, network };
   } catch (error) {
+    const code = sqlstate(error);
+    if (code) return { status: unsupported(code) ? 'UNTESTED' : 'database-error',
+      phase: direction, sqlstate: code, reason: reason(error), network };
     return { status: 'UNTESTED', reason: reason(error), network };
   }
 }

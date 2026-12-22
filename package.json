@@ -11,6 +11,8 @@
     "lint": "eslint src tests --max-warnings 0",
     "test": "vitest run",
     "test:sandbox": "npm run build && vitest run --config vitest.sandbox.config.js",
+    "rehearse": "node dist/cli.js",
+    "coverage:all": "npm run build && vitest run --config vitest.all.config.js --coverage --coverage.reporter=text --coverage.reporter=lcov",
     "coverage": "npm test -- --coverage --coverage.reporter=text --coverage.reporter=lcov"
   },
   "repository": {

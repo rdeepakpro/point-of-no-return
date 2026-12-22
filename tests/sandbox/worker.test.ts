@@ -1,6 +1,46 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { cli } from '../../src/cli.js';
 import { runMigration } from '../../src/sandbox/runner.js';
+
+it('runs a real CLI rehearsal using a profile shim and the declared copy method', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'worker-cli-'));
+  try {
+    const out = join(dir, 'out.jsonl');
+    const status = await cli(['--migrations', 'tests/fixtures/migrations', '--profile', 'tests/fixtures/shim.json',
+      '--from', '1700000000002', '--out', out]);
+    const result: unknown = JSON.parse(await readFile(out, 'utf8'));
+    expect(result).toMatchObject({ verdict: 'SAFE', seeded: { method: 'copy' }, empty: { method: 'copy' } });
+    expect(status).toBe(0);
+  } finally {
+    await rm(dir, { recursive: true });
+  }
+}, 60000);
+
+it('carries worker provenance and trusted database evidence through the real CLI', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'worker-history-'));
+  try {
+    const out = join(dir, 'out.jsonl');
+    const status = await cli(['--migrations', 'tests/fixtures/history', '--out', out]);
+    const results = (await readFile(out, 'utf8')).trim().split('\n').map(line => JSON.parse(line) as unknown);
+    expect(status).toBe(1);
+    expect(results).toMatchObject([
+      { verdict: 'SAFE' },
+      { verdict: 'SAFE', metadata: { breaking: false, release: 'fixture' } },
+      { verdict: 'BROKEN' },
+      { verdict: 'LOSSY' },
+      { verdict: 'POINT_OF_NO_RETURN' },
+      { seeded: { verdict: 'BROKEN', failure: { phase: 'down', sqlstate: '23502' } }, empty: { verdict: 'SAFE' } },
+      { verdict: 'SAFE', seeded: { method: 'copy' } },
+      { verdict: 'UNTESTED' },
+    ]);
+  } finally {
+    await rm(dir, { recursive: true });
+  }
+}, 90000);
 
 const db = new PGlite();
 beforeAll(async () => { await db.waitReady; }, 30000);
@@ -11,7 +51,7 @@ it.each([
   ['access', 'down', /FileSystemWrite|Access to this API has been restricted.*write/i],
   ['process', 'up', /ChildProcess|child[- ]process/i],
   ['network', 'up', process.platform === 'linux' ? /ENETUNREACH/ : /EPERM|EACCES/],
-  ['unsupported', 'up', /Unsupported QueryRunner.hasTable/],
+  ['unsupported', 'up', /Unsupported QueryRunner.getTable/],
   ['unsupported', 'down', /nonexistent_fixture_extension/],
 ] as const)('reports %s.%s denial', async (file, direction, expected) => {
   const result = await runMigration(db, `tests/fixtures/${file}.ts`, direction);
@@ -50,8 +90,8 @@ it('restores a required column only when the table is empty', async () => {
   await db.query('INSERT INTO accounts VALUES ($1, $2)', [1, 'existing']);
   expect(await runMigration(db, file, 'up')).toEqual(completed);
   const result = await runMigration(db, file, 'down');
-  expect(result.status).toBe('UNTESTED');
-  if (result.status === 'UNTESTED') expect(result.reason).toMatch(/label.*contains null values/i);
+  expect(result).toMatchObject({ status: 'database-error', phase: 'down', sqlstate: '23502' });
+  if (result.status === 'database-error') expect(result.reason).toMatch(/label.*contains null values/i);
 }, 15000);
 
 it('runs parameterized up and down in separate workers against one parent database', async () => {

@@ -1,0 +1,146 @@
+import { PGlite } from '@electric-sql/pglite';
+import { databaseQuery, sqlstate } from '../database/pglite.js';
+import type { Execute } from '../database/query-runner.js';
+import { seed } from '../database/seed.js';
+import { catalog, snapshot, type Table } from '../database/snapshot.js';
+import type { Migration } from '../migrations/discover.js';
+import type { Direction } from '../sandbox/execute.js';
+import type { Metadata } from '../sandbox/protocol.js';
+import { compare } from './compare.js';
+import { erased, failure, verdict, type Evidence, type Outcome, type Phase } from './verdict.js';
+
+export type Executor = (migration: Migration, direction: Direction, execute: Execute,
+  start: (metadata: Metadata) => void) => Promise<void>;
+export interface Step {
+  migration: Migration;
+  execute: Executor;
+  metadata?: Metadata;
+  copy: boolean;
+}
+class NeedsCopy extends Error {}
+
+function requiresCopy(sql: string) {
+  // Conservative even with comments and batches: never let a commit escape a trial.
+  return /\b(begin|commit|end|rollback|abort|savepoint|release|concurrently|vacuum|checkpoint)\b|\b(start|prepare)\s+transaction\b/i.test(sql);
+}
+
+function mentions(sql: string, table: Table) {
+  const escaped = table.relation.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const prefix = String.raw`\b(?:from|join|update|into|table|truncate|references|on|copy|lock)\s+(?:table\s+|only\s+|if\s+(?:not\s+)?exists\s+)*`;
+  const qualified = String.raw`(?:(?:"[^"]+"|[\w$]+)\s*\.\s*)?`;
+  return new RegExp(`${prefix}${qualified}"?${escaped}"?(?![\\w$])`, 'i').test(sql);
+}
+
+function observe(step: Step, evidence: Evidence, db: PGlite, missing: Map<string, Table>) {
+  const query = databaseQuery(db);
+  const touched = new Set<string>();
+  let truncate = false;
+  const execute: Execute = async request => {
+    if (evidence.method === 'transaction' && requiresCopy(request.sql)) throw new NeedsCopy();
+    for (const [name, table] of missing) {
+      if (mentions(request.sql, table) || (request.sql.includes('information_schema.tables') &&
+          request.parameters.includes(table.relation))) touched.add(name);
+    }
+    const result = await query(request);
+    if (/^\s*truncate\s/i.test(request.sql)) truncate = true;
+    return result;
+  };
+  const run = async (direction: Direction) => {
+    await step.execute(step.migration, direction, execute, meta => {
+      step.metadata = meta;
+      if (!meta.transaction && evidence.method === 'transaction') throw new NeedsCopy();
+    });
+    if (step.copy && db.isInTransaction()) throw new Error('Migration left a transaction open');
+  };
+  return { run, touched, truncated: () => truncate };
+}
+
+async function trial(db: PGlite, step: Step, seeded: boolean, evidence: Evidence) {
+  let phase: Phase = 'snapshot';
+  const missing = new Map<string, Table>();
+  const observer = observe(step, evidence, db, missing);
+  try {
+    const tables = await catalog(db);
+    if (seeded) {
+      phase = 'seed';
+      if (step.copy) await db.exec('BEGIN');
+      evidence.unseeded = await seed(db, tables);
+      if (step.copy) await db.exec('COMMIT');
+      for (const table of tables) {
+        if (evidence.unseeded.some(item => item.table === table.name)) missing.set(table.name, table);
+      }
+    }
+    phase = 'snapshot';
+    const before = await snapshot(db, tables);
+    phase = 'up';
+    await observer.run('up');
+    phase = 'snapshot';
+    const up = await snapshot(db);
+    evidence.up = compare(before, up);
+    if (erased(before, up, observer.truncated())) evidence.irreversible = 'TRUNCATE left no user rows';
+    phase = 'down';
+    await observer.run('down');
+    phase = 'snapshot';
+    evidence.down = compare(before, await snapshot(db));
+  } catch (error) {
+    if (!step.copy && (error instanceof NeedsCopy || sqlstate(error) === '25001')) throw new NeedsCopy();
+    evidence.failure = failure(phase, error);
+  }
+  for (const diff of [evidence.up, evidence.down]) {
+    if (!diff) continue;
+    for (const { name } of [...diff.schema, ...diff.data]) if (missing.has(name)) observer.touched.add(name);
+  }
+  if (observer.touched.size) {
+    evidence.touchedUnseeded = [...observer.touched];
+    evidence.failure ??= { phase: 'seed', message: `Touched unseeded: ${evidence.touchedUnseeded.join(', ')}` };
+  }
+}
+
+// nextval/setval are not transactional. Preserve the pre-trial sequence positions.
+async function sequences(db: PGlite) {
+  const names = await db.query<{ name: string }>(`SELECT format('%I.%I',schemaname,sequencename) AS name
+    FROM pg_sequences WHERE schemaname !~ '^pg_'`);
+  if (!names.rows.length) return [];
+  const sql = names.rows.map(({ name }) => `SELECT last_value::text, is_called FROM ${name}`);
+  const states = await db.exec(sql.join(';'));
+  return names.rows.map(({ name }, i) => ({ name, state: states[i]?.rows[0] }));
+}
+
+async function wrapped(db: PGlite, step: Step, seeded: boolean, evidence: Evidence) {
+  const saved = await sequences(db);
+  await db.exec('BEGIN');
+  try {
+    await trial(db, step, seeded, evidence);
+  } finally {
+    await db.exec('ROLLBACK');
+    for (const { name, state } of saved) {
+      if (state) await db.query('SELECT setval($1::regclass,$2,$3)', [name, state.last_value, state.is_called]);
+    }
+  }
+}
+
+async function disposable(db: PGlite, step: Step, seeded: boolean, evidence: Evidence) {
+  const copy = await PGlite.create({ loadDataDir: await db.dumpDataDir('none') });
+  try {
+    await trial(copy, step, seeded, evidence);
+  } finally {
+    await copy.close();
+  }
+}
+
+export async function rehearse(db: PGlite, step: Step, seeded: boolean): Promise<Outcome> {
+  const start = performance.now();
+  const evidence: Evidence = { method: step.copy ? 'copy' : 'transaction', unseeded: [] };
+  try {
+    if (step.copy) await disposable(db, step, seeded, evidence);
+    else await wrapped(db, step, seeded, evidence);
+  } catch (error) {
+    if (error instanceof NeedsCopy) {
+      step.copy = true;
+      const retried = await rehearse(db, step, seeded);
+      return { ...retried, durationMs: performance.now() - start };
+    }
+    evidence.failure = failure('isolation', error);
+  }
+  return { ...evidence, verdict: verdict(evidence), durationMs: performance.now() - start };
+}

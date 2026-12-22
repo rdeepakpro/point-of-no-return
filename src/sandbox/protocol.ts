@@ -3,8 +3,12 @@ import type { Readable } from 'node:stream';
 export type Parameter = string | number | boolean | null;
 export type Row = Record<string, unknown>;
 export type Query = { sql: string; parameters: Parameter[] };
-export type Request = Query | { done: true; transaction: boolean } | { error: string };
-export type Reply = { rows: Row[] } | { error: string };
+export type Raw = Row[] | [Row[], number] | undefined;
+export type Metadata = { transaction: boolean; breaking?: unknown; release?: unknown };
+export class MigrationError extends Error {}
+export type Request = Query | { start: Metadata } | { done: true; transaction: boolean } |
+  { error: string; migration?: boolean };
+export type Reply = { rows: Raw } | { batch: true } | { error: string };
 const limit = 1024 * 1024;
 
 export function record(value: unknown): value is Row {
@@ -26,15 +30,26 @@ export function query(sql: unknown, parameters: unknown): Query {
 
 export function request(value: unknown): Request {
   if (!record(value)) throw new Error('Invalid worker message');
-  if (typeof value.error === 'string') return { error: value.error };
+  if (typeof value.error === 'string') return value.migration === true
+    ? { error: value.error, migration: true } : { error: value.error };
   if (value.done === true && typeof value.transaction === 'boolean') {
     return { done: true, transaction: value.transaction };
+  }
+  if (record(value.start) && typeof value.start.transaction === 'boolean') {
+    const start: Metadata = { transaction: value.start.transaction };
+    if ('breaking' in value.start) start.breaking = value.start.breaking;
+    if ('release' in value.start) start.release = value.start.release;
+    return { start };
   }
   return query(value.sql, value.parameters);
 }
 
-export function reply(value: unknown): Row[] {
+export function reply(value: unknown): Raw {
   if (record(value)) {
+    if (value.batch === true) return undefined;
+    const pair = value.rows;
+    if (Array.isArray(pair) && pair.length === 2 && Array.isArray(pair[0]) && pair[0].every(record)
+        && typeof pair[1] === 'number') return [pair[0], pair[1]];
     if (typeof value.error === 'string') throw new Error(value.error);
     if (Array.isArray(value.rows) && value.rows.every(record)) return value.rows;
   }

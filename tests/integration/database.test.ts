@@ -1,0 +1,74 @@
+import { PGlite } from '@electric-sql/pglite';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { seed } from '../../src/database/seed.js';
+import { catalog, snapshot } from '../../src/database/snapshot.js';
+import { compare } from '../../src/rehearsal/compare.js';
+import { rehearse, type Step } from '../../src/rehearsal/trial.js';
+
+const db = new PGlite();
+beforeAll(async () => { await db.waitReady; }, 30000);
+afterAll(async () => { await db.close(); });
+
+it('seeds composite references, generated columns, defaults, enums and typed values reproducibly', async () => {
+  await db.exec(`CREATE TYPE mood AS ENUM ('happy', 'calm');
+    CREATE TABLE zparent (n int, tag text DEFAULT 'parent', PRIMARY KEY(n, tag));
+    CREATE TABLE child (id bigint GENERATED ALWAYS AS IDENTITY, pn int NOT NULL, pt text NOT NULL,
+      FOREIGN KEY (pn,pt) REFERENCES zparent(n,tag), doubled int GENERATED ALWAYS AS (pn*2) STORED,
+      state mood NOT NULL, tags text[] NOT NULL, b boolean NOT NULL, details jsonb NOT NULL,
+      token uuid DEFAULT gen_random_uuid(), since timestamp DEFAULT now(), ip inet, elapsed interval,
+      day date, price numeric(2), short varchar(2), t time, UNIQUE(token));
+    CREATE TABLE populated(s text); INSERT INTO populated VALUES ('unchanged');
+    CREATE TABLE impossible (n int NOT NULL CHECK (n<0 AND n>0));
+    CREATE TABLE cyclic (n int PRIMARY KEY REFERENCES cyclic);
+    CREATE TABLE optional (x int CHECK (x IS NULL));`);
+  const tables = await catalog(db);
+  await db.exec('BEGIN');
+  const failures = await seed(db, tables);
+  expect(failures.map(f => f.table).sort()).toEqual(['public.cyclic', 'public.impossible']);
+  expect((await db.query('SELECT pn, pt, doubled, state, short FROM child')).rows)
+    .toEqual([{ pn: 101, pt: 'parent', doubled: 202, state: 'happy', short: 'se' }]);
+  expect((await db.query('SELECT * FROM populated')).rows).toEqual([{ s: 'unchanged' }]);
+  expect((await db.query('SELECT * FROM optional')).rows).toEqual([{ x: null }]);
+  await db.exec('ROLLBACK');
+  const step: Step = { migration: { file: 'test', timestamp: 1 }, copy: false,
+    execute: async (_, direction, query) => {
+      await query({ sql: direction === 'up' ? 'CREATE INDEX ok ON child(pn)' : 'DROP INDEX ok', parameters: [] });
+    } };
+  const first = await rehearse(db, step, true);
+  expect(first).toMatchObject({ verdict: 'SAFE', unseeded: failures });
+  expect((await db.query('SELECT last_value::text FROM child_id_seq')).rows).toEqual([{ last_value: '1' }]);
+  const observed = await rehearse(db, { ...step, execute: async (_, direction, query) => {
+    if (direction === 'up') await query({ sql: 'SELECT * FROM impossible', parameters: [] });
+  } }, true);
+  expect(observed).toMatchObject({ verdict: 'UNTESTED', failure: { phase: 'seed' } });
+  await db.exec('DROP TABLE child, zparent, populated, impossible, cyclic, optional; DROP TYPE mood');
+});
+
+it('compares unordered multisets without rounding, collapsing nulls or losing schema definitions', async () => {
+  await db.exec(`CREATE TYPE level AS ENUM ('a','b'); CREATE TABLE facts (v numeric, note text, j json);
+    INSERT INTO facts VALUES (9007199254740993, NULL, '{"k":1,"k":2}'), (2, '', NULL), (2, '', NULL)`);
+  const before = await snapshot(db);
+  await db.exec(`DELETE FROM facts WHERE v>2;
+    INSERT INTO facts VALUES (9007199254740993, NULL, '{"k":1,"k":2}')`);
+  expect(compare(before, await snapshot(db))).toEqual({ schema: [], data: [] });
+  for (const change of ["UPDATE facts SET note='' WHERE note IS NULL", 'UPDATE facts SET v=v+1 WHERE v>2',
+    'DELETE FROM facts WHERE ctid=(SELECT ctid FROM facts WHERE v=2 LIMIT 1)',
+    `UPDATE facts SET j='{"k":2}' WHERE j IS NOT NULL`]) {
+    await db.exec(`BEGIN; ${change}`);
+    expect(compare(before, await snapshot(db)).data).toHaveLength(1);
+    await db.exec('ROLLBACK');
+  }
+  await db.exec(`ALTER TYPE level ADD VALUE 'c'; ALTER TABLE facts ADD CHECK (v>0)`);
+  expect(compare(before, await snapshot(db)).schema.map(diff => diff.name)).toEqual(['enum public.level', 'public.facts']);
+});
+
+it('detects self-managed transaction batches before they can commit to the history', async () => {
+  const before = await snapshot(db);
+  const result = await rehearse(db, { migration: { file: 'test', timestamp: 1 }, copy: false,
+    execute: async (_, direction, query) => {
+      const sql = direction === 'up' ? 'BEGIN; CREATE TABLE transient(a int); COMMIT' : 'DROP TABLE transient';
+      await query({ sql, parameters: [] });
+    } }, false);
+  expect(result).toMatchObject({ method: 'copy', verdict: 'SAFE' });
+  expect(compare(before, await snapshot(db))).toEqual({ schema: [], data: [] });
+}, 30000);

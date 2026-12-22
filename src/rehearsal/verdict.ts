@@ -1,0 +1,51 @@
+import type { Unseeded } from '../database/seed.js';
+import type { Snapshot } from '../database/snapshot.js';
+import { sqlstate, unsupported } from '../database/pglite.js';
+import { MigrationError, reason } from '../sandbox/protocol.js';
+import type { Differences } from './compare.js';
+
+const priority = ['UNTESTED', 'POINT_OF_NO_RETURN', 'BROKEN', 'LOSSY', 'SAFE'] as const;
+export type Verdict = typeof priority[number];
+export type Phase = 'baseline' | 'seed' | 'snapshot' | 'up' | 'down' | 'isolation' | 'skip';
+export interface Failure { phase: Phase; message: string; sqlstate?: string; migration?: boolean }
+export interface Evidence {
+  method: 'transaction' | 'copy' | 'none';
+  unseeded: Unseeded[];
+  touchedUnseeded?: string[];
+  failure?: Failure;
+  baselineFailure?: Failure;
+  up?: Differences;
+  down?: Differences;
+  irreversible?: string;
+}
+export interface Outcome extends Evidence { verdict: Verdict; durationMs: number }
+
+export function failure(phase: Phase, error: unknown): Failure {
+  const code = sqlstate(error);
+  const message = reason(error);
+  if (error instanceof MigrationError) return { phase, message, migration: true };
+  return code ? { phase, message, sqlstate: code } : { phase, message };
+}
+
+export function verdict(evidence: Evidence): Verdict {
+  const { failure, down } = evidence;
+  if (evidence.touchedUnseeded?.length) return 'UNTESTED';
+  if (failure) {
+    return failure.phase === 'down' && (failure.migration || (failure.sqlstate && !unsupported(failure.sqlstate)))
+      ? 'BROKEN' : 'UNTESTED';
+  }
+  if (!down) return 'UNTESTED';
+  if (!down.schema.length && !down.data.length) return 'SAFE';
+  if (evidence.irreversible) return 'POINT_OF_NO_RETURN';
+  return down.schema.length ? 'BROKEN' : 'LOSSY';
+}
+
+export function aggregate(left: Verdict, right: Verdict) {
+  return priority.indexOf(left) <= priority.indexOf(right) ? left : right;
+}
+
+// Deliberately narrow: an explicit truncate, original rows, and no surviving user rows.
+export function erased(before: Snapshot, up: Snapshot, truncate: boolean) {
+  return truncate && [...before.data.values()].some(rows => rows.length) &&
+    [...up.data.values()].every(rows => !rows.length);
+}
