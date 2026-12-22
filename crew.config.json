@@ -5,7 +5,7 @@
   "upstream": "activepieces/activepieces",
   "base": "43b27a2",
   "sonar": { "host": "https://sonarqube.us", "project": "rdeepakpro_activepieces" },
-  "caps": { "models": 120, "mends": 40, "pulls": 20, "wallMs": 28800000 },
+  "caps": { "models": 300, "mends": 120, "pulls": 40, "wallMs": 28800000 },
   "timeouts": { "model": 90000, "mend": 300000, "command": 120000, "scan": 3600000, "sonar": 900000, "backoff": 300000 },
   "patrolMs": 300000,
   "pollMs": 30000,
