@@ -60,6 +60,12 @@ function rowQuery(table: Table, index: number) {
   return `SELECT ${index} AS i, ARRAY[${cells.join(',')}]::text[]::text AS value FROM ONLY ${table.name}`;
 }
 
+// Compare serialized cells by UTF-16 code unit. Locale collation can tie distinct rows.
+function compareRows(left: string, right: string) {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+}
+
 export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapshot> {
   const list = relations ?? await catalog(db);
   const schema = new Map<string, string>();
@@ -86,6 +92,6 @@ export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapsho
       if (table) data.get(table.name)?.push(row.value);
     }
   }
-  for (const rows of data.values()) rows.sort();
+  for (const rows of data.values()) rows.sort(compareRows);
   return { schema, data };
 }

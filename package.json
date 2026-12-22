@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && esbuild src/sandbox/worker.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/sandbox/worker.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests --max-warnings 0",
+    "lint": "eslint src tests targets --max-warnings 0",
     "test": "vitest run",
     "test:sandbox": "npm run build && vitest run --config vitest.sandbox.config.js",
     "rehearse": "node dist/cli.js",
