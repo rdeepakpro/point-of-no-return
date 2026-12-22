@@ -1,9 +1,9 @@
-import type { Snapshot, Table } from '../database/snapshot.js';
+import { compareCodeUnits, type Snapshot, type Table } from '../database/snapshot.js';
 
 function structural(name: string, left: string | undefined, right: string | undefined) {
   if (!left || !right) return true;
   if (name.startsWith('enum ')) {
-    const labels = (text: string) => JSON.stringify((JSON.parse(text) as string[]).sort());
+    const labels = (text: string) => JSON.stringify((JSON.parse(text) as string[]).sort(compareCodeUnits));
     return labels(left) !== labels(right);
   }
   const columns = (text: string) => (JSON.parse(text) as Table).columns;

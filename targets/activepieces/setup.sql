@@ -1,1 +1,1 @@
-CREATE TABLE background_migrations (name varchar PRIMARY KEY, executed_at timestamptz);
+CREATE TABLE background_migrations (name varchar(255) PRIMARY KEY, executed_at timestamptz);

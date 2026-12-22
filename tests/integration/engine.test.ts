@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { cli } from '../../src/cli.js';
 import { discover } from '../../src/migrations/discover.js';
 import { run, type Result } from '../../src/rehearsal/engine.js';
@@ -113,9 +113,29 @@ it('produces identical evidence across named shards split inside a timestamp tie
   }
 }, 60000);
 
+it('reports a prerequisite bundle failure once on stderr while retaining every blocked result', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'blocked-'));
+  const out = join(dir, 'log.jsonl');
+  const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  try {
+    const message = 'Build failed:\nUnsupported import: missing';
+    const status = await cli(['--manifest', 'tests/fixtures/ordered/manifest.json', '--from', 'Check2', '--out', out],
+      () => Promise.reject(new Error(message)));
+    expect(status).toBe(1);
+    expect(log.mock.calls).toEqual([['Baseline blocked at Start2: Build failed: Unsupported import: missing']]);
+    const rows = (await readFile(out, 'utf8')).trim().split('\n').map(line => JSON.parse(line) as unknown);
+    const mode = { failure: { phase: 'baseline', message: `Start2: ${message}` } };
+    expect(rows).toMatchObject(['Check2', 'Last3'].map(name => ({ name, seeded: mode, empty: mode })));
+  } finally {
+    log.mockRestore();
+    await rm(dir, { recursive: true });
+  }
+}, 30000);
+
 it('writes inclusive results with skips and propagates failed baseline SQLSTATEs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'rehearsals-'));
   const out = join(dir, 'log.jsonl');
+  const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
   try {
     const code = await cli(['--migrations', directory, '--from', String(first + 2), '--to', String(first + 5),
       '--out', out, '--profile', 'tests/fixtures/profile.json', '--allow-unsandboxed-network'],
@@ -124,6 +144,7 @@ it('writes inclusive results with skips and propagates failed baseline SQLSTATEs
       else await execute(m, direction, query, start);
     });
     expect(code).toBe(1);
+    expect(log).toHaveBeenCalledExactlyOnceWith(expect.stringContaining(`Baseline blocked at ${first + 3}:`));
     const lines = (await readFile(out, 'utf8')).trim().split('\n').map(line => JSON.parse(line) as unknown);
     expect(lines).toHaveLength(4);
     expect(lines[0]).toMatchObject({ version: 1, network: 'unsandboxed', verdict: 'UNTESTED',
@@ -133,6 +154,7 @@ it('writes inclusive results with skips and propagates failed baseline SQLSTATEs
       assumptions: [{ timestamp: first + 2, reason: 'Fixture omits index removal' }],
       empty: { failure: { phase: 'baseline', sqlstate: '42P01' } } });
   } finally {
+    log.mockRestore();
     await rm(dir, { recursive: true });
   }
 }, 30000);

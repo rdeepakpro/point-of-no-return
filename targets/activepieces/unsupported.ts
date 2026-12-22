@@ -9,14 +9,4 @@ function unsupported(label: string): object {
 }
 
 export const gt = unsupported('semver.gt');
-export const randomBytes = unsupported('crypto.randomBytes');
-export const randomUUID = unsupported('crypto.randomUUID');
-export const createHash = unsupported('crypto.createHash');
-export const sqliteConnection = unsupported('sqliteConnection');
-export const createSqliteConnection = unsupported('createSqliteConnection');
-export const createSqliteDataSource = unsupported('createSqliteDataSource');
-export const getSqliteConnection = unsupported('getSqliteConnection');
-export const getSqliteDataSource = unsupported('getSqliteDataSource');
-export const AddTriggerSqlite = unsupported('AddTriggerSqlite');
-export const AddTriggerSqlite1754477404726 = unsupported('AddTriggerSqlite1754477404726');
-export default unsupported('profile module');
+export default unsupported('semver');

@@ -67,7 +67,8 @@ export const AIProviderName = strict('AIProviderName', { ACTIVEPIECES: 'activepi
 export const flowStructureUtil = new Proxy(() => missing('flowStructureUtil'), {
   get: (_, key) => () => missing(`flowStructureUtil.${String(key)}`),
 });
-export const encryption = unavailable('encryption');
+export const ActionBase = unavailable('ActionBase');
+export const tryCatch = () => missing('tryCatch');
 export const sanitizeObjectForPostgresql = () => missing('sanitizeObjectForPostgresql');
 export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -86,7 +87,7 @@ interface IndexOptions {
   queryRunner: Runner;
   name: string;
   table: string;
-  columns: string[];
+  columns: string;
   unique?: boolean;
   where?: string;
 }
@@ -96,7 +97,7 @@ export const migrationHelpers = strict('migrationHelpers', {
   withBackgroundMigrationLock<T>({ fn }: { fn: () => T }) { return fn(); },
   async createIndexConcurrently({ queryRunner, table, name, columns, unique, where }: IndexOptions) {
     await queryRunner.query(`CREATE ${unique ? 'UNIQUE ' : ''}INDEX IF NOT EXISTS ${quote(name)} ` +
-      `ON ${quote(table)} (${columns.map(quote).join(', ')})${where ? ` WHERE ${where}` : ''}`);
+      `ON ${quote(table)} (${columns})${where ? ` WHERE ${where}` : ''}`);
   },
   async dropIndexConcurrently({ queryRunner, name }: Pick<IndexOptions, 'queryRunner' | 'name'>) {
     await queryRunner.query(`DROP INDEX IF EXISTS ${quote(name)}`);
@@ -112,4 +113,3 @@ function schema(): object {
 }
 export const z = schema();
 export const DateOrString = schema();
-export default z;

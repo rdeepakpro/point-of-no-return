@@ -27,6 +27,7 @@ export interface Options {
   setup?: string;
   network: Network;
   execute: Executor;
+  onBaselineBlocked?: (failure: Failure) => void;
 }
 interface History { db: PGlite; seeded: boolean; oid: number | undefined; blocked?: Failure }
 
@@ -60,6 +61,7 @@ async function evaluate(history: History, step: Step, selected: boolean, more: b
 
 async function* replay(options: Options, populated: History, bare: History): AsyncGenerator<Result> {
   const assumptions: Assumption[] = [];
+  let reportBlock = options.onBaselineBlocked;
   const from = options.migrations.findIndex(m => identity(m) === options.from);
   const to = options.migrations.findIndex(m => identity(m) === options.to);
   if (from < 0 || to < from) throw new Error('Invalid migration range');
@@ -78,6 +80,11 @@ async function* replay(options: Options, populated: History, bare: History): Asy
     };
     const seeded = await mode(populated);
     const empty = await mode(bare);
+    const blocked = populated.blocked ?? bare.blocked;
+    if (blocked && reportBlock) {
+      reportBlock(blocked);
+      reportBlock = undefined;
+    }
     if (seeded && empty && index >= from) {
       const metadata = migration.excluded ? null : step.metadata ?? await declarations(migration.file);
       yield { version: 1, ...migration, network: options.network, metadata,

@@ -30,8 +30,17 @@ it('bundles and rehearses our Activepieces profile fixture without a worker', as
       `export { BACKGROUND_MIGRATIONS_TABLE as table } from '../../background-migration-runner'`);
     await writeFile(join(background, '1874000000000-BackfillPieceTranslation.ts'), 'export const fixture = true');
     const profile = await loadProfile('targets/activepieces/profile.json', migrations, await realpath(directory));
-    expect(profile.setup).toContain('CREATE TABLE background_migrations');
+    expect(profile.setup).toContain('CREATE TABLE background_migrations (name varchar(255) PRIMARY KEY');
     expect(profile.skip.size).toBe(0);
+    const invalid = join(directory, 'wrong-module.ts');
+    await writeFile(invalid, `import { DateOrString } from '@activepieces/pieces-framework';
+      import { sqliteConnection } from '../../sqlite-connection';
+      import { AddTriggerSqlite } from '../sqlite/1754477404726-AddTriggerSqlite';
+      export const invalid = [DateOrString, sqliteConnection, AddTriggerSqlite];`);
+    const rejected = bundleMigration(invalid, [], profile.imports);
+    for (const name of ['DateOrString', 'sqliteConnection', 'AddTriggerSqlite']) {
+      await expect(rejected).rejects.toThrow(`for import "${name}"`);
+    }
     const code = await bundleMigration(migration.file, [], profile.imports);
     // Only our own fixed fixture and shims are trusted for in-process execution.
     const url = `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
@@ -144,6 +153,14 @@ it('compares unordered multisets without rounding, collapsing nulls or losing sc
   }
   await db.exec(`ALTER TYPE level ADD VALUE 'c'; ALTER TABLE facts ADD CHECK (v>0)`);
   expect(compare(before, await snapshot(db)).schema.map(diff => diff.name)).toEqual(['enum public.level', 'public.facts']);
+});
+
+it('distinguishes reordered enum labels from changed Unicode spellings', () => {
+  const labels = (...values: string[]) => ({ schema: new Map([['enum public.kind', JSON.stringify(values)]]),
+    data: new Map<string, string[]>() });
+  const before = labels('é', 'e\u0301', 'Z');
+  expect(compare(before, labels('Z', 'e\u0301', 'é')).schema).toMatchObject([{ structural: false }]);
+  expect(compare(before, labels('Z', 'e\u0301')).schema).toMatchObject([{ structural: true }]);
 });
 
 it('orders distinct Unicode spellings exactly, regardless of insertion order', async () => {

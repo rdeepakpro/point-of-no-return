@@ -42,6 +42,7 @@ export async function cli(args: string[], execute?: Executor) {
     const profile = await loadProfile(values.profile, migrations, history?.root);
     const network = values['allow-unsandboxed-network'] ? 'unsandboxed' : 'blocked';
     return await writeResults(values.out, run({ migrations, from: identity(from), to: identity(to), network, ...profile,
+      onBaselineBlocked: ({ message }) => console.error(`Baseline blocked at ${message.replace(/[\r\n]+/g, ' ')}`),
       execute: execute ?? worker(profile, network) }));
   } catch (error) {
     console.error(reason(error));

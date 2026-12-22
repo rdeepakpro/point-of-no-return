@@ -5,23 +5,24 @@
     "./background/1874000000000-BackfillPieceTranslation": "packages/server/api/src/app/database/migration/postgres/background/1874000000000-BackfillPieceTranslation.ts"
   },
   "imports": {
-    "../../../helper/encryption": "./shims.ts",
-    "zod": "./shims.ts",
+    "./shims.js": "./shims.ts",
+    "../../../helper/encryption": "./encryption.ts",
+    "zod": "./zod.ts",
     "semver": "./unsupported.ts",
-    "dayjs": "./unsupported.ts",
-    "crypto": "./unsupported.ts",
-    "decompress": "./unsupported.ts",
-    "@activepieces/pieces-framework": "./shims.ts",
-    "../../migration-helpers": "./shims.ts",
-    "../../../migration-helpers": "./shims.ts",
-    "../../background-migration-runner": "./shims.ts",
-    "../../sqlite-connection": "./unsupported.ts",
-    "../sqlite/1754477404726-AddTriggerSqlite": "./unsupported.ts",
+    "dayjs": "./default.ts",
+    "crypto": "./crypto.ts",
+    "decompress": "./default.ts",
+    "@activepieces/pieces-framework": "./pieces-framework.ts",
+    "../../migration-helpers": "./migration-helpers.ts",
+    "../../../migration-helpers": "./migration-helpers.ts",
+    "../../background-migration-runner": "./background-migration-runner.ts",
+    "../../sqlite-connection": "./sqlite-connection.ts",
+    "../sqlite/1754477404726-AddTriggerSqlite": "./schedules.ts",
     "../../../helper/system/system": "./shims.ts",
     "../../../helper/system/system-props": "./shims.ts",
     "../../database-common": "./shims.ts",
     "../../database-type": "./shims.ts",
-    "@activepieces/shared": "./shims.ts",
-    "@activepieces/core-utils": "./shims.ts"
+    "@activepieces/shared": "./shared.ts",
+    "@activepieces/core-utils": "./core-utils.ts"
   }
 }
