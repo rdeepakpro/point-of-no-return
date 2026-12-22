@@ -1,12 +1,13 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterEach, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { afterEach, expect, it, vi } from 'vitest';
 import { config } from '../../src/crew/config.js';
 import { database, Git } from '../../src/crew/git.js';
 import { description } from '../../src/crew/landing.js';
 import type { Job } from '../../src/crew/ports.js';
-import type { Execute } from '../../src/crew/process.js';
+import { environment, type Execute } from '../../src/crew/process.js';
 import { Engine } from '../../src/crew/rehearsal.js';
 import { item } from '../fixtures/crew.js';
 
@@ -16,6 +17,34 @@ const file = `${database}/migration/postgres/1000000000000-M.ts`;
 const pin = 'a'.repeat(40), head = 'b'.repeat(40);
 const job: Job = { ...item, base: pin, file, reason: 'broken default', loss: 'none', feedback: '', attempt: 1, branch: 'night/test',
   change: { files: [file], before: 'original', after: 'repair' }, after: { ...item.before, verdict: 'SAFE' } };
+it('overrides global and inherited identities and refuses a foreign ancestor locally', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'identity-'));
+  roots.push(root);
+  vi.stubEnv('HOME', root);
+  try {
+    const run = (args: string[], input = '') => execFileSync('git', args, { input, env: environment('git'), encoding: 'utf8' }).trimEnd();
+    const git = new Git(config(), cmd => {
+      const args = cmd.args ?? [];
+      if (args.includes('fetch') || args.includes('push')) throw new Error('Network forbidden');
+      return Promise.resolve({ stdout: run(args, cmd.stdin), exitCode: 0, timedOut: false, stderr: '' });
+    }, root);
+    writeFileSync(join(root, '.gitconfig'), '[user]\nname = Other\nemail = other@example.org\n');
+    run(['init', '-q', git.repo]);
+    const tree = await git.git('mktree');
+    const base = await git.git('commit-tree', tree, '-m', 'base');
+    const foreign = await git.git('commit-tree', tree, '-p', base, '-m', 'other');
+    expect(await git.git('log', '-1', '--format=%ae', foreign)).toBe('other@example.org');
+    for (const role of ['AUTHOR', 'COMMITTER']) {
+      vi.stubEnv(`GIT_${role}_NAME`, 'Inherited');
+      vi.stubEnv(`GIT_${role}_EMAIL`, 'inherited@example.org');
+    }
+    await git.git('update-ref', `refs/heads/${job.branch}`, foreign);
+    const sha = await git.candidate({ ...job, base, pr: 7 });
+    const { name, email } = config().identity;
+    expect(await git.git('log', '-1', '--format=%an %ae %cn %ce', sha)).toBe(`${name} ${email} ${name} ${email}`);
+    await expect(git.push(job.branch, sha, { ...job, base })).rejects.toThrow('Unexpected commit identity');
+  } finally { vi.unstubAllEnvs(); }
+});
 function script(args: string[]) {
   if (args.includes('clone')) mkdirSync(join(args.at(-1) ?? '', '.git'), { recursive: true });
   if (args.includes('remote')) return `https://github.com/${config().fork}.git`;
@@ -26,6 +55,7 @@ function script(args: string[]) {
   if (args.includes('diff') && !args.includes('--')) return file;
   if (args.includes('ls-remote')) return head + '\trefs/heads/night/test';
   if (args.includes('branch')) return head;
+  if (args.includes('--format=%ae%n%ce')) return [config().identity.email, config().identity.email].join('\n');
   if (args.includes('log')) return description(job);
   return '';
 }

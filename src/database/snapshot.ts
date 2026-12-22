@@ -25,7 +25,7 @@ export function quote(name: string) {
 }
 
 const userSchema = `n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'`;
-const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS relation,
+const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS relation, c.oid,
   ARRAY(SELECT a.attname FROM pg_constraint k CROSS JOIN LATERAL unnest(k.conkey) WITH ORDINALITY u(i,pos)
     JOIN pg_attribute a ON a.attrelid=k.conrelid AND a.attnum=i
     WHERE k.conrelid=c.oid AND k.contype='p' ORDER BY pos) AS "primaryKey",
@@ -52,11 +52,13 @@ const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
   WHERE c.relkind IN ('r','p') AND ${userSchema} AND c.oid <> $1::oid ORDER BY 1`;
 
+type Relation = Table & { oid: number };
 export async function catalog(db: PGlite, excludedOid = 0) {
-  return (await db.query<Table>(tables, [excludedOid])).rows;
+  return (await db.query<Relation>(tables, [excludedOid])).rows;
 }
 
 export interface Snapshot {
+  oids: Map<string, number>;
   schema: Map<string, string>;
   data: Map<string, string[]>;
 }
@@ -74,7 +76,7 @@ export function compareCodeUnits(left: string, right: string) {
   return left < right ? -1 : 1;
 }
 
-export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapshot> {
+export async function snapshot(db: PGlite, relations?: Relation[]): Promise<Snapshot> {
   const list = relations ?? await catalog(db);
   const schema = new Map<string, string>();
   const data = new Map<string, string[]>();
@@ -83,7 +85,9 @@ export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapsho
     FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace LEFT JOIN pg_enum e ON t.oid=e.enumtypid
     WHERE t.typtype='e' AND ${userSchema} GROUP BY 1 ORDER BY 1`);
   for (const item of enums.rows) schema.set(`enum ${item.name}`, JSON.stringify(item.labels));
-  for (const table of list) {
+  const oids = new Map<string, number>();
+  for (const { oid, ...table } of list) {
+    oids.set(table.name, oid);
     schema.set(table.name, JSON.stringify(table));
     data.set(table.name, []);
   }
@@ -101,5 +105,5 @@ export async function snapshot(db: PGlite, relations?: Table[]): Promise<Snapsho
     }
   }
   for (const rows of data.values()) rows.sort(compareCodeUnits);
-  return { schema, data };
+  return { schema, data, oids };
 }

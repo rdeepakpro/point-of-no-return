@@ -33,7 +33,7 @@ export function explain(mode: Outcome, proof: Recovery) {
 
 export function repair(job: Job) {
   const { after } = job;
-  if (after?.verdict === 'SAFE') return 'full';
+  if (after?.verdict === 'SAFE' && after.recovery?.kind !== 'none') return 'full';
   if (job.before.verdict === 'BROKEN' && after?.verdict === 'LOSSY' &&
       after.recovery?.kind === 'partial' && after.recovery.lost.length) return 'partial';
   return 'none';

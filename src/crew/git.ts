@@ -90,7 +90,9 @@ export class Git implements Checkout {
     const tree = await this.git('write-tree');
     await this.git('reset', 'HEAD', '--', job.file);
     const parent = job.pr ? await this.git('rev-parse', `refs/heads/${job.branch}`) : job.base;
-    const sha = await this.git('commit-tree', tree, '-p', parent, '-m', job.after ? description(job) : `Preview rollback of ${job.name}`);
+    // The process allowlist also excludes inherited GIT_AUTHOR_* and GIT_COMMITTER_*.
+    const { name, email } = this.c.identity;
+    const sha = await this.git('-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit-tree', tree, '-p', parent, '-m', job.after ? description(job) : `Preview rollback of ${job.name}`);
     if (await this.git('diff', '--name-only', job.base, sha) !== job.file) throw new Error('Unexpected tree');
     return sha;
   }
@@ -108,6 +110,8 @@ export class Git implements Checkout {
     return (await this.git('ls-remote', this.remoteUrl, `refs/heads/${branch}`)).split('\t')[0] ?? '';
   }
   async push(branch: string, sha: string, job: Job) {
+    const emails = await this.git('log', '--format=%ae%n%ce', `${job.base}..${sha}`);
+    if (emails.split('\n').some(email => email !== this.c.identity.email)) throw new Error('Unexpected commit identity');
     await this.git('fetch', '--filter=blob:none', this.remoteUrl, 'HEAD');
     const fork = await this.git('rev-parse', 'FETCH_HEAD');
     // Do not publish unrelated upstream commits or a branch with a wider PR diff.

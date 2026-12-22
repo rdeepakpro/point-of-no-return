@@ -105,6 +105,9 @@ export async function queue(c: Crew, opts: Options) {
   const s = read<State>(file, { base: '', queue: [], pending: [], count: 0, nextPatrol: 0, nextPoll: 0,
     retry: 0, crashes: {}, dry: c.dry, pinned: opts.pinned });
   if (s.dry !== c.dry || s.pinned !== opts.pinned) throw new Error('Do not change base or dry run on resume');
+  // A stop can land between the durable limit event and the queue checkpoint.
+  const limit = c.log.rows.findLast(r => r.type === 'usage_limit');
+  s.retry = Math.max(s.retry, Number(limit?.data.retry ?? 0));
   atomic(file, s);
   while (c.log.clock.now() < opts.until) {
     c.signal.throwIfAborted();

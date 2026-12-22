@@ -1,5 +1,6 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { snapshot } from '../../src/database/snapshot.js';
 import { rehearse } from '../../src/rehearsal/trial.js';
 
 const db = new PGlite();
@@ -27,6 +28,25 @@ it('proves only the absent rows of a recreated table lost', async () => {
   expect(await trial(drop, restore)).toMatchObject({ verdict: 'LOSSY',
     recovery: { kind: 'partial', lost: [{ table: 'public.messages', rows: 2 }] } });
   expect(await trial(drop, `${restore}; ${insert}`)).toMatchObject({ verdict: 'SAFE', recovery: { kind: 'full', lost: [] } });
+});
+it('requires a same-name replacement to return empty with the original schema', async () => {
+  const up = `${drop}; CREATE TABLE messages(id int); INSERT INTO messages VALUES (7)`;
+  const down = `${drop}; ${restore}`;
+  expect(await trial(up, down)).toMatchObject({ verdict: 'LOSSY', recovery: { kind: 'partial', lost: [{ table: 'public.messages', rows: 2 }] } });
+  const keep = `ALTER TABLE messages RENAME TO newer; ${restore}; INSERT INTO messages SELECT id,'new',1 FROM newer; DROP TABLE newer`;
+  expect(await trial(`${drop}; ${restore}; ${insert}`, 'SELECT 1')).toMatchObject({ recovery: { kind: 'none' } });
+  expect(await trial(up, keep)).toMatchObject({ verdict: 'LOSSY', recovery: { kind: 'none' } });
+  expect(await trial(up, `${drop}; ${create}`)).toMatchObject({ recovery: { kind: 'none' } });
+});
+it('keeps table identity across a rename without including oids in results', async () => {
+  const original = (await snapshot(db)).oids.get('public.messages');
+  expect(original).toBeDefined();
+  await db.exec('ALTER TABLE messages RENAME TO newer');
+  try { expect((await snapshot(db)).oids.get('public.newer')).toBe(original); }
+  finally { await db.exec('ALTER TABLE newer RENAME TO messages'); }
+  const result = await trial('ALTER TABLE messages RENAME TO newer', 'ALTER TABLE newer RENAME TO messages');
+  expect(result).toMatchObject({ verdict: 'SAFE', recovery: { kind: 'full' } });
+  expect(JSON.stringify(result)).not.toContain('oid');
 });
 it('permits only the removed NOT NULL column to become nullable', async () => {
   expect(await trial(removeBody, nullable)).toMatchObject({ verdict: 'LOSSY',

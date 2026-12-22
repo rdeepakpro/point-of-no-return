@@ -5,7 +5,7 @@ One command, `npm run night`, works through a target's failing rollbacks until m
 ## Principles
 
 1. **Code decides facts, models make judgements.** Rehearsals, diffs, scheduling, merging and counting are plain code. A model diagnoses, repairs, reviews and writes prose. No model output can change a verdict, open a gate or alter a number.
-2. **Nothing merges on a promise.** A merge needs a passing rehearsal of the exact commit (a full or proven partial repair, defined below), a diff confined to the `down` body with no new findings from Sonar's published JavaScript and TypeScript rules, the Inspector's approval, and SonarQube's OK on that same commit.
+2. **Nothing merges on a promise.** A merge needs a passing rehearsal of the exact commit (a full or proven partial repair, defined below), a diff confined to `down` as specified below with no new findings from Sonar's published JavaScript and TypeScript rules, the Inspector's approval, and SonarQube's OK on that same commit.
 3. **Data that `up` destroyed cannot be repaired.** The crew says so and moves on.
 4. **Every outside action is safe to repeat.** Omega re-runs the step that was in flight when the process died.
 
@@ -15,7 +15,7 @@ One command, `npm run night`, works through a target's failing rollbacks until m
 |---|---|---|
 | Rehearser | code (our engine) | Runs up, down, compare; produces evidence |
 | Surveyor | Omega agent | Reads one migration's evidence and source; returns a diagnosis: repairable, partly repairable or not, why, and a repair brief |
-| Mender | Omega-supervised Tirion run | Edits only the `down` body in its own worktree |
+| Mender | Omega-supervised Tirion run | Edits the `down` body in its own worktree; never uses `arguments`. Only when `down` has no parameters and `QueryRunner` is already imported may it also insert `queryRunner: QueryRunner` as the sole parameter. Everything else must remain byte-for-byte identical. |
 | Inspector | Omega agent, after code checks | Reviews the diff and new evidence for dishonest fixes (invented values, swallowed errors, conditions that skip work); approves or returns it with a reason, at most 2 returns |
 | Night Clerk | Omega agent | Writes the morning report's prose from recorded facts |
 
@@ -45,6 +45,7 @@ A repair is **full** when the rehearsal afterwards is SAFE. Many broken rollback
 
 - `down` runs without error in both modes, and the empty-database mode restores the schema exactly, or differs only as the last point allows.
 - Every difference in data lies in a table or column that `up` itself removed. Everything that survived `up` is identical to the original.
+- A same-name replacement with a different PostgreSQL table OID counts as a removal. OIDs are internal proof metadata, never part of compared schemas or results.
 - Nothing was invented: rows of a removed table stay absent, and values of a removed column are null or that column's original default.
 - A restored column may be nullable where the original was not, because its values are gone. No other schema difference is allowed.
 
@@ -74,7 +75,7 @@ No home paths, account names, emails, tokens or environment values in the log. D
 
 ## Limits and refusals
 
-- Usage limit: log it with the reset time if known, keep rehearsing and landing, retry model work after reset or with backoff.
+- Usage limit: log it with the reset time if known, keep rehearsing and landing, resume all model work 30 seconds after a future reset within eight days, otherwise use backoff. Limited calls consume neither model nor mend caps.
 - A Tirion permission refusal or timeout fails that attempt; the crew continues.
 - One failed migration never stops the night. The same unexpected crash twice on one item quarantines it.
 - Per-night caps on model calls, Tirion runs, pull requests and wall time, all in the config.
@@ -82,9 +83,10 @@ No home paths, account names, emails, tokens or environment values in the log. D
 ## Guard rails
 
 - Writes only to the configured fork; refuses to start if that is the upstream repository. Never force-pushes, never edits `ee`, never touches SonarQube settings.
+- Use the configured GitHub noreply identity for author and committer, check both emails throughout the push range and request that author email for merges.
 - Exactly one crew process per run directory (a lock with stale-owner detection).
 - Tirion runs with workspace access, required shell sandbox and fail-on-ask, in the crew's own worktree.
 
 ## Morning report
 
-`runs/<night>/report.md` and `report.json`: repaired and merged; open; needs a human, with why; cannot be undone, with what is lost; what the crew got wrong or could not test; totals, durations and token use. Every number comes from `report.json`, computed from the log. The Clerk's prose may contain no digits that are not in the facts it was given; otherwise it is discarded and a plain template is used, which the report states.
+`runs/<night>/report.md` and `report.json`: SAFE count; repaired and merged; ready but not published in dry runs; open; needs a human, with why; not reached; cannot be undone, with what is lost; what the crew got wrong or could not test; totals, durations and token use. Every number comes from `report.json`, computed from the log. The Clerk's prose may contain no digits that are not in the facts it was given; otherwise it is discarded and a plain template is used, which the report states.

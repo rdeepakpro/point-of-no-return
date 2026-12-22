@@ -26,7 +26,7 @@ export function github(c: Config, exec: Execute): GitHub {
       await gh('edit', String(number), '--title', body.split('\n')[0] ?? 'Repair rollback', '--body', body);
     },
     async merge(number, sha) {
-      await gh('merge', String(number), '--merge', '--match-head-commit', sha);
+      await gh('merge', String(number), '--merge', '--match-head-commit', sha, '--author-email', c.identity.email);
       const row = JSON.parse(await gh('view', String(number), '--json', 'state,mergeCommit')) as View;
       if (row.state !== 'MERGED' || !row.mergeCommit) throw new Error('Merge not confirmed');
       return row.mergeCommit.oid;

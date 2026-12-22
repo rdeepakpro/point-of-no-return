@@ -13,7 +13,8 @@ function structural(name: string, left: string | undefined, right: string | unde
     column.name !== after[i]?.name || column.type !== after[i]?.type);
 }
 
-export function compare(before: Snapshot, after: Snapshot) {
+type Contents = Pick<Snapshot, 'schema' | 'data'>;
+export function compare(before: Contents, after: Contents) {
   const schema = [];
   const data = [];
   for (const name of new Set([...before.schema.keys(), ...after.schema.keys()])) {

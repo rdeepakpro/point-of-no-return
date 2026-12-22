@@ -50,7 +50,7 @@ it('targets only the fork and uses an exact-head merge', async () => {
   expect(args.at(-1)).toEqual(['pr', 'edit', '7', '--title', 'Repair rollback of Example1', '--body',
     'Repair rollback of Example1\n\nVerified', '--repo', c.fork]);
   expect(args.every(a => a.at(-2) === '--repo' && a.at(-1) === c.fork)).toBe(true);
-  expect(args[2]).toEqual(['pr', 'merge', '7', '--merge', '--match-head-commit', 'head', '--repo', c.fork]);
+  expect(args[2]).toEqual(['pr', 'merge', '7', '--merge', '--match-head-commit', 'head', '--author-email', c.identity.email, '--repo', c.fork]);
 });
 it('reads Sonar status, exact SHA and unresolved findings', async () => {
   const query = sonar(config(), new AbortController().signal, url => {

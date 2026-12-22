@@ -75,7 +75,9 @@ async function proveTable(db: PGlite, name: string, before: Snapshot, up: Snapsh
   const start = before.schema.get(name), end = down.schema.get(name);
   if (!left || !right || !start || !end) return;
   const middle = up.schema.get(name);
-  if (!middle) return start === end && !right.length ? { table: name, rows: left.length } : undefined;
+  if (!middle || before.oids.get(name) !== up.oids.get(name)) {
+    return start === end && !right.length ? { table: name, rows: left.length } : undefined;
+  }
   const original = JSON.parse(start) as Table;
   const surviving = new Set((JSON.parse(middle) as Table).columns.map(c => c.name));
   const removed = new Set(original.columns.map(c => c.name).filter(n => !surviving.has(n)));
@@ -86,6 +88,10 @@ async function proveTable(db: PGlite, name: string, before: Snapshot, up: Snapsh
 
 export async function prove(db: PGlite, before: Snapshot, up: Snapshot, down: Snapshot, diff: Differences): Promise<Recovery> {
   const names = new Set([...diff.schema, ...diff.data].map(change => change.name));
+  // Replacement rows can even coincide with the fixture: equality alone is not proof.
+  for (const [name, oid] of before.oids) {
+    if (up.oids.has(name) && up.oids.get(name) !== oid && down.data.get(name)?.length) names.add(name);
+  }
   const lost: Loss[] = [];
   for (const name of names) {
     const loss = await proveTable(db, name, before, up, down);

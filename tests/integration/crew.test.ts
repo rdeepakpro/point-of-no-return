@@ -56,6 +56,8 @@ it('labels a proven partial commit and PR, sends structured evidence to review a
     expect(text).toContain('BROKEN → LOSSY');
   }
   expect(prompts[1]).toContain('NOT NULL');
+  expect(prompts[1]).toContain('queryRunner: QueryRunner');
+  expect(prompts[1]).toContain('Never use arguments');
   expect(prompts[2]).toContain('chat_rollout_user');
   expect(prompts[2]).toContain('partial');
   expect(facts(c.log.rows, c.config)).toMatchObject({ full: 0, partial: 1, safe: 0,
@@ -117,6 +119,12 @@ it('refuses changes to other files', async () => {
   expect(await status(c)).toBe('exhausted');
   expect(calls(c.log.root)).not.toContain('push');
 });
+it('refuses a matching fixture with a failed recovery proof', async () => {
+  const c = setup();
+  c.engine.one = () => Promise.resolve(observed({ ...full, recovery: { kind: 'none', lost: [] } }));
+  expect(await status(c)).toBe('exhausted');
+  expect(calls(c.log.root)).not.toContain('push');
+});
 it('never publishes a dry run', async () => {
   const c = setup();
   c.dry = true;
@@ -145,6 +153,37 @@ it('stops a refused Mender attempt', async () => {
   const c = setup();
   answers(c, text => text.replace('success', 'permission_fail'));
   expect(await status(c)).toBe('permission_fail');
+});
+it.each([false, true])('waits through the provider reset without charging caps (build=%s)', async build => {
+  const c = setup(), exec = c.exec;
+  c.config.caps.models = 2;
+  c.config.caps.mends = 1;
+  c.config.patrolMs = 20000;
+  const reset = c.log.clock.now() + 60000;
+  const error = `provider request failed: [non-retryable] 429 Too Many Requests: {"error":{"type":"usage_limit_reached","message":"The usage limit has been reached","resets_at":${reset / 1000},"resets_in_seconds":2607}}`;
+  c.exec = cmd => {
+    if (cmd.args?.includes('build') !== build) return exec(cmd);
+    c.exec = exec;
+    return Promise.resolve({ exitCode: build ? 0 : 1, timedOut: false, stderr: build ? '' : error,
+      stdout: build ? JSON.stringify({ exit_classification: 'failure', error }) : '' });
+  };
+  expect(await status(c)).toBe('merged');
+  expect(c.log.clock.now()).toBe(reset + 30000);
+  expect(c.log.rows.filter(r => r.type === 'patrol')).toHaveLength(4);
+  expect(facts(c.log.rows, c.config).limitWaitMs).toBe(90000);
+});
+it('lands a pending pull during a limit and keeps the Clerk idle across resume', async () => {
+  const c = setup(), sonar = c.sonar;
+  c.sonar = () => Promise.resolve({ status: 'OK', sha: 'old', issues: '' });
+  await queue(c, { ...options, until: c.log.clock.now() + 50 });
+  const retry = c.log.clock.now() + 60000;
+  c.log.emit('usage_limit', { retry }, 'Example2:1:diagnose', 'Surveyor');
+  c.sonar = sonar;
+  await queue(c, options);
+  expect(calls(c.log.root)).toContain('merge');
+  expect(c.log.clock.now()).toBeLessThan(retry);
+  await expect(agent(c, 'Clerk', 'report:0:summary', {})).rejects.toThrow('usage_limit');
+  expect(calls(c.log.root)).not.toContain('clerk');
 });
 it('backs off on usage limits and keeps rehearsing', async () => {
   const c = setup();
