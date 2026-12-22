@@ -38,6 +38,10 @@ Use Node >=22.18.0. `npm run build` compiles the parent and bundles the standalo
 
 ## Rehearse
 
+Add `--coverage <new lcov file>` to measure the selected migrations. Coverage means **lines executed by the rehearsal**, not hand-written tests. The report combines `up` and `down` in both modes, not baseline replays or imported helpers. Source paths are relative to the manifest root (`--root`), or the working directory with `--migrations`.
+
+For Activepieces CI, `npm run rehearse:changes -- --root <checkout> --base <base-sha> --head <head-sha> --out <dir>` produces `lcov.info` and `results.jsonl`. Use full commit SHAs; an empty base replays the whole history without failing on historical verdicts.
+
 After building, on a host with network isolation:
 
 ```sh

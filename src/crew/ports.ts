@@ -34,7 +34,7 @@ export interface GitHub {
   update(pr: number, body: string): Promise<void>;
   merge(pr: number, sha: string): Promise<string>;
 }
-export type Sonar = (pr: number) => Promise<{ sha: string; status: string; issues: string }>;
+export type Sonar = (pr: number) => Promise<{ sha: string; status: string; issues: string; conditions?: string; coverageOnly?: boolean }>;
 export interface Rehearsal {
   scan(base: string, previous: string): Promise<Item[]>;
   one(item: Item, ref: string): Promise<Evidence>;

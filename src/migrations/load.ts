@@ -5,7 +5,8 @@ import { sourceFile } from './discover.js';
 
 // Resolve only against the caller's explicit list, never via a target's package
 // metadata, tsconfig, plugins or application entry point.
-function sources(entry: string, approved: Set<string>, shims: ReadonlyMap<string, string>): Plugin {
+type Transform = (source: string, path: string) => string;
+function sources(entry: string, approved: Set<string>, shims: ReadonlyMap<string, string>, transform?: Transform): Plugin {
   return {
     name: 'approved-sources',
     setup(builder) {
@@ -21,15 +22,16 @@ function sources(entry: string, approved: Set<string>, shims: ReadonlyMap<string
         }
         return { errors: [{ text: `Unsupported import: ${path}` }] };
       });
-      builder.onLoad({ filter: /.*/, namespace: 'source' }, async ({ path }) => ({
-        contents: await readFile(path, 'utf8'), loader: 'ts',
-      }));
+      builder.onLoad({ filter: /.*/, namespace: 'source' }, async ({ path }) => {
+        const source = await readFile(path, 'utf8');
+        return { contents: path === entry && transform ? transform(source, path) : source, loader: 'ts' };
+      });
     },
   };
 }
 
 export async function bundleMigration(file: string, dependencies: readonly string[] = [],
-  imports: ReadonlyMap<string, string> = new Map()): Promise<string> {
+  imports: ReadonlyMap<string, string> = new Map(), transform?: Transform): Promise<string> {
   const entry = await sourceFile(file);
   const approved = new Set(await Promise.all(dependencies.map(sourceFile)));
   const shims = new Map<string, string>();
@@ -40,7 +42,7 @@ export async function bundleMigration(file: string, dependencies: readonly strin
     shims.set(name, canonical);
   }
   const result = await build({
-    entryPoints: ['migration'], plugins: [sources(entry, approved, shims)],
+    entryPoints: ['migration'], plugins: [sources(entry, approved, shims, transform)],
     bundle: true, platform: 'neutral', format: 'esm', target: 'node22',
     tsconfigRaw: {}, write: false, logLevel: 'silent',
   });

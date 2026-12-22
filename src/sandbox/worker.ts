@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { executeMigration } from './execute.js';
-import { encode, messages, MigrationError, reason, reply, type Query } from './protocol.js';
+import { counters, encode, messages, MigrationError, reason, reply, type Query } from './protocol.js';
 
 const responses = messages(process.stdin);
 async function send(query: Query) {
@@ -19,13 +19,21 @@ async function main() {
     return result;
   }, start => { process.stdout.write(encode({ start })); });
   await tail;
-  process.stdout.write(encode({ done: true, transaction }));
+  return transaction;
+}
+
+async function terminal() {
+  try {
+    return encode({ done: true, transaction: await main() });
+  } catch (error) {
+    return encode({ error: reason(error).slice(0, 8192), migration: error instanceof MigrationError });
+  }
 }
 
 try {
-  await main();
-} catch (error) {
-  process.stdout.write(encode({ error: reason(error).slice(0, 8192), migration: error instanceof MigrationError }));
+  const message = await terminal();
+  if (process.argv[4] === '--coverage') process.stdout.write(encode({ coverage: counters() }));
+  process.stdout.write(message);
 } finally {
   process.stdin.destroy();
 }

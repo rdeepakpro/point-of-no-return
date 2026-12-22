@@ -27,6 +27,8 @@ export interface Options {
   setup?: string;
   network: Network;
   execute: Executor;
+  baseline?: Executor;
+  selected?: ReadonlySet<string> | undefined;
   onBaselineBlocked?: (failure: Failure) => void;
 }
 interface History { db: PGlite; seeded: boolean; oid: number | undefined; blocked?: Failure }
@@ -35,9 +37,9 @@ function untested(failure: Failure): Outcome {
   return { verdict: 'UNTESTED', recovery: { kind: 'none', lost: [] }, failure, method: 'none', durationMs: 0, unseeded: [] };
 }
 
-async function advance(history: History, step: Step) {
+async function advance(history: History, step: Step, execute: Executor) {
   try {
-    await step.execute(step.migration, 'up', databaseQuery(history.db), meta => { step.metadata = meta; });
+    await execute(step.migration, 'up', databaseQuery(history.db), meta => { step.metadata = meta; });
     if (history.db.isInTransaction()) throw new Error('Baseline left a transaction open');
     if (step.book) await recordUp(history.db, step.migration.timestamp, step.book);
   } catch (error) {
@@ -47,13 +49,13 @@ async function advance(history: History, step: Step) {
   }
 }
 
-async function evaluate(history: History, step: Step, selected: boolean, more: boolean) {
+async function evaluate(history: History, step: Step, selected: boolean, baseline: Executor | undefined) {
   if (history.blocked) return untested(history.blocked);
   const outcome = selected ? await rehearse(history.db, step, history.seeded) : undefined;
   if (outcome?.method === 'transaction' && outcome.failure?.phase === 'isolation') {
     history.blocked = { phase: 'baseline', message: `${identity(step.migration)}: isolation failed` };
-  } else if (more) {
-    await advance(history, step);
+  } else if (baseline) {
+    await advance(history, step, baseline);
     if (history.blocked && outcome) outcome.baselineFailure = history.blocked;
   }
   return outcome;
@@ -72,6 +74,12 @@ function bounds(options: Options) {
   return { from, to };
 }
 
+function executions(options: Options, migration: Migration, index: number, from: number) {
+  const selected = index >= from && (!options.selected || options.selected.has(String(identity(migration))));
+  const baseline = index + 1 < options.migrations.length ? options.baseline ?? options.execute : undefined;
+  return { selected, baseline };
+}
+
 async function* replay(options: Options, populated: History, bare: History): AsyncGenerator<Result> {
   const assumptions: Assumption[] = [];
   let reportBlock = options.onBaselineBlocked;
@@ -81,9 +89,10 @@ async function* replay(options: Options, populated: History, bare: History): Asy
     const reason = migration.excluded ?? options.skip.get(identity(migration));
     const step: Step = { migration, execute: options.execute, copy: false };
     const name = reason ? undefined : migration.name ?? await className(migration.file);
+    const { selected, baseline } = executions(options, migration, index, from);
     const mode = (history: History) => {
       // Advance at shard boundaries too, so baseline failures appear on the same result.
-      return prepareMode(history, step, name, reason) ?? evaluate(history, step, index >= from, index + 1 < options.migrations.length);
+      return prepareMode(history, step, name, reason) ?? evaluate(history, step, selected, baseline);
     };
     const seeded = await mode(populated);
     const empty = await mode(bare);
@@ -92,7 +101,7 @@ async function* replay(options: Options, populated: History, bare: History): Asy
       reportBlock(blocked);
       reportBlock = undefined;
     }
-    if (seeded && empty && index >= from) {
+    if (seeded && empty && selected) {
       const metadata = migration.excluded ? null : step.metadata ?? await declarations(migration.file);
       yield { version: 1, ...migration, network: options.network, metadata,
         assumptions: [...assumptions], seeded, empty, verdict: aggregate(seeded, empty),

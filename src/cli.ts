@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import type { CoverageMap } from 'istanbul-lib-coverage';
+import { meter, withCoverage } from './migrations/coverage.js';
 import { parseArgs } from 'node:util';
 import { discover, identity, manifest, type Migration } from './migrations/discover.js';
 import { loadProfile, type Profile } from './migrations/profile.js';
@@ -10,11 +12,12 @@ import type { Network } from './sandbox/launch.js';
 import { reason } from './sandbox/protocol.js';
 import { runBundle } from './sandbox/runner.js';
 
-function worker(profile: Profile, network: Network): Executor {
+function worker(profile: Profile, network: Network, map?: CoverageMap): Executor {
+  const measurement = map && meter(map);
   let current: { file: string; bundle: Promise<string> } | undefined;
   return async ({ file }, direction, execute, start) => {
-    if (current?.file !== file) current = { file, bundle: bundleMigration(file, [], profile.imports) };
-    await runBundle(await current.bundle, direction, network, 30000, { execute, start });
+    if (current?.file !== file) current = { file, bundle: bundleMigration(file, [], profile.imports, measurement?.transform) };
+    await runBundle(await current.bundle, direction, network, 30000, { execute, start, collect: measurement?.collect });
   };
 }
 
@@ -24,10 +27,10 @@ function endpoint(migrations: Migration[], id: string | undefined, index: number
   return match;
 }
 
-export async function cli(args: string[], execute?: Executor) {
+export async function cli(args: string[], execute?: Executor, selected?: ReadonlySet<string>) {
   try {
     const { values } = parseArgs({ args, options: {
-      manifest: { type: 'string' }, root: { type: 'string' },
+      coverage: { type: 'string' }, manifest: { type: 'string' }, root: { type: 'string' },
       migrations: { type: 'string' }, out: { type: 'string' }, profile: { type: 'string' },
       from: { type: 'string' }, to: { type: 'string' }, 'allow-unsandboxed-network': { type: 'boolean' },
     } });
@@ -41,9 +44,13 @@ export async function cli(args: string[], execute?: Executor) {
     if (migrations.indexOf(from) > migrations.indexOf(to)) throw new Error('--from must not exceed --to');
     const profile = await loadProfile(values.profile, migrations, history?.root);
     const network = values['allow-unsandboxed-network'] ? 'unsandboxed' : 'blocked';
-    return await writeResults(values.out, run({ migrations, from: identity(from), to: identity(to), network, ...profile,
+    const baseline = execute ?? worker(profile, network);
+    const out = values.out;
+    const rehearse = (map?: CoverageMap) => writeResults(out, run({ migrations, selected, from: identity(from), to: identity(to), network, ...profile,
       onBaselineBlocked: ({ message }) => console.error(`Baseline blocked at ${message.replace(/[\r\n]+/g, ' ')}`),
-      execute: execute ?? worker(profile, network) }));
+      baseline, execute: map ? worker(profile, network, map) : baseline }));
+    if (values.coverage !== undefined) return await withCoverage(values.coverage, history?.root ?? process.cwd(), rehearse);
+    return await rehearse();
   } catch (error) {
     console.error(reason(error));
     return 2;

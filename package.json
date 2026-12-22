@@ -16,6 +16,7 @@
     "night:verify": "node dist/crew/cli.js verify",
     "night:report": "node dist/crew/cli.js report",
     "demo:plug": "vitest run tests/integration/plug.test.ts",
+    "rehearse:changes": "node dist/ci/rehearse-changes.js",
     "rehearse": "node dist/cli.js",
     "coverage:all": "npm run build && vitest run --config vitest.all.config.js --coverage --coverage.reporter=text --coverage.reporter=lcov",
     "coverage": "npm test -- --coverage --coverage.reporter=text --coverage.reporter=lcov"
@@ -43,12 +44,20 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-plugin-sonarjs": "^4.2.3",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
     "typeorm": "^1.1.4",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.77.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/istanbul-lib-coverage": "^2.0.6",
+    "@types/istanbul-lib-instrument": "^1.7.8",
+    "@types/istanbul-lib-report": "^3.0.3",
+    "@types/istanbul-reports": "^3.0.4",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "vitest": "^5.1.2"

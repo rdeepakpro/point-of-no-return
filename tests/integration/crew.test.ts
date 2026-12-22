@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it } from 'vitest';
@@ -6,7 +6,8 @@ import { agent } from '../../src/crew/agents.js';
 import { Events } from '../../src/crew/events.js';
 import { description } from '../../src/crew/landing.js';
 import { evidence } from '../../src/crew/rehearsal.js';
-import { facts } from '../../src/crew/report.js';
+import { facts, report } from '../../src/crew/report.js';
+import { sonar } from '../../src/crew/sonar.js';
 import type { Outcome } from '../../src/rehearsal/verdict.js';
 import { queue } from '../../src/crew/queue.js';
 import { calls, clock, fake, options, item } from '../fixtures/crew.js';
@@ -143,6 +144,49 @@ it('returns exact Sonar issues and updates the same PR', async () => {
   expect(calls(c.log.root).filter(x => x === 'push')).toHaveLength(2);
   expect(calls(c.log.root).filter(x => x === 'update')).toHaveLength(1);
 });
+it('stops on coverage alone and gives the human the actual gate threshold', async () => {
+  const c = setup();
+  c.sonar = sonar(c.config, c.signal, url => {
+    if (typeof url === 'string' && url.includes('issues/search')) return Promise.resolve(Response.json({ issues: [] }));
+    if (typeof url === 'string' && url.includes('project_status')) return Promise.resolve(Response.json({ projectStatus: { conditions: [
+      { status: 'ERROR', metricKey: 'new_coverage', comparator: 'LT', actualValue: '0.0', errorThreshold: '80' },
+    ] } }));
+    return Promise.resolve(Response.json({ pullRequests: [{ key: '42', status: { qualityGateStatus: 'ERROR' }, commit: { sha: 'head1' } }] }));
+  });
+  expect(await status(c)).toBe('gate_failed');
+  const reason = 'coverage on new code is 0.0%, needs at least 80%';
+  expect(c.log.rows.find(r => r.type === 'sonar')?.data.reason).toBe(reason);
+  expect(c.log.rows.some(r => r.type === 'return')).toBe(false);
+  expect(calls(c.log.root).filter(call => call === 'mend')).toHaveLength(1);
+  report(c.log.root, facts(c.log.rows, c.config));
+  const text = readFileSync(join(c.log.root, 'report.md'), 'utf8');
+  expect(text.split('## Needs a human')[1]?.split('##')[0]).toContain(reason);
+});
+
+it.each([true, false])('retries a stale updated head without repeating work or quarantining: catches up %s', async catches => {
+  const c = setup();
+  const { sonar: check, github } = c;
+  const find = github.find.bind(github);
+  c.sonar = () => {
+    c.sonar = check;
+    return Promise.resolve({ status: 'ERROR', sha: 'head1', issues: 'fix', conditions: 'coverage low', coverageOnly: true });
+  };
+  let polls = 0;
+  github.find = async branch => {
+    const pull = await find(branch);
+    if (pull?.head === 'head2' && (++polls <= 2 || !catches)) return { ...pull, head: 'head1' };
+    return pull;
+  };
+  const start = c.log.clock.now();
+  await queue(c, { ...options, until: start + 180100 });
+  expect(c.log.clock.now() - start).toBe(catches ? 6000 : 180100);
+  expect(c.log.rows.filter(r => r.type === 'landing_error')).toHaveLength(catches ? 0 : 2);
+  expect(c.log.rows.some(r => r.type === 'crash')).toBe(false);
+  expect(c.log.rows.find(r => r.type === 'return')?.data.reason).toBe('SonarQube ERROR: coverage low: fix');
+  expect(calls(c.log.root).filter(x => x === 'push')).toHaveLength(2);
+  expect(calls(c.log.root).includes('merge')).toBe(catches);
+});
+
 it.each(['stale', 'missing'])('leaves %s analysis open', async mode => {
   const c = setup();
   c.sonar = () => mode === 'stale' ? Promise.resolve({ status: 'OK', sha: 'old', issues: '' }) : Promise.reject(new Error('offline'));

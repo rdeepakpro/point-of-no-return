@@ -62,6 +62,7 @@ const labels: Record<string, string> = {
   dry_run: 'repair accepted but not published', open: 'pull request open', exhausted: 'repair attempts exhausted',
   unfinished: 'work interrupted', not_reached: 'not reached', not_repairable: 'no repair available',
   merged_failed: 'merged but failed verification', quarantined: 'stopped after repeated crashes',
+  gate_failed: 'SonarQube gate failed',
   gate_timeout: 'timed out waiting for SonarQube', head_changed: 'pull request changed or closed',
 };
 function needsHuman(i: Item) {

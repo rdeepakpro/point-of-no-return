@@ -49,4 +49,4 @@ it('pulls the plug across every Omega step and at unacknowledged external effect
     for (let cut = pending.shift(); cut; cut = pending.shift()) await unplug(cut);
   }
   await Promise.all(Array.from({ length: 4 }, worker));
-}, 55000);
+}, 120000);

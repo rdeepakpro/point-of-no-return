@@ -11,7 +11,9 @@ import { lock } from '../../src/crew/lock.js';
 import { clerkFacts, facts, report } from '../../src/crew/report.js';
 import { order } from '../../src/crew/patrol.js';
 import { environment } from '../../src/crew/process.js';
-import { clock, item } from '../fixtures/crew.js';
+import { land, publish } from '../../src/crew/landing.js';
+import type { Job } from '../../src/crew/ports.js';
+import { clock, fake, item } from '../fixtures/crew.js';
 
 const roots: string[] = [];
 function setup() {
@@ -20,6 +22,29 @@ function setup() {
   return new Events(root, clock());
 }
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true }); });
+
+function openJob(): Job {
+  return { ...item, attempt: 1, branch: 'repair', reason: '', feedback: '', loss: '', sha: 'head1', pr: 42,
+    after: { ...item.before, verdict: 'SAFE' }, outcome: 'open' };
+}
+
+it('checks the remote before treating a stale GitHub head as a changed branch', async () => {
+  const c = fake(setup()), job = openJob();
+  c.github.find = () => Promise.resolve({ number: 42, head: 'old', state: 'OPEN' });
+  c.git.remote = () => Promise.resolve('head1');
+  await land(c, job);
+  expect(job.outcome).toBe('open');
+  c.git.remote = () => Promise.resolve('different');
+  await land(c, job);
+  expect(job.outcome).toBe('head_changed');
+});
+
+it.each(['CLOSED', 'MERGED', 'OPEN'])('does not wait on an unrelated or closed %s PR', async state => {
+  const c = fake(setup()), start = c.log.clock.now();
+  c.github.find = () => Promise.resolve({ number: state === 'OPEN' ? 99 : 42, head: 'old', state });
+  await expect(publish(c, openJob())).rejects.toThrow('Unrelated');
+  expect(c.log.clock.now()).toBe(start);
+});
 
 it('refuses upstream, path escapes and nonpositive caps', () => {
   const c = config();

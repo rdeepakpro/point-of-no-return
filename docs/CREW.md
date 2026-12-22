@@ -33,7 +33,9 @@ An Omega workflow (`defineWorkflow`, `AgentWorkflowRunner`), with its checkpoint
 - `rehearse_after` rehearses a private preview to determine the commit message, then checks the exact labelled commit before review. A changed proof goes back to the Mender.
 - `publish` pushes the branch and opens the pull request, then the workflow ends. Landing is separate, so a slow SonarQube never blocks the next repair.
 
-**Landing** (code only, polled between workflows): find the pull request, require SonarQube OK where the analyzed commit equals the head commit, merge with a head-commit match, re-rehearse the merged file, record. ERROR returns SonarQube's issues to the Mender if returns remain. No answer within a configured time leaves the pull request open and says so.
+**Landing** (code only, polled between workflows): find the pull request, require SonarQube OK where the analyzed commit equals the head commit, merge with a head-commit match, re-rehearse the merged file, record. After a push, publication polls GitHub every 3 seconds for up to 90 seconds; lag is retryable, not a crash. Landing checks the remote branch before treating a different reported head as a change. ERROR returns the failed conditions and issues to the Mender if returns remain. Coverage alone with no issues stops as `gate_failed` under Needs a human. No answer within a configured time leaves the pull request open and says so.
+
+The fork workflow rehearses changed migrations in a read-only job before the separate authenticated scan. Coverage means **lines executed by the rehearsal**, not hand-written tests. Only trial executions count; the parent checks worker counters against the original TypeScript maps. The default gate is unchanged.
 
 ## Order of work
 
