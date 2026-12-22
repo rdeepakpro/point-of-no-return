@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { afterEach, expect, it } from 'vitest';
 import { config, identifier, validate } from '../../src/crew/config.js';
+import { usage } from '../../src/crew/tirion.js';
+import { findings } from '../../src/crew/findings.js';
 import { check } from '../../src/crew/diff.js';
 import { Events, verify } from '../../src/crew/events.js';
 import { lock } from '../../src/crew/lock.js';
@@ -66,6 +68,27 @@ it('discards an invented number and uses the plain report', () => {
   expect(markdown()).not.toContain('987654321');
   report(log.root, data, 'Rehearsed 1 migration.');
   expect(markdown()).toContain('Rehearsed 1 migration.');
+});
+it('renders historical truncated differences as prose without inferring a proof', () => {
+  const log = setup();
+  log.emit('verdict', { verdict: 'BROKEN' }, 'M:0:scan');
+  log.emit('outcome', { status: 'exhausted', reason: '[{"changed":{"data":[{"name":"public.t","beforeCount":1,"afterCount":0,' }, 'M:3:outcome');
+  expect(facts(log.rows, config()).items[0]).toMatchObject({ reason: '1 row of t stays lost', kind: 'none' });
+});
+it('reads compound durations, token counts and the final completion only', () => {
+  const prefix = 'tirion: completed in ';
+  expect(usage(prefix + '1m 36s · gpt-6.3-astra · 17,456 input · 177 output')).toEqual({
+    model: 'gpt-6.3-astra', input: 17456, output: 177, durationMs: 96000 });
+  expect(usage(prefix + '1s\n' + prefix + '1h 2m 3s 456ms · input tokens: 20 · output=9'))
+    .toMatchObject({ input: 20, output: 9, durationMs: 3723456 });
+  expect(usage(prefix + '2.5s input=100 output=22')).toMatchObject({ input: 100, output: 22, durationMs: 2500 });
+  expect(usage('no completion')).toEqual({ model: 'unknown', input: 0, output: 0, durationMs: 0 });
+});
+it('subtracts shifted SonarJS findings with multiplicity using TypeScript syntax only', () => {
+  const before = 'class A { down(n: number) { run(n - n) } }';
+  const diff = (after: string) => findings({ before, after, files: ['a.ts'] });
+  expect(diff('\n' + before)).toEqual([]);
+  expect(diff(before.replace('run(n - n)', 'run(n - n); stop(n - n)'))).toEqual([expect.stringContaining('sonarjs/no-identical-expressions')]);
 });
 it('prioritizes released breakage then newest first', () => {
   const recent = { ...item, timestamp: 5 };

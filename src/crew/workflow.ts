@@ -3,13 +3,32 @@ import { AgentWorkflowRunner, createOmega, defineTool, defineWorkflow, outputSte
 import { diagnose, inspect } from './agents.js';
 import { check } from './diff.js';
 import { publicText } from './events.js';
-import { publish, sendBack } from './landing.js';
+import { findings } from './findings.js';
+import { repair } from './repair.js';
+import { description, publish, sendBack } from './landing.js';
 import { type Crew, type Job, keyOf } from './ports.js';
 import { atomic, digest, read } from './storage.js';
 import { mend } from './tirion.js';
 
 interface Snapshot { job: Job; checkpoint: AgentWorkflowCheckpoint }
 type Action = (job: Job) => string | Promise<string>;
+async function rehearseAfter(c: Crew, job: Job) {
+  // The proof determines the commit message. Rehearse the labelled SHA too, not just its tree.
+  const preview = await c.effects.run(keyOf(job, 'preview'), () => c.git.candidate(job));
+  job.after = await c.effects.run(keyOf(job, 'preview_result'), () => c.engine.one(job, preview));
+  const message = description(job);
+  if (repair(job) !== 'none') {
+    const head = await c.effects.run(keyOf(job, 'candidate'), () => c.git.candidate(job));
+    job.sha = head;
+    job.after = await c.engine.one(job, head);
+  }
+  const kind = repair(job);
+  c.log.emit('after', { verdict: job.after.verdict, kind, reason: publicText(job.after.detail) }, keyOf(job, 'after'), 'Rehearser');
+  if (kind === 'none') return job.after.detail || job.after.verdict;
+  if (description(job) !== message) return 'Recovery changed when rehearsing the labelled commit';
+  job.feedback = '';
+  return '';
+}
 function graph(c: Crew, initial: Job) {
   const steps: OmegaWorkflowStep[] = [], edges: ReturnType<typeof workflowEdge>[] = [];
   const state = { job: structuredClone(initial), error: undefined as unknown };
@@ -39,7 +58,8 @@ function graph(c: Crew, initial: Job) {
     return ['BROKEN', 'LOSSY', 'DRIFT'].includes(job.before.verdict) ? 'diagnose' : 'record_only';
   });
   node('diagnose', 'Surveyor', ['mend', 'record_only'], async job => {
-    if (await diagnose(c, job)) return 'mend';
+    const alreadyPartial = job.before.verdict === 'LOSSY' && job.before.recovery?.kind === 'partial';
+    if (await diagnose(c, job) && !alreadyPartial) return 'mend';
     job.outcome = 'not_repairable';
     return 'record_only';
   });
@@ -59,14 +79,13 @@ function graph(c: Crew, initial: Job) {
     });
     node('check_diff' + suffix, 'Inspector', ['rehearse_after' + suffix, back], job => {
       if (!job.change) throw new Error('Missing change');
-      return decision(job, check(job.file, job.change), 'rehearse_after' + suffix);
+      const invalid = check(job.file, job.change);
+      const added = invalid ? [] : findings(job.change);
+      c.log.emit('lint', { count: added.length }, keyOf(job, 'lint'), 'Inspector');
+      return decision(job, invalid || added.join('\n'), 'rehearse_after' + suffix);
     });
     node('rehearse_after' + suffix, 'Rehearser', ['inspect' + suffix, back], async job => {
-      const ref = await c.effects.run(keyOf(job, 'candidate'), () => c.git.candidate(job));
-      job.sha = ref;
-      job.after = await c.engine.one(job, ref);
-      c.log.emit('after', { verdict: job.after.verdict }, keyOf(job, 'after'), 'Rehearser');
-      return decision(job, job.after.verdict === 'SAFE' ? '' : job.after.detail || job.after.verdict, 'inspect' + suffix);
+      return decision(job, await rehearseAfter(c, job), 'inspect' + suffix);
     });
     node('inspect' + suffix, 'Inspector', ['publish', back], async job => decision(job, await inspect(c, job), 'publish'));
   }

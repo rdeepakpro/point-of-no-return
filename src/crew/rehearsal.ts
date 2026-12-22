@@ -7,13 +7,15 @@ import { identifier, type Config } from './config.js';
 import { database, type Git } from './git.js';
 import { type Evidence, type Item, type Rehearsal } from './ports.js';
 import { type Execute } from './process.js';
+import { combine, explain } from './repair.js';
 import { atomic, lines } from './storage.js';
 
 interface Registration { name: string; file?: string; timestamp: number; excluded?: string }
 export function evidence(r: Result): Evidence {
-  const detail = JSON.stringify([r.seeded, r.empty].map(mode => ({ verdict: mode.verdict, failure: mode.failure,
-    irreversible: mode.irreversible, changed: mode.down, restoredDefaults: mode.restoredDefaults, unseeded: mode.touchedUnseeded }))).slice(0, 10000);
-  return { verdict: r.verdict, detail, released: Boolean(r.metadata?.release) };
+  const { seeded, empty, verdict } = r;
+  const recovery = combine([seeded, empty]);
+  const detail = explain(seeded.verdict === verdict ? seeded : empty, recovery);
+  return { verdict, detail, recovery, modes: { seeded, empty }, released: Boolean(r.metadata?.release) };
 }
 export class Engine implements Rehearsal {
   private readonly target: string;

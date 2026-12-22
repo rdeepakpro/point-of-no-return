@@ -9,6 +9,7 @@ export type Verdict = typeof priority[number];
 export type Phase = 'baseline' | 'seed' | 'snapshot' | 'up' | 'down' | 'isolation' | 'skip';
 export interface Failure { phase: Phase; message: string; sqlstate?: string; migration?: boolean }
 export interface Evidence {
+  recovery?: Recovery;
   method: 'transaction' | 'copy' | 'none';
   unseeded: Unseeded[];
   touchedUnseeded?: string[];
@@ -19,7 +20,9 @@ export interface Evidence {
   irreversible?: string;
   restoredDefaults?: { table: string; column: string; value: string }[];
 }
-export interface Outcome extends Evidence { verdict: Verdict; durationMs: number }
+export interface Loss { table: string; columns?: string[]; rows: number }
+export interface Recovery { kind: 'full' | 'partial' | 'none'; lost: Loss[]; reason?: string }
+export interface Outcome extends Evidence { verdict: Verdict; durationMs: number; recovery: Recovery }
 
 export function failure(phase: Phase, error: unknown): Failure {
   const code = sqlstate(error);

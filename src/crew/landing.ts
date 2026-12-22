@@ -1,13 +1,17 @@
 import { publicText } from './events.js';
 import { type Crew, type Job, keyOf } from './ports.js';
+import { losses, repair } from './repair.js';
 import { reserve } from './tirion.js';
 
 const signature = '🤖 Repaired by Tirion, rehearsed and landed by the Point of No Return night crew on Omega';
-export function description(job: Job, after = job.after?.verdict) {
-  return `Repair rollback for ${job.name}\n\nBroken: ${publicText(job.reason)}\nRehearsal: ${job.before.verdict} → ${after}.\nUnrecoverable: ${publicText(job.loss) || 'none identified'}.\nTirion wrote the repair.\n\nNight-Key: ${keyOf(job, 'mend')}\n${signature}`;
+export function description(job: Job) {
+  const partial = repair(job) === 'partial';
+  const title = partial ? 'Partially repair' : 'Repair';
+  const loss = partial ? losses(job.after?.recovery?.lost ?? []) : 'none observed';
+  return `${title} rollback of ${job.name}\n\nBefore: ${publicText(job.before.detail)}\nRehearsal: ${job.before.verdict} → ${job.after?.verdict}.\nUnrecoverable: ${publicText(loss)}.\nTirion wrote the repair.\n\nNight-Key: ${keyOf(job, 'mend')}\n${signature}`;
 }
 export async function publish(c: Crew, job: Job) {
-  if (job.after?.verdict !== 'SAFE') throw new Error('No passing rehearsal');
+  if (repair(job) === 'none') throw new Error('No passing rehearsal');
   const body = description(job);
   const sha = await c.effects.run(keyOf(job, 'commit'), () => c.git.commit(job), () => c.git.committed(job, keyOf(job, 'mend')));
   if (job.sha !== sha) throw new Error('Commit differs from rehearsed head');
@@ -15,11 +19,13 @@ export async function publish(c: Crew, job: Job) {
   const open = keyOf(job, 'open');
   if (!job.pr) reserve(c, 'pulls', open);
   await c.effects.run(keyOf(job, 'push'), () => c.git.push(job.branch, sha, job), async () => (await c.git.remote(job.branch)) === sha || undefined);
+  const previous = job.pr;
   job.pr = await c.effects.run(open, () => c.github.open(job.branch, body), async () => {
     const pull = await c.github.find(job.branch);
     if (pull && (pull.head !== sha || pull.state !== 'OPEN')) throw new Error('Unrelated or closed pull request');
     return pull?.number;
   });
+  if (previous) await c.effects.run(keyOf(job, 'update'), () => c.github.update(previous, body));
   job.opened = c.log.clock.now();
   job.outcome = 'open';
   c.log.once('pull', { pr: job.pr, sha }, open);
@@ -51,7 +57,7 @@ async function approved(c: Crew, job: Job, pr: number, sha: string) {
 }
 export async function land(c: Crew, job: Job) {
   const { sha, pr } = job;
-  if (!pr || !sha || c.dry || job.after?.verdict !== 'SAFE') throw new Error('Invalid landing');
+  if (!pr || !sha || c.dry || repair(job) === 'none') throw new Error('Invalid landing');
   const pull = await c.github.find(job.branch);
   if (pull?.number !== pr || pull.head !== sha || pull.state === 'CLOSED') { job.outcome = 'head_changed'; return; }
   if (pull.merged) {
@@ -65,6 +71,9 @@ export async function land(c: Crew, job: Job) {
   c.log.once('merge', { pr, sha: job.merged }, keyOf(job, 'merge'));
   const ref = job.merged;
   const result = await c.effects.run(keyOf(job, 'rehearse_merged'), () => c.engine.one(job, ref));
-  job.outcome = result.verdict === 'SAFE' ? 'merged' : 'merged_failed';
-  c.log.once('merged_verdict', { verdict: result.verdict }, keyOf(job, 'rehearse_merged'), 'Rehearser');
+  job.after = result;
+  const kind = repair(job);
+  job.outcome = kind === 'none' ? 'merged_failed' : 'merged';
+  if (kind === 'none') job.feedback = result.detail;
+  c.log.once('merged_verdict', { verdict: result.verdict, kind, reason: publicText(result.detail) }, keyOf(job, 'rehearse_merged'), 'Rehearser');
 }

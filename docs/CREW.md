@@ -5,7 +5,7 @@ One command, `npm run night`, works through a target's failing rollbacks until m
 ## Principles
 
 1. **Code decides facts, models make judgements.** Rehearsals, diffs, scheduling, merging and counting are plain code. A model diagnoses, repairs, reviews and writes prose. No model output can change a verdict, open a gate or alter a number.
-2. **Nothing merges on a promise.** A merge needs a passing rehearsal of the exact commit, a diff confined to the `down` body, the Inspector's approval, and SonarQube's OK on that same commit.
+2. **Nothing merges on a promise.** A merge needs a passing rehearsal of the exact commit (a full or proven partial repair, defined below), a diff confined to the `down` body with no new findings from Sonar's published JavaScript and TypeScript rules, the Inspector's approval, and SonarQube's OK on that same commit.
 3. **Data that `up` destroyed cannot be repaired.** The crew says so and moves on.
 4. **Every outside action is safe to repeat.** Omega re-runs the step that was in flight when the process died.
 
@@ -29,6 +29,8 @@ An Omega workflow (`defineWorkflow`, `AgentWorkflowRunner`), with its checkpoint
 
 - Not repairable: skip to `record_only`.
 - `check_diff`, `rehearse_after` or `inspect` may send it back to `mend` with the reason, at most twice, then it is recorded as failed.
+- `check_diff` runs recommended SonarJS rules without type services on both sources in memory. Only additional occurrences are returned; the log records the count. This does not replace the hosted gate.
+- `rehearse_after` rehearses a private preview to determine the commit message, then checks the exact labelled commit before review. A changed proof goes back to the Mender.
 - `publish` pushes the branch and opens the pull request, then the workflow ends. Landing is separate, so a slow SonarQube never blocks the next repair.
 
 **Landing** (code only, polled between workflows): find the pull request, require SonarQube OK where the analyzed commit equals the head commit, merge with a head-commit match, re-rehearse the merged file, record. ERROR returns SonarQube's issues to the Mender if returns remain. No answer within a configured time leaves the pull request open and says so.
@@ -36,6 +38,19 @@ An Omega workflow (`defineWorkflow`, `AgentWorkflowRunner`), with its checkpoint
 ## Order of work
 
 BROKEN in released migrations, then BROKEN elsewhere, then LOSSY and DRIFT, newest first within each. LOSSY items get a diagnosis; only those with a repairable part go to the Mender. When the queue is empty, patrol: at an interval, fetch the upstream default branch, rehearse migrations that are new or changed, and queue failures. An idle patrol logs that it found nothing.
+
+## Full and partial repairs
+
+A repair is **full** when the rehearsal afterwards is SAFE. Many broken rollbacks cannot reach that: `up` deleted rows, so even a perfect `down` returns an empty table. Such a repair is **partial**, and can still land, but only when the engine proves all of this from the snapshots, without a model:
+
+- `down` runs without error in both modes, and the empty-database mode restores the schema exactly, or differs only as the last point allows.
+- Every difference in data lies in a table or column that `up` itself removed. Everything that survived `up` is identical to the original.
+- Nothing was invented: rows of a removed table stay absent, and values of a removed column are null or that column's original default.
+- A restored column may be nullable where the original was not, because its values are gone. No other schema difference is allowed.
+
+The engine compares surviving cells by primary key, or as a sorted multiset with duplicates when no key exists. It checks all rows, not the first mismatch recorded in a difference, and never executes a default expression to guess a value. Each mode records `recovery` separately. The crew requires proof in both modes, before publication and after merge. Only BROKEN → LOSSY can land as partial. LOSSY or DRIFT must become SAFE; for LOSSY already proved partial, record the Surveyor's diagnosis without calling the Mender.
+
+Otherwise it is not a repair. A partial repair is always labelled as such in the commit, pull request, log and report, together with what stays lost. The migration's verdict remains LOSSY; it is never counted as SAFE.
 
 ## Repeat safety
 

@@ -46,6 +46,9 @@ it('targets only the fork and uses an exact-head merge', async () => {
   const c = config(), gh = github(c, exec);
   expect(await gh.open('test', 'body')).toBe(7);
   expect(await gh.merge(7, 'head')).toBe('merged');
+  await gh.update(7, 'Repair rollback of Example1\n\nVerified');
+  expect(args.at(-1)).toEqual(['pr', 'edit', '7', '--title', 'Repair rollback of Example1', '--body',
+    'Repair rollback of Example1\n\nVerified', '--repo', c.fork]);
   expect(args.every(a => a.at(-2) === '--repo' && a.at(-1) === c.fork)).toBe(true);
   expect(args[2]).toEqual(['pr', 'merge', '7', '--merge', '--match-head-commit', 'head', '--repo', c.fork]);
 });

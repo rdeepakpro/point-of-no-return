@@ -22,6 +22,9 @@ export function github(c: Config, exec: Execute): GitHub {
       if (!pull) throw new Error('Cannot confirm pull request');
       return pull.number;
     },
+    async update(number, body) {
+      await gh('edit', String(number), '--title', body.split('\n')[0] ?? 'Repair rollback', '--body', body);
+    },
     async merge(number, sha) {
       await gh('merge', String(number), '--merge', '--match-head-commit', sha);
       const row = JSON.parse(await gh('view', String(number), '--json', 'state,mergeCommit')) as View;

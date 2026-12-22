@@ -38,16 +38,18 @@ export function fake(log: Events, crash = ''): Crew {
   return { log, effects: new Effects(log), config: c, signal: new AbortController().signal, dry: false,
     engine: {
       scan() { effect('scan'); return Promise.resolve([item]); },
-      one(_, ref) { effect(ref === 'landed' ? 'rehearse_merged' : 'rehearse_after'); return Promise.resolve(safe); } },
+      one(_, ref) { effect(({ landed: 'rehearse_merged', preview: 'preview_result' } as Record<string, string>)[ref] ?? 'rehearse_after'); return Promise.resolve(safe); } },
     git: {
       source: () => Promise.resolve(before), prepare: () => Promise.resolve(log.dir),
       changes: () => Promise.resolve({ files: [item.file], before, after }),
-      candidate(job: Job) { effect('candidate'); return Promise.resolve('head' + (job.pr ? 2 : 1)); },
+      candidate(job: Job) {
+        if (!job.after) { effect('preview'); return Promise.resolve('preview'); }
+        effect('candidate'); return Promise.resolve('head' + (job.pr ? 2 : 1)); },
       committed: job => Promise.resolve(history().includes('commit') && job.sha === sha() ? sha() : undefined),
       commit() { effect('commit'); return Promise.resolve(sha()); },
       remote: () => Promise.resolve(history().includes('push') ? 'head' + history().filter(v => v === 'push').length : ''),
       push() { effect('push'); return Promise.resolve(true); }, upstream: () => Promise.resolve('pin') },
-    github: { find: () => Promise.resolve(find()), open() { effect('open'); return Promise.resolve(42); },
+    github: { update() { effect('update'); return Promise.resolve(); }, find: () => Promise.resolve(find()), open() { effect('open'); return Promise.resolve(42); },
       merge() { effect('merge'); return Promise.resolve('landed'); } },
     sonar() { effect('sonar'); return Promise.resolve({ status: 'OK', sha: sha(), issues: '' }); },
     exec(cmd) {

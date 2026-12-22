@@ -23,7 +23,7 @@ function child(root: string, crash: string) {
   });
 }
 const steps = ['rehearse_before', 'diagnose', 'mend', 'check_diff', 'rehearse_after', 'inspect', 'publish'];
-const effects = ['scan', 'mend', 'rehearse_after', 'commit', 'push', 'open', 'sonar', 'merge', 'rehearse_merged'];
+const effects = ['scan', 'mend', 'preview', 'preview_result', 'candidate', 'rehearse_after', 'commit', 'push', 'open', 'sonar', 'merge', 'rehearse_merged'];
 const cuts = [...steps, 'finished:inspect', 'finished:publish', ...effects.map(name => 'effect:' + name)];
 async function unplug(cut: string) {
   const root = mkdtempSync(join(tmpdir(), 'plug-'));
@@ -37,8 +37,8 @@ async function unplug(cut: string) {
     expect(rows.some(r => r.data.status === 'merged'), cut).toBe(true);
     for (const row of finished) expect(rows.filter(r => r.type === 'step' && r.key === row.key), cut).toHaveLength(1);
     const history = calls(root);
-    for (const name of [...effects, 'inspect', 'diagnose', 'candidate']) {
-      const inFlight = cut === 'effect:' + name && ['scan', 'mend', 'rehearse_after', 'sonar', 'rehearse_merged'].includes(name);
+    for (const name of [...effects, 'inspect', 'diagnose']) {
+      const inFlight = cut === 'effect:' + name && ['scan', 'mend', 'preview', 'preview_result', 'candidate', 'rehearse_after', 'sonar', 'rehearse_merged'].includes(name);
       expect(history.filter(v => v === name), `${cut}: ${name}`).toHaveLength(inFlight ? 2 : 1);
     }
   } finally { rmSync(root, { recursive: true }); }

@@ -90,7 +90,7 @@ export class Git implements Checkout {
     const tree = await this.git('write-tree');
     await this.git('reset', 'HEAD', '--', job.file);
     const parent = job.pr ? await this.git('rev-parse', `refs/heads/${job.branch}`) : job.base;
-    const sha = await this.git('commit-tree', tree, '-p', parent, '-m', description(job, 'SAFE'));
+    const sha = await this.git('commit-tree', tree, '-p', parent, '-m', job.after ? description(job) : `Preview rollback of ${job.name}`);
     if (await this.git('diff', '--name-only', job.base, sha) !== job.file) throw new Error('Unexpected tree');
     return sha;
   }

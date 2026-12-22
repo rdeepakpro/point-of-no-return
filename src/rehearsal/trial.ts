@@ -7,6 +7,7 @@ import { catalog, snapshot, type Table } from '../database/snapshot.js';
 import type { Migration } from '../migrations/discover.js';
 import type { Direction } from '../sandbox/execute.js';
 import type { Metadata } from '../sandbox/protocol.js';
+import { prove } from './recovery.js';
 import { compare } from './compare.js';
 import { erased, failure, verdict, type Evidence, type Outcome, type Phase } from './verdict.js';
 
@@ -57,29 +58,47 @@ function observe(step: Step, evidence: Evidence, db: PGlite, missing: Map<string
   return { run, touched, truncated: () => truncate };
 }
 
+function constant(expression: string | null) {
+  if (!expression) return false;
+  return /^'(?:[^']|'')*'(?:::[\w ."]+)?$/.test(expression) || /^(?:-?\d+(?:\.\d+)?|true|false)(?:::[\w ."]+)?$/.test(expression);
+}
+
+function droppedColumns(evidence: Evidence, name: string) {
+  const change = evidence.up?.schema.find(item => item.name === name);
+  if (!change?.before || !change.after) return [];
+  const old = (JSON.parse(change.before) as Table).columns;
+  const up = (JSON.parse(change.after) as Table).columns;
+  const down = evidence.down?.schema.find(item => item.name === name);
+  const restored = down?.after ? (JSON.parse(down.after) as Table).columns : old;
+  if (restored.length !== old.length || restored.some((c, i) => c.name !== old[i]?.name)) return [];
+  return [...restored.entries()].filter(([, column]) => !up.some(c => c.name === column.name) && constant(column.expression));
+}
+
 // A single row has no matching ambiguity. Require a dropped and re-added column,
 // a literal default, and PostgreSQL's own fast-default value matching the new cell.
 async function restoredDefaults(db: PGlite, evidence: Evidence) {
   for (const diff of evidence.down?.data ?? []) {
     if (diff.beforeCount !== 1 || diff.afterCount !== 1) continue;
-    const change = evidence.up?.schema.find(item => item.name === diff.name);
-    if (!change?.before || !change.after) continue;
-    const old = (JSON.parse(change.before) as Table).columns;
-    const up = (JSON.parse(change.after) as Table).columns;
-    const down = evidence.down?.schema.find(item => item.name === diff.name);
-    const restored = down?.after ? (JSON.parse(down.after) as Table).columns : old;
-    if (restored.length !== old.length || restored.some((c, i) => c.name !== old[i]?.name)) continue;
-    for (const [i, column] of restored.entries()) {
-      if (up.some(c => c.name === column.name) || !column.expression ||
-          !/^(?:'(?:[^']|'')*'|-?\d+(?:\.\d+)?|true|false)(?:::[\w ."]+)?$/.test(column.expression)) continue;
+    for (const [i, column] of droppedColumns(evidence, diff.name)) {
       const result = await db.query<{ value: string }>(`SELECT ($2::text[])[${i + 1}] AS value
         FROM pg_attribute WHERE attrelid=$3::regclass AND attname=$4 AND atthasmissing
         AND ($1::text[])[${i + 1}] IS DISTINCT FROM ($2::text[])[${i + 1}]
         AND (attmissingval::text::text[])[1] = ($2::text[])[${i + 1}]`,
       [diff.before, diff.after, diff.name, column.name]);
       const [match] = result.rows;
-      if (match) (evidence.restoredDefaults ??= []).push({ table: diff.name, column: column.name, value: match.value });
+      if (!match) continue;
+      evidence.restoredDefaults ??= [];
+      evidence.restoredDefaults.push({ table: diff.name, column: column.name, value: match.value });
     }
+  }
+}
+
+async function populate(db: PGlite, tables: Table[], step: Step, evidence: Evidence, missing: Map<string, Table>) {
+  if (step.copy) await db.exec('BEGIN');
+  evidence.unseeded = await seed(db, tables);
+  if (step.copy) await db.exec('COMMIT');
+  for (const table of tables) {
+    if (evidence.unseeded.some(item => item.table === table.name)) missing.set(table.name, table);
   }
 }
 
@@ -91,12 +110,7 @@ async function trial(db: PGlite, step: Step, seeded: boolean, evidence: Evidence
     const tables = await catalog(db, step.book?.oid);
     if (seeded) {
       phase = 'seed';
-      if (step.copy) await db.exec('BEGIN');
-      evidence.unseeded = await seed(db, tables);
-      if (step.copy) await db.exec('COMMIT');
-      for (const table of tables) {
-        if (evidence.unseeded.some(item => item.table === table.name)) missing.set(table.name, table);
-      }
+      await populate(db, tables, step, evidence, missing);
     }
     phase = 'snapshot';
     const before = await snapshot(db, tables);
@@ -110,18 +124,25 @@ async function trial(db: PGlite, step: Step, seeded: boolean, evidence: Evidence
     phase = 'down';
     await observer.run('down');
     phase = 'snapshot';
-    evidence.down = compare(before, await snapshot(db, await catalog(db, step.book?.oid)));
+    const down = await snapshot(db, await catalog(db, step.book?.oid));
+    evidence.down = compare(before, down);
     await restoredDefaults(db, evidence);
+    evidence.recovery = await prove(db, before, up, down, evidence.down).catch(() =>
+      ({ kind: 'none' as const, lost: [], reason: 'Could not verify restored rows' }));
   } catch (error) {
     if (!step.copy && (error instanceof NeedsCopy || sqlstate(error) === '25001')) throw new NeedsCopy();
     evidence.failure = failure(phase, error);
   }
+  checkUnseeded(evidence, missing, observer.touched);
+}
+
+function checkUnseeded(evidence: Evidence, missing: Map<string, Table>, touched: Set<string>) {
   for (const diff of [evidence.up, evidence.down]) {
     if (!diff) continue;
-    for (const { name } of [...diff.schema, ...diff.data]) if (missing.has(name)) observer.touched.add(name);
+    for (const { name } of [...diff.schema, ...diff.data]) if (missing.has(name)) touched.add(name);
   }
-  if (observer.touched.size) {
-    evidence.touchedUnseeded = [...observer.touched];
+  if (touched.size) {
+    evidence.touchedUnseeded = [...touched];
     evidence.failure ??= { phase: 'seed', message: `Touched unseeded: ${evidence.touchedUnseeded.join(', ')}` };
   }
 }
@@ -175,5 +196,8 @@ export async function rehearse(db: PGlite, step: Step, seeded: boolean): Promise
     }
     evidence.failure = failure('isolation', error);
   }
-  return { ...evidence, verdict: verdict(evidence), durationMs: performance.now() - start };
+  const result = verdict(evidence);
+  const recovery = evidence.recovery && ['SAFE', 'LOSSY', 'DRIFT'].includes(result)
+    ? evidence.recovery : { kind: 'none' as const, lost: [] };
+  return { ...evidence, recovery, verdict: result, durationMs: performance.now() - start };
 }

@@ -1,10 +1,14 @@
-import type { Verdict } from '../rehearsal/verdict.js';
+import type { Outcome, Recovery, Verdict } from '../rehearsal/verdict.js';
 import type { Config } from './config.js';
 import type { Effects } from './effects.js';
 import type { Events } from './events.js';
 import type { Execute } from './process.js';
 
-export interface Evidence { verdict: Verdict; detail: string; released: boolean }
+export interface Evidence {
+  verdict: Verdict; detail: string; released: boolean;
+  recovery?: Recovery;
+  modes?: { seeded: Outcome; empty: Outcome };
+}
 export interface Item { name: string; file: string; timestamp: number; base: string; before: Evidence }
 export interface Change { files: string[]; before: string; after: string }
 export interface Job extends Item {
@@ -27,6 +31,7 @@ export interface Pull { number: number; head: string; state: string; merged?: st
 export interface GitHub {
   find(branch: string): Promise<Pull | undefined>;
   open(branch: string, body: string): Promise<number>;
+  update(pr: number, body: string): Promise<void>;
   merge(pr: number, sha: string): Promise<string>;
 }
 export type Sonar = (pr: number) => Promise<{ sha: string; status: string; issues: string }>;

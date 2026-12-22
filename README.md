@@ -10,7 +10,7 @@ With dependencies present and Node ≥22.18, run **`npm run demo:plug`**. No bui
 
 ## Night crew
 
-The [crew design](docs/CREW.md) takes precedence over the [brief](docs/BRIEF.md). The Rehearser scans the pinned Activepieces history in one ordered replay. Released BROKEN migrations go first, followed by other BROKEN, LOSSY and DRIFT, newest first in each tier. Surveyor diagnoses the source and synthetic evidence; Mender edits an isolated sparse worktree. Code checks a single changed file and compares all bytes outside the TypeScript `down` body. Only a SAFE candidate can reach Inspector approval and publication. Diff, rehearsal, review and SonarQube share a budget of two returns. Landing polls between jobs, requires OK on the exact PR head, merges with a head match, then rehearses the merged revision. A late or stale gate leaves the PR open. A failed post-merge rehearsal is reported, not automatically reverted.
+The [crew design](docs/CREW.md) takes precedence over the [brief](docs/BRIEF.md). The Rehearser scans the pinned Activepieces history in one ordered replay. Released BROKEN migrations go first, followed by other BROKEN, LOSSY and DRIFT, newest first in each tier. Surveyor diagnoses the source and synthetic evidence; Mender edits an isolated sparse worktree. Code checks a single changed file and compares all bytes outside the TypeScript `down` body. `check_diff` compares SonarJS recommended findings in memory with the TypeScript parser, excluding rules that need type information. New findings go back to the Mender. A SAFE candidate or a proven partial repair of a BROKEN migration can reach the Inspector. LOSSY and DRIFT must reach SAFE; an already partial LOSSY rollback gets a diagnosis but no edit. Diff, rehearsal, review and SonarQube share a budget of two returns. Landing polls between jobs, requires OK on the exact PR head, merges with a head match, then rehearses the merged revision. A late or stale gate leaves the PR open. A failed post-merge rehearsal is reported, not automatically reverted.
 
 ### Running a real night
 
@@ -28,7 +28,7 @@ npm run night:report
 
 `runs/<id>/events.jsonl` is the synced source of truth. `night-shift.log` is the readable projection; `report.json` and `report.md` summarize facts, including incomplete and irreversible work. Clerk prose with unrecognized numbers is discarded. Verification checks sequence and SHA-256 linkage and reports gaps and the longest uninterrupted interval. A partial final line is archived in `torn.log` on recovery. This detects accidental damage or later edits, **not** a full rewrite or removal of a complete suffix. Keep private journals, checkpoints, worktrees and engine evidence confidential: they can contain source, model answers and synthetic row contents. Never supply production data or secrets.
 
-**Limits:** The service adapters and Activepieces corpus have not been validated against live accounts here. The demo proves recovery against fakes, not distributed exactly-once delivery if a remote service loses or delays acknowledgements. A killed scan can replay its unfinished batch. Replaying prerequisites for one migration can take about a minute. Patrol uses the reviewed manifest plus discoverable timestamped migration classes; changes to registration order, removed files, imports or the target's application behavior may require a human profile update. The fork must contain the relevant upstream base before publication. Unseeded tables, unsupported operations and excluded registrations are not proof of safety. Model refusals, limits, exhausted retries and quarantine remain visible in the log. Token totals depend on Tirion's completion lines.
+**Limits:** The first Activepieces trial observed a repaired crash with a row still missing. That is not proof of a successful landing; live publication and analysis must still be verified. The demo proves recovery against fakes, not distributed exactly-once delivery if a remote service loses or delays acknowledgements. A killed scan can replay its unfinished batch. Replaying prerequisites for one migration can take about a minute. Patrol uses the reviewed manifest plus discoverable timestamped migration classes; changes to registration order, removed files, imports or the target's application behavior may require a human profile update. The fork must contain the relevant upstream base before publication. Unseeded tables, unsupported operations and excluded registrations are not proof of safety. Model refusals, limits, exhausted retries and quarantine remain visible in the log. Token totals depend on Tirion's completion lines.
 
 ## Build and test
 
@@ -90,6 +90,14 @@ Before each history the engine creates `public.migrations` and records each succ
 ### Reading the results
 
 Version 1 includes `name` in manifest mode, `file`, `timestamp`, `network`, `assumptions`, `metadata`, `seeded`, `empty`, aggregate `verdict` and `durationMs`. Presence of `metadata.breaking` or `metadata.release` reports a field and its value, never a verdict input. If no instance ran, the parent can report simple declarations without evaluation (complex initializers as expression text, unavailable metadata as `null`). Each mode records method, elapsed time, unseeded tables, available before→up and before→down differences, and failures with phase, message and SQLSTATE when available.
+
+Each mode also records `recovery.kind` and `recovery.lost` (table, optional columns and row count). These are separate from verdicts. The morning report counts verified merges separately:
+
+- **Full repair**: SAFE in both modes.
+- **Partial repair**: BROKEN becomes LOSSY. Both modes finish and the full snapshots prove that only dropped tables or columns lost data. Removed tables stay empty; removed columns contain nulls or their original literal default. Only a removed column's NOT NULL requirement may be relaxed. The report names the remaining loss; it never adds a partial repair to SAFE.
+- **No repair**: missing proof or a failed check cannot authorize publication. A failed post-merge check is reported separately.
+
+Rehearsal verdicts:
 
 - **SAFE**: observed schema and unordered row multisets return exactly in both modes.
 - **BROKEN**: genuine rollback failure or a missing, extra or differently typed table, column or enum value.

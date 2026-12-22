@@ -14,6 +14,8 @@ export interface Table {
   name: string;
   relation: string;
   columns: Column[];
+  primaryKey: string[];
+  notNull: Record<string, string>;
   references: ForeignKey[];
   constraints: string[];
   indexes: string[];
@@ -24,6 +26,12 @@ export function quote(name: string) {
 
 const userSchema = `n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'`;
 const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS relation,
+  ARRAY(SELECT a.attname FROM pg_constraint k CROSS JOIN LATERAL unnest(k.conkey) WITH ORDINALITY u(i,pos)
+    JOIN pg_attribute a ON a.attrelid=k.conrelid AND a.attnum=i
+    WHERE k.conrelid=c.oid AND k.contype='p' ORDER BY pos) AS "primaryKey",
+  COALESCE((SELECT jsonb_object_agg(a.attname,format('%I %s',k.conname,pg_get_constraintdef(k.oid)))
+    FROM pg_constraint k JOIN pg_attribute a ON a.attrelid=k.conrelid AND a.attnum=k.conkey[1]
+    WHERE k.conrelid=c.oid AND k.contype='n'), '{}') AS "notNull",
   ARRAY(SELECT json_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),
     'nullable',NOT a.attnotnull,'expression',pg_get_expr(d.adbin,d.adrelid),
     'generated',a.attgenerated,'identity',a.attidentity,

@@ -3,6 +3,7 @@ import { land } from './landing.js';
 import { order, patrol } from './patrol.js';
 import { type Crew, Halt, type Job, keyOf } from './ports.js';
 import { atomic, digest, read } from './storage.js';
+import { losses, repair } from './repair.js';
 import { workflow } from './workflow.js';
 
 interface State {
@@ -11,8 +12,11 @@ interface State {
 }
 export interface Options { run: string; limit: number; until: number; pinned: string }
 function record(c: Crew, job: Job) {
-  c.log.once('outcome', { status: job.outcome ?? 'unknown', reason: publicText(job.feedback || job.reason),
-    loss: publicText(job.loss), pr: job.pr ?? 0 }, keyOf(job, 'outcome_' + job.outcome));
+  const kind = repair(job);
+  const proof = job.after?.recovery ?? job.before.recovery;
+  const loss = proof?.kind === 'full' ? '' : losses(proof?.lost ?? []) || job.loss;
+  c.log.once('outcome', { status: job.outcome ?? 'unknown', kind, reason: publicText(job.feedback || job.before.detail),
+    diagnosis: publicText(job.reason), loss: publicText(loss), pr: job.pr ?? 0 }, keyOf(job, 'outcome_' + job.outcome));
 }
 function unexpected(c: Crew, s: State, job: Job, error: unknown) {
   const message = error instanceof Error ? error.message : String(error);

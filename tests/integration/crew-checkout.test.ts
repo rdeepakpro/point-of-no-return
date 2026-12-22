@@ -66,6 +66,8 @@ it('keeps checkout sparse, builds a private candidate and only publishes the reh
   const push = calls.find(args => args.includes('push'));
   expect(push).toContain(`https://github.com/${config().fork}.git`);
   expect(push).not.toContain('--force');
+  expect(description(job)).toMatch(/^Repair rollback of Example1\n/);
+  expect(calls.find(args => args.includes('commit-tree'))).toContain(description(job));
   expect(description(job)).toMatch(/Night-Key: Example1:1:mend\n🤖 Repaired by Tirion, rehearsed and landed by the Point of No Return night crew on Omega$/);
 });
 it('uses a replay with both bounds at the same migration and no isolation bypass', async () => {

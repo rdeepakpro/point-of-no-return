@@ -32,7 +32,7 @@ export interface Options {
 interface History { db: PGlite; seeded: boolean; oid: number | undefined; blocked?: Failure }
 
 function untested(failure: Failure): Outcome {
-  return { verdict: 'UNTESTED', failure, method: 'none', durationMs: 0, unseeded: [] };
+  return { verdict: 'UNTESTED', recovery: { kind: 'none', lost: [] }, failure, method: 'none', durationMs: 0, unseeded: [] };
 }
 
 async function advance(history: History, step: Step) {
@@ -59,24 +59,31 @@ async function evaluate(history: History, step: Step, selected: boolean, more: b
   return outcome;
 }
 
-async function* replay(options: Options, populated: History, bare: History): AsyncGenerator<Result> {
-  const assumptions: Assumption[] = [];
-  let reportBlock = options.onBaselineBlocked;
+function prepareMode(history: History, step: Step, name: string | undefined, reason: string | undefined) {
+  if (reason) return untested({ phase: 'skip', message: reason });
+  if (history.oid !== undefined) step.book = { oid: history.oid, name };
+  else delete step.book;
+}
+
+function bounds(options: Options) {
   const from = options.migrations.findIndex(m => identity(m) === options.from);
   const to = options.migrations.findIndex(m => identity(m) === options.to);
   if (from < 0 || to < from) throw new Error('Invalid migration range');
-  for (const [index, migration] of options.migrations.entries()) {
-    if (index > to) break;
+  return { from, to };
+}
+
+async function* replay(options: Options, populated: History, bare: History): AsyncGenerator<Result> {
+  const assumptions: Assumption[] = [];
+  let reportBlock = options.onBaselineBlocked;
+  const { from, to } = bounds(options);
+  for (const [index, migration] of options.migrations.slice(0, to + 1).entries()) {
     const start = performance.now();
     const reason = migration.excluded ?? options.skip.get(identity(migration));
     const step: Step = { migration, execute: options.execute, copy: false };
     const name = reason ? undefined : migration.name ?? await className(migration.file);
     const mode = (history: History) => {
-      if (reason) return untested({ phase: 'skip', message: reason });
-      if (history.oid !== undefined) step.book = { oid: history.oid, name };
-      else delete step.book;
       // Advance at shard boundaries too, so baseline failures appear on the same result.
-      return evaluate(history, step, index >= from, index + 1 < options.migrations.length);
+      return prepareMode(history, step, name, reason) ?? evaluate(history, step, index >= from, index + 1 < options.migrations.length);
     };
     const seeded = await mode(populated);
     const empty = await mode(bare);
