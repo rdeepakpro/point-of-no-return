@@ -13,6 +13,7 @@ const dirs: string[] = [];
 async function setup() {
   const dir = await mkdtemp(join(tmpdir(), 'changes-'));
   dirs.push(dir);
+  vi.spyOn(process, 'cwd').mockReturnValue(tmpdir());
   const args = ['--root', 'fork', '--out', dir, '--head', head, '--base', base];
   const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
   return { args, dir, log };
@@ -58,4 +59,10 @@ it.each([false, true])('writes empty artifacts without launching a worker, missi
   expect(run).not.toHaveBeenCalled();
   expect(log).toHaveBeenCalledTimes(Number(missing));
   for (const file of ['results.jsonl', 'lcov.info']) expect(await readFile(join(dir, file), 'utf8')).toBe('');
+});
+
+it.each(['.', '..', '../elsewhere', '/elsewhere'])('refuses to write outside the current folder: %s', async out => {
+  const run = vi.fn<typeof cli>();
+  await expect(rehearseChanges(['--root', 'fork', '--out', out, '--head', head], run)).rejects.toThrow('inside the current folder');
+  expect(run).not.toHaveBeenCalled();
 });

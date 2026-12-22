@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { cli } from '../cli.js';
 
@@ -36,10 +36,13 @@ export async function rehearseChanges(args: string[], rehearse = cli, diff = cha
   if (!root || !out || !head || !revision.test(head) || (base && !revision.test(base))) {
     throw new Error('Expected --root, --out, --head <40 hex> and optional --base <40 hex or empty>');
   }
+  // The arguments may come from an automated caller, so never write outside the folder it runs in.
+  const folder = resolve(process.cwd(), out);
+  if (!folder.startsWith(process.cwd() + sep)) throw new Error('--out must be inside the current folder');
   const manifest = join(target, 'manifest.json');
   const selected = base ? await selection(manifest, await diff(root, base, head)) : undefined;
-  await mkdir(out, { recursive: true });
-  const results = join(out, 'results.jsonl'), coverage = join(out, 'lcov.info');
+  await mkdir(folder, { recursive: true });
+  const results = join(folder, 'results.jsonl'), coverage = join(folder, 'lcov.info');
   if (selected && !selected.names.size) {
     for (const file of [results, coverage]) await writeFile(file, '', { flag: 'wx' });
     return Number(selected.missing);
