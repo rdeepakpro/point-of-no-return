@@ -4,7 +4,7 @@ import { sqlstate, unsupported } from '../database/pglite.js';
 import { MigrationError, reason } from '../sandbox/protocol.js';
 import type { Differences } from './compare.js';
 
-const priority = ['UNTESTED', 'POINT_OF_NO_RETURN', 'BROKEN', 'LOSSY', 'SAFE'] as const;
+const priority = ['UNTESTED', 'POINT_OF_NO_RETURN', 'BROKEN', 'LOSSY', 'DRIFT', 'SAFE'] as const;
 export type Verdict = typeof priority[number];
 export type Phase = 'baseline' | 'seed' | 'snapshot' | 'up' | 'down' | 'isolation' | 'skip';
 export interface Failure { phase: Phase; message: string; sqlstate?: string; migration?: boolean }
@@ -17,6 +17,7 @@ export interface Evidence {
   up?: Differences;
   down?: Differences;
   irreversible?: string;
+  restoredDefaults?: { table: string; column: string; value: string }[];
 }
 export interface Outcome extends Evidence { verdict: Verdict; durationMs: number }
 
@@ -29,19 +30,24 @@ export function failure(phase: Phase, error: unknown): Failure {
 
 export function verdict(evidence: Evidence): Verdict {
   const { failure, down } = evidence;
-  if (evidence.touchedUnseeded?.length) return 'UNTESTED';
   if (failure) {
     return failure.phase === 'down' && (failure.migration || (failure.sqlstate && !unsupported(failure.sqlstate)))
       ? 'BROKEN' : 'UNTESTED';
   }
-  if (!down) return 'UNTESTED';
+  if (!down || evidence.touchedUnseeded?.length) return 'UNTESTED';
   if (!down.schema.length && !down.data.length) return 'SAFE';
   if (evidence.irreversible) return 'POINT_OF_NO_RETURN';
-  return down.schema.length ? 'BROKEN' : 'LOSSY';
+  if (down.schema.some(change => change.structural)) return 'BROKEN';
+  return down.data.length ? 'LOSSY' : 'DRIFT';
 }
 
-export function aggregate(left: Verdict, right: Verdict) {
-  return priority.indexOf(left) <= priority.indexOf(right) ? left : right;
+export function aggregate(left: Verdict | Outcome, right: Verdict | Outcome) {
+  const a = typeof left === 'string' ? left : left.verdict;
+  const b = typeof right === 'string' ? right : right.verdict;
+  const crashed = (mode: Verdict | Outcome) => typeof mode !== 'string' &&
+    mode.verdict === 'BROKEN' && mode.failure?.phase === 'down';
+  if ((a === 'UNTESTED' && crashed(right)) || (b === 'UNTESTED' && crashed(left))) return 'BROKEN';
+  return priority.indexOf(a) <= priority.indexOf(b) ? a : b;
 }
 
 // Deliberately narrow: an explicit truncate, original rows, and no surviving user rows.

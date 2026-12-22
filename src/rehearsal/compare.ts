@@ -1,4 +1,17 @@
-import type { Snapshot } from '../database/snapshot.js';
+import type { Snapshot, Table } from '../database/snapshot.js';
+
+function structural(name: string, left: string | undefined, right: string | undefined) {
+  if (!left || !right) return true;
+  if (name.startsWith('enum ')) {
+    const labels = (text: string) => JSON.stringify((JSON.parse(text) as string[]).sort());
+    return labels(left) !== labels(right);
+  }
+  const columns = (text: string) => (JSON.parse(text) as Table).columns;
+  const before = columns(left);
+  const after = columns(right);
+  return before.length !== after.length || before.some((column, i) =>
+    column.name !== after[i]?.name || column.type !== after[i]?.type);
+}
 
 export function compare(before: Snapshot, after: Snapshot) {
   const schema = [];
@@ -6,7 +19,7 @@ export function compare(before: Snapshot, after: Snapshot) {
   for (const name of new Set([...before.schema.keys(), ...after.schema.keys()])) {
     const left = before.schema.get(name);
     const right = after.schema.get(name);
-    if (left !== right) schema.push({ name, before: left ?? null, after: right ?? null });
+    if (left !== right) schema.push({ name, before: left ?? null, after: right ?? null, structural: structural(name, left, right) });
   }
   for (const name of new Set([...before.data.keys(), ...after.data.keys()])) {
     const left = before.data.get(name) ?? [];

@@ -42,10 +42,10 @@ const tables = `SELECT format('%I.%I',n.nspname,c.relname) AS name, c.relname AS
     WHERE conrelid=c.oid ORDER BY conname) AS constraints,
   ARRAY(SELECT pg_get_indexdef(indexrelid) FROM pg_index WHERE indrelid=c.oid ORDER BY 1) AS indexes
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-  WHERE c.relkind IN ('r','p') AND ${userSchema} ORDER BY 1`;
+  WHERE c.relkind IN ('r','p') AND ${userSchema} AND c.oid <> $1::oid ORDER BY 1`;
 
-export async function catalog(db: PGlite) {
-  return (await db.query<Table>(tables)).rows;
+export async function catalog(db: PGlite, excludedOid = 0) {
+  return (await db.query<Table>(tables, [excludedOid])).rows;
 }
 
 export interface Snapshot {

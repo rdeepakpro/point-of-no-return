@@ -30,7 +30,7 @@ it('carries worker provenance and trusted database evidence through the real CLI
     expect(results).toMatchObject([
       { verdict: 'SAFE' },
       { verdict: 'SAFE', metadata: { breaking: false, release: 'fixture' } },
-      { verdict: 'BROKEN' },
+      { verdict: 'DRIFT' },
       { verdict: 'LOSSY' },
       { verdict: 'POINT_OF_NO_RETURN' },
       { seeded: { verdict: 'BROKEN', failure: { phase: 'down', sqlstate: '23502' } }, empty: { verdict: 'SAFE' } },
@@ -42,6 +42,22 @@ it('carries worker provenance and trusted database evidence through the real CLI
   }
 }, 90000);
 
+it('replays a named shard through the worker with rich bindings and bookkeeping', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'worker-manifest-'));
+  try {
+    const out = join(dir, 'out.jsonl');
+    const status = await cli(['--manifest', 'tests/fixtures/ordered/manifest.json', '--profile',
+      'tests/fixtures/ordered/profile.json', '--from', 'Check2', '--out', out]);
+    expect(status).toBe(1);
+    expect((await readFile(out, 'utf8')).trim().split('\n').map(line => JSON.parse(line) as unknown)).toMatchObject([
+      { name: 'Check2', verdict: 'SAFE', assumptions: [{ name: 'Excluded1' }, { name: 'Skip2' }] },
+      { name: 'Last3', verdict: 'DRIFT' },
+    ]);
+  } finally {
+    await rm(dir, { recursive: true });
+  }
+}, 60000);
+
 const db = new PGlite();
 beforeAll(async () => { await db.waitReady; }, 30000);
 afterAll(async () => { await db.close(); });
@@ -51,6 +67,8 @@ it.each([
   ['access', 'down', /FileSystemWrite|Access to this API has been restricted.*write/i],
   ['process', 'up', /ChildProcess|child[- ]process/i],
   ['network', 'up', process.platform === 'linux' ? /ENETUNREACH/ : /EPERM|EACCES/],
+  ['invalid-parameters', 'up', /unsupported parameters/],
+  ['invalid-parameters', 'down', /unsupported parameters/],
   ['unsupported', 'up', /Unsupported QueryRunner.getTable/],
   ['unsupported', 'down', /nonexistent_fixture_extension/],
 ] as const)('reports %s.%s denial', async (file, direction, expected) => {

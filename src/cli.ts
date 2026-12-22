@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { discover, type Migration } from './migrations/discover.js';
+import { discover, identity, manifest, type Migration } from './migrations/discover.js';
 import { loadProfile, type Profile } from './migrations/profile.js';
 import { bundleMigration } from './migrations/load.js';
 import { writeResults } from './output/jsonl.js';
@@ -19,25 +19,29 @@ function worker(profile: Profile, network: Network): Executor {
 }
 
 function endpoint(migrations: Migration[], id: string | undefined, index: number) {
-  const match = id === undefined ? migrations.at(index) : migrations.find(m => String(m.timestamp) === id);
+  const match = id === undefined ? migrations.at(index) : migrations.find(m => String(identity(m)) === id);
   if (!match) throw new Error(`Unknown migration: ${id ?? 'empty directory'}`);
-  return match.timestamp;
+  return match;
 }
 
 export async function cli(args: string[], execute?: Executor) {
   try {
     const { values } = parseArgs({ args, options: {
+      manifest: { type: 'string' }, root: { type: 'string' },
       migrations: { type: 'string' }, out: { type: 'string' }, profile: { type: 'string' },
       from: { type: 'string' }, to: { type: 'string' }, 'allow-unsandboxed-network': { type: 'boolean' },
     } });
-    if (!values.migrations || !values.out) throw new Error('Required: --migrations <dir> --out <new file>');
-    const migrations = await discover(values.migrations);
+    if (!values.out || Boolean(values.migrations) === Boolean(values.manifest) || (values.root !== undefined && !values.manifest)) {
+      throw new Error('Required: (--migrations <dir> | --manifest <json> [--root <dir>]) --out <new file>');
+    }
+    const history = values.manifest ? await manifest(values.manifest, values.root) : undefined;
+    const migrations = history?.migrations ?? await discover(values.migrations ?? '');
     const from = endpoint(migrations, values.from, 0);
     const to = endpoint(migrations, values.to, -1);
-    if (from > to) throw new Error('--from must not exceed --to');
-    const profile = await loadProfile(values.profile, migrations);
+    if (migrations.indexOf(from) > migrations.indexOf(to)) throw new Error('--from must not exceed --to');
+    const profile = await loadProfile(values.profile, migrations, history?.root);
     const network = values['allow-unsandboxed-network'] ? 'unsandboxed' : 'blocked';
-    return await writeResults(values.out, run({ migrations, from, to, network, skip: profile.skip,
+    return await writeResults(values.out, run({ migrations, from: identity(from), to: identity(to), network, ...profile,
       execute: execute ?? worker(profile, network) }));
   } catch (error) {
     console.error(reason(error));

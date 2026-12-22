@@ -1,17 +1,18 @@
 import { expect, it, vi } from 'vitest';
 import {
   AIProviderName, ApEdition, ApEnvironment, AppSystemProp, DatabaseType, RoleType, TemplateStatus,
-  apId, chunk, encryption, flowStructureUtil, isNil, isNotOneOfTheseEditions, system,
+  apId, chunk, encryption, encryptUtils, flowStructureUtil, isNil, isNotOneOfTheseEditions, isObject,
+  sanitizeObjectForPostgresql, system,
 } from '../../targets/activepieces/shims.js';
 
-it('selects the community, production and PGlite branches', () => {
+it('selects the community, testing and PGlite branches', () => {
   expect(system.get(AppSystemProp.DB_TYPE)).toBe(DatabaseType.PGLITE);
   expect(system.get(AppSystemProp.EDITION)).toBe('ce');
   expect(system.getEdition()).toBe(ApEdition.COMMUNITY);
   expect([ApEdition.ENTERPRISE, ApEdition.CLOUD]).toEqual(['ee', 'cloud']);
   expect(isNotOneOfTheseEditions(['cloud', 'ce'])).toBe(false);
   expect(isNotOneOfTheseEditions(['ee', 'cloud'])).toBe(true);
-  expect(system.get(AppSystemProp.ENVIRONMENT)).toBe('prod');
+  expect(system.get(AppSystemProp.ENVIRONMENT)).toBe('test');
   expect(ApEnvironment.PRODUCTION).toBe('prod');
   expect(ApEnvironment.TESTING).toBe('test');
 });
@@ -38,13 +39,26 @@ it('generates repeatable 21-character IDs and handles nil and partial chunks', (
   for (const size of [0, -1, 1.5, NaN]) expect(() => chunk([], size)).toThrow(RangeError);
 });
 
+it('round-trips only its own envelopes and refuses unavailable transformations', () => {
+  const value = { foo: ['secret', null] };
+  const stored: unknown = JSON.parse(JSON.stringify(encryptUtils.encryptObject(value)));
+  expect(encryptUtils.decryptObject(stored)).toEqual(value);
+  expect(() => encryptUtils.decryptObject(value)).toThrow('Unsupported');
+  expect([{}, [], null, false].map(isObject)).toEqual([true, false, false, false]);
+  const method = Reflect.get(flowStructureUtil, 'run') as () => unknown;
+  expect(method).toThrow('Unsupported');
+  expect(sanitizeObjectForPostgresql).toThrow('Unsupported');
+});
+
 it('rejects unknown settings, inherited properties and unimplemented application helpers', () => {
   const message = 'not provided by the rehearsal profile';
   expect(() => system.get('SECRET')).toThrow(message);
   for (const target of [system, system.globalLogger(), AppSystemProp, DatabaseType, ApEdition, ApEnvironment,
-    TemplateStatus, RoleType, AIProviderName, flowStructureUtil, encryption]) {
+    TemplateStatus, RoleType, AIProviderName, encryption]) {
     expect((): unknown => Reflect.get(target, 'unknown')).toThrow(message);
     expect((): unknown => Reflect.get(target, 'constructor')).toThrow(message);
   }
-  expect(() => Object.values(RoleType)).toThrow(message);
+  expect(Object.values(RoleType)).toEqual(['DEFAULT', 'CUSTOM']);
+  expect(Object.values(TemplateStatus)).toEqual(['PUBLISHED', 'ARCHIVED']);
+  expect(AIProviderName.ACTIVEPIECES).toBe('activepieces');
 });

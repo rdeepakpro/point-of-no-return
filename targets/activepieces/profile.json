@@ -1,5 +1,22 @@
 {
+  "setup": "setup.sql",
+  "sources": {
+    "./background/1871000000000-ReshapeFlowRunListIndexesForBarrierChildren": "packages/server/api/src/app/database/migration/postgres/background/1871000000000-ReshapeFlowRunListIndexesForBarrierChildren.ts",
+    "./background/1874000000000-BackfillPieceTranslation": "packages/server/api/src/app/database/migration/postgres/background/1874000000000-BackfillPieceTranslation.ts"
+  },
   "imports": {
+    "../../../helper/encryption": "./shims.ts",
+    "zod": "./shims.ts",
+    "semver": "./unsupported.ts",
+    "dayjs": "./unsupported.ts",
+    "crypto": "./unsupported.ts",
+    "decompress": "./unsupported.ts",
+    "@activepieces/pieces-framework": "./shims.ts",
+    "../../migration-helpers": "./shims.ts",
+    "../../../migration-helpers": "./shims.ts",
+    "../../background-migration-runner": "./shims.ts",
+    "../../sqlite-connection": "./unsupported.ts",
+    "../sqlite/1754477404726-AddTriggerSqlite": "./unsupported.ts",
     "../../../helper/system/system": "./shims.ts",
     "../../../helper/system/system-props": "./shims.ts",
     "../../database-common": "./shims.ts",

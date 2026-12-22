@@ -1,6 +1,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import { databaseQuery, sqlstate } from '../database/pglite.js';
 import type { Execute } from '../database/query-runner.js';
+import { recordUp, type Bookkeeping } from '../database/history.js';
 import { seed } from '../database/seed.js';
 import { catalog, snapshot, type Table } from '../database/snapshot.js';
 import type { Migration } from '../migrations/discover.js';
@@ -16,6 +17,7 @@ export interface Step {
   execute: Executor;
   metadata?: Metadata;
   copy: boolean;
+  book?: Bookkeeping;
 }
 class NeedsCopy extends Error {}
 
@@ -55,12 +57,38 @@ function observe(step: Step, evidence: Evidence, db: PGlite, missing: Map<string
   return { run, touched, truncated: () => truncate };
 }
 
+// A single row has no matching ambiguity. Require a dropped and re-added column,
+// a literal default, and PostgreSQL's own fast-default value matching the new cell.
+async function restoredDefaults(db: PGlite, evidence: Evidence) {
+  for (const diff of evidence.down?.data ?? []) {
+    if (diff.beforeCount !== 1 || diff.afterCount !== 1) continue;
+    const change = evidence.up?.schema.find(item => item.name === diff.name);
+    if (!change?.before || !change.after) continue;
+    const old = (JSON.parse(change.before) as Table).columns;
+    const up = (JSON.parse(change.after) as Table).columns;
+    const down = evidence.down?.schema.find(item => item.name === diff.name);
+    const restored = down?.after ? (JSON.parse(down.after) as Table).columns : old;
+    if (restored.length !== old.length || restored.some((c, i) => c.name !== old[i]?.name)) continue;
+    for (const [i, column] of restored.entries()) {
+      if (up.some(c => c.name === column.name) || !column.expression ||
+          !/^(?:'(?:[^']|'')*'|-?\d+(?:\.\d+)?|true|false)(?:::[\w ."]+)?$/.test(column.expression)) continue;
+      const result = await db.query<{ value: string }>(`SELECT ($2::text[])[${i + 1}] AS value
+        FROM pg_attribute WHERE attrelid=$3::regclass AND attname=$4 AND atthasmissing
+        AND ($1::text[])[${i + 1}] IS DISTINCT FROM ($2::text[])[${i + 1}]
+        AND (attmissingval::text::text[])[1] = ($2::text[])[${i + 1}]`,
+      [diff.before, diff.after, diff.name, column.name]);
+      const [match] = result.rows;
+      if (match) (evidence.restoredDefaults ??= []).push({ table: diff.name, column: column.name, value: match.value });
+    }
+  }
+}
+
 async function trial(db: PGlite, step: Step, seeded: boolean, evidence: Evidence) {
   let phase: Phase = 'snapshot';
   const missing = new Map<string, Table>();
   const observer = observe(step, evidence, db, missing);
   try {
-    const tables = await catalog(db);
+    const tables = await catalog(db, step.book?.oid);
     if (seeded) {
       phase = 'seed';
       if (step.copy) await db.exec('BEGIN');
@@ -74,14 +102,16 @@ async function trial(db: PGlite, step: Step, seeded: boolean, evidence: Evidence
     const before = await snapshot(db, tables);
     phase = 'up';
     await observer.run('up');
+    if (step.book) await recordUp(db, step.migration.timestamp, step.book);
     phase = 'snapshot';
-    const up = await snapshot(db);
+    const up = await snapshot(db, await catalog(db, step.book?.oid));
     evidence.up = compare(before, up);
     if (erased(before, up, observer.truncated())) evidence.irreversible = 'TRUNCATE left no user rows';
     phase = 'down';
     await observer.run('down');
     phase = 'snapshot';
-    evidence.down = compare(before, await snapshot(db));
+    evidence.down = compare(before, await snapshot(db, await catalog(db, step.book?.oid)));
+    await restoredDefaults(db, evidence);
   } catch (error) {
     if (!step.copy && (error instanceof NeedsCopy || sqlstate(error) === '25001')) throw new NeedsCopy();
     evidence.failure = failure(phase, error);
@@ -113,8 +143,11 @@ async function wrapped(db: PGlite, step: Step, seeded: boolean, evidence: Eviden
     await trial(db, step, seeded, evidence);
   } finally {
     await db.exec('ROLLBACK');
-    for (const { name, state } of saved) {
-      if (state) await db.query('SELECT setval($1::regclass,$2,$3)', [name, state.last_value, state.is_called]);
+    if (saved.length) {
+      // One parameterized restore for all sequences, including the history serial.
+      await db.query(`SELECT setval(name::regclass, last_value, is_called)
+        FROM jsonb_to_recordset($1::jsonb) AS s(name text, last_value bigint, is_called boolean)`,
+      [JSON.stringify(saved.map(({ name, state }) => ({ name, ...state })))]);
     }
   }
 }

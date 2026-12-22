@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "migrations": [
+    { "name": "Last3", "timestamp": 3, "file": "Last.ts" },
+    { "name": "Excluded1", "timestamp": 1, "excluded": "outside scope" },
+    { "name": "Start2", "timestamp": 2, "file": "1700000000009-Start.ts" },
+    { "name": "Skip2", "timestamp": 2, "file": "unused.ts" },
+    { "name": "Check2", "timestamp": 2, "file": "more/Check.ts" }
+  ]
+}

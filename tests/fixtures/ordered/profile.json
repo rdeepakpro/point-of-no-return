@@ -1,0 +1,4 @@
+{
+  "setup": "setup.sql",
+  "skip": { "Skip2": "fixture skip" }
+}

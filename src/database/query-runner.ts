@@ -1,3 +1,4 @@
+import { parametersForWire } from './parameters.js';
 import type { QueryRunner } from 'typeorm';
 import { query, type Query, type Raw } from '../sandbox/protocol.js';
 
@@ -19,7 +20,7 @@ export function queryRunner(execute: Execute) {
     hasColumn: (table: string, column: string) => exists(table, column),
     query: (sql: Parameters<QueryRunner['query']>[0], parameters: unknown = [], ...extra: unknown[]) => {
       if (extra.length) throw new Error('Unsupported QueryRunner.query options');
-      return execute(query(sql, parameters));
+      return execute(query(sql, parametersForWire(parameters)));
     },
   };
   return new Proxy(adapter, {

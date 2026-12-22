@@ -17,6 +17,18 @@ it('binds parameters and returns raw rows from the parent-owned database', async
     expect(await runner.hasColumn('public.items', 'active')).toBe(true);
     expect(await runner.hasColumn('items', 'missing')).toBe(false);
     expect(await runner.query('SELECT 1; SELECT 2')).toBeUndefined();
+    const nested = [['NULL', null, 'a,b'], ['"', '\\', '']];
+    const date = new Date('2020-01-02T03:04:05Z');
+    expect(await runner.query(`SELECT $1::text AS missing, $2::text AS iso, $3::text[][] AS nested,
+      encode($4::bytea,'hex') AS bytes, $5::jsonb AS obj`,
+    [undefined, date, nested, Buffer.from([0, 255]), { text: 'ok', dates: [date] }])).toEqual([
+      { missing: null, iso: date.toISOString(), nested, bytes: '00ff', obj: { text: 'ok', dates: [date.toISOString()] } },
+    ]);
+    const cycle: unknown[] = [];
+    cycle.push(cycle);
+    for (const value of [Infinity, NaN, () => 0, Symbol(), cycle, { nested: [Infinity] }, new Date(NaN)]) {
+      expect(() => runner.query('SELECT $1', [value])).toThrow('unsupported parameters');
+    }
     expect(await runner.query('UPDATE items SET active=true')).toEqual([[], 0]);
     expect(() => { Reflect.get(runner, 'getTable'); }).toThrow('Unsupported QueryRunner.getTable');
     expect(() => runner.query('SELECT 1', [], true)).toThrow('Unsupported QueryRunner.query options');

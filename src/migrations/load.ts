@@ -33,7 +33,12 @@ export async function bundleMigration(file: string, dependencies: readonly strin
   const entry = await sourceFile(file);
   const approved = new Set(await Promise.all(dependencies.map(sourceFile)));
   const shims = new Map<string, string>();
-  for (const [name, path] of imports) shims.set(name, await sourceFile(path));
+  const paths = new Map<string, string>();
+  for (const [name, path] of imports) {
+    const canonical = paths.get(path) ?? await sourceFile(path);
+    paths.set(path, canonical);
+    shims.set(name, canonical);
+  }
   const result = await build({
     entryPoints: ['migration'], plugins: [sources(entry, approved, shims)],
     bundle: true, platform: 'neutral', format: 'esm', target: 'node22',
