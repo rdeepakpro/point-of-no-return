@@ -26,7 +26,7 @@ Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), wi
 
 ## Pull the plug — no accounts or keys
 
-With Node ≥22.18, run `npm ci`, then **`npm run demo:plug`**. It takes about a minute and a half on an M-series MacBook with 8 GB of memory, longer on a busy one. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.
+With Node ≥22.18, run `npm ci`, then **`npm run demo:plug`**. It takes about a minute and a half on a laptop with 8 GB of memory, longer on a busy one. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.
 
 ## Night crew
 
