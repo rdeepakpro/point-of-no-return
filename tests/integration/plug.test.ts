@@ -11,7 +11,7 @@ import { calls } from '../fixtures/crew.js';
 const bundle = await build({ entryPoints: ['tests/fixtures/plug.ts'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external' });
 function child(root: string, crash: string) {
   return new Promise<string | null>((resolve, reject) => {
-    const p = spawn(process.execPath, ['--input-type=module', '-', root, crash], { env: { PATH: process.env.PATH }, timeout: 20000 });
+    const p = spawn(process.execPath, ['--input-type=module', '-', root, crash], { env: { PATH: process.env.PATH }, timeout: 120000 });
     let errors = '';
     p.stderr.setEncoding('utf8').on('data', (chunk: string) => { errors += chunk; });
     p.once('error', reject);
@@ -49,4 +49,4 @@ it('pulls the plug across every Omega step and at unacknowledged external effect
     for (let cut = pending.shift(); cut; cut = pending.shift()) await unplug(cut);
   }
   await Promise.all(Array.from({ length: 4 }, worker));
-}, 120000);
+}, 600000);

@@ -6,7 +6,7 @@ Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), wi
 
 ## The official night
 
-[`runs/night-1`](runs/night-1) is one uninterrupted run, 22 December 2026, 2:32 PM to 8:35 PM Pacific: 6 h 2 min. Nobody stepped in until we stopped it. Check the hash chain with `npm run night:verify -- --run night-1`.
+[`runs/night-1`](runs/night-1) is one uninterrupted run, 22 December 2026, 2:32 PM to 8:35 PM Pacific: 6 h 2 min. Nobody stepped in until we stopped it. Check the hash chain with `npm ci && npm run build && npm run night:verify -- --run night-1`.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), wi
 
 ## Pull the plug — no accounts or keys
 
-With dependencies present and Node ≥22.18, run **`npm run demo:plug`**. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.
+With Node ≥22.18, run `npm ci`, then **`npm run demo:plug`**. It takes about a minute and a half on a laptop with 8 GB of memory, longer on a busy one. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.
 
 ## Night crew
 
