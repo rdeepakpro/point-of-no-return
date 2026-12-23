@@ -4,6 +4,26 @@
 
 Rehearse TypeScript migration rollbacks against embedded PostgreSQL (PGlite), with and without synthetic data. The [Omega](https://github.com/future-agi/omega) night crew asks [Tirion](https://tirioncode.com) to repair failing `down` methods on a fork. It never treats a successful SQL statement as proof that the data came back.
 
+## The official night
+
+[`runs/night-1`](runs/night-1) is one uninterrupted run, 22 December 2026, 2:32 PM to 8:35 PM Pacific: 6 h 2 min. Nobody stepped in until we stopped it. Check the hash chain with `npm run night:verify -- --run night-1`.
+
+| | |
+|---|---|
+| Rollbacks rehearsed | 468 |
+| Safe | 345 |
+| Crash, lose data or drift | 84 (27 broken, 53 lossy, 4 drift) |
+| Could not be tested | 39 |
+| Repaired and merged, after SonarQube passed | 16 (4 complete, 12 partial) |
+| Repaired, but SonarQube never reported | 8, so not merged |
+| Cannot be fully undone | 42 |
+
+- **A good catch.** `SwitchToRouter` passed our own rehearsal, because the repair only logged a warning and did nothing. The Inspector read it and rejected it three times.
+- **A good refusal.** On [17 migrations](runs/night-1/refusals.md) Tirion changed nothing, three times each, because the data was already gone. The crew logged that as a failed attempt. It should have had a name for it.
+- **What went wrong.** The model limit kept the crew waiting for about three and a half of the six hours. After 3:41 PM, GitHub stopped starting scans on the fork, so nothing more could merge.
+- **Pull the plug.** [`runs/landing-1`](runs/landing-1) is a live run killed with `kill -9` in the middle of a repair at 1:35 PM. [`runs/plug-film`](runs/plug-film) is the dry run in the video. Look for `workflow_resume`.
+- [The morning page](runs/night-1/morning.html) is the report, made to be read over coffee.
+
 ## Pull the plug — no accounts or keys
 
 With dependencies present and Node ≥22.18, run **`npm run demo:plug`**. No build or service login is needed. The test runs independent nights concurrently in temporary directories. Each uses the real Omega workflow, agents, tools, subagent runner, journal and checkpoints, with fake commands, repository, rehearsal, clock, process identities and services. It sends SIGKILL at successive steps and after external effects but before acknowledgement, then starts a fresh Node process on the same directory. The test checks the hash chain, resume event, finished steps and file-backed counts: exactly one push, one PR and one merge per night. Only unfinished, unacknowledged computation can run again.

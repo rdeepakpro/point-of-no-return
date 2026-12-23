@@ -1,0 +1,620 @@
+# Night shift
+
+Of 468 total, 345 were recorded as safe and 7 as limits. The merged, full, partial, and open counts were all zero.
+
+Rehearsed: 468; SAFE before: 345; merged: 0 (0 full, 0 partial); open: 0.
+
+Elapsed: 3393602 ms. Calls: 18 (234000 ms); reported input/output tokens: 625864/6320. Usage limits: 7; returns: 3.
+
+## Repaired and merged
+
+None.
+
+## Open
+
+None.
+
+## Needs a human
+
+- billing1677286751592: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- productEmbed1677894800372: BROKEN → BROKEN. down failed: relation "connection_key" does not exist   
+- RemoveCollections1680986182074: BROKEN → BROKEN. down failed: column "collectionDisplayName" of relation "flow_run" contains null values   
+- FixPieceMetadataOrderBug1694367186954: BROKEN → BROKEN. down failed: column "my_json" does not exist   
+- AddPartialUniqueIndexForEmailAndPlatformIdIsNull1701096458822: BROKEN → BROKEN. down failed: index "user_partial_unique_email_platform_id_is_null" does not exist   
+- AddVerifiedAndChangeStatus1703769034497: LOSSY → LOSSY. down changed public."user" (1 rows before, 1 after)   
+- AddPlatformRoleToUser1713302610746: LOSSY → LOSSY. down did not restore the schema of public."user"   
+- RemoveShowActivityLog1716105958530: LOSSY → LOSSY. down changed public.platform (1 rows before, 1 after)   
+- AddAlertsEntityPostgres1716989780835: BROKEN → BROKEN. down did not restore the schema of public.platform   
+- RemovePremiumPieces1727865841722: BROKEN → BROKEN. down failed: column "premiumPieces" of relation "platform" contains null values   
+- MigrateSMTPInPlatform1729602169179: LOSSY → LOSSY. down changed public.platform (1 rows before, 1 after)   
+- AddConnectionOwner1730123432651: BROKEN → BROKEN. down failed: zero-length delimited identifier at or near """"   
+- SwitchToRouter1731019013340: BROKEN → BROKEN. down failed: SwitchToRouter1731019013340: down - no rollback supported   
+- StoreTriggerEventsInFile1731247581852: LOSSY → LOSSY. down changed public.trigger_event (1 rows before, 0 after)   
+- CreateProjectRoleTable1731424289830: LOSSY → LOSSY. user_invitation.projectRole stays lost in 1 row   
+- MigrateConnectionNames1731428722977: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- AddGlobalConnectionsAndRbacForPlatform1731532843905: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- AddProjectRelationInUserInvitation1732790412900: LOSSY → LOSSY. down changed public.user_invitation (1 rows before, 0 after)   
+- RemoveWorkerType1734439097357: BROKEN → BROKEN. down failed: column "type" of relation "worker_machine" contains null values   
+- AddUserIdentity1735590074879: BROKEN → BROKEN. down failed: column "verified" of relation "user" contains null values   
+- CreateTableWebhooks1741669458075: DRIFT → DRIFT. down did not restore the schema of public."table"   
+- ChangeManualTasksToTodo1742432827826: BROKEN → BROKEN. down did not restore the schema of public.manual_task   
+- AddMcpPiece1744822233873: BROKEN → BROKEN. down failed: column ac.mcppieceid does not exist   
+- ChangeExternalIdsForTables1747346473001: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- RenameProjectBillingToPlatformPLan1747819919988: BROKEN → BROKEN. down failed: relation "platform_plan" does not exist   
+- AddMcpToolEntity1748352614033: BROKEN → BROKEN. down did not restore the schema of public.mcp_piece   
+- RemoveDefaultLocaleFromPlatform1749733527371: LOSSY → LOSSY. platform.defaultLocale stays lost in 1 row   
+- AddStepToIssuesTable1750017637712: LOSSY → LOSSY. down did not restore the schema of public.issue   
+- ChangeTodoActivityContentFormat1750354589729: LOSSY → LOSSY. down changed public.todo_activity (1 rows before, 0 after)   
+- RevertTodoActivties1751217652277: LOSSY → LOSSY. down changed public.todo (1 rows before, 0 after)   
+- RemoveTerminationReason1751728035816: LOSSY → LOSSY. flow_run.terminationReason stays lost in 1 row   
+- AddFlowVersionToIssue1751927222122: LOSSY → LOSSY. down changed public.issue (1 rows before, 0 after)   
+- MakeTriggerNullable1753366163403: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- AddTriggerSource1754478770608: LOSSY → LOSSY. flow.handshakeConfiguration, schedule stays lost in 1 row   
+- AddJobIdToTriggerRun1754510611628: LOSSY → LOSSY. down changed public.trigger_run (1 rows before, 0 after)   
+- RemoveAgentTestPrompt1754863565929: BROKEN → BROKEN. down failed: column "testPrompt" of relation "agent" contains null values   
+- RemoveAgentRelationToTables1755954192258: LOSSY → LOSSY. "table".agentId stays lost in 1 row   
+- AddIndexOnTriggerRun1757557714045: LOSSY → LOSSY. trigger_run.flowId stays lost in 1 row   
+- DeleteHandshakeFromTriggerSource1758108135968: LOSSY → LOSSY. trigger_source.handshakeConfiguration stays lost in 1 row   
+- RemoveFlowRunDisplayName1759772332795: BROKEN → BROKEN. down failed: column "flowDisplayName" of relation "flow_run" contains null values   
+- RemoveAgentidFromMcpEntity1760452015041: LOSSY → LOSSY. mcp.agentId stays lost in 1 row   
+- RemoveTriggerRunEntity1760993216501: LOSSY → LOSSY. down changed public.trigger_run (1 rows before, 0 after)   
+- RemoveProjectNotifyStatus1761056570728: LOSSY → LOSSY. down did not restore the schema of public.project   
+- DeprecateCopilot1761221158764: LOSSY → LOSSY. platform.copilotSettings stays lost in 1 row   
+- RemoveTasksAndTasksLimit1761570485475: LOSSY → LOSSY. project_plan.tasks stays lost in 1 row   
+- DeleteLastChangelogDismissedAt1762018344394: BROKEN → BROKEN. down did not restore the schema of public."user"   
+- RemoveProjectIdFromPieceMetadata1762358403172: LOSSY → LOSSY. down changed public.piece_metadata (1 rows before, 1 after)   
+- AddFailedStepAndDurationToRunPostgres1762886424449: LOSSY → LOSSY. flow_run.failedStepName stays lost in 1 row   
+- RemoveDurationAndAddArchivedAtIdxPostgres1763378445659: LOSSY → LOSSY. down did not restore the schema of public.flow_run   
+- AddProjectType1763644863137: BROKEN → BROKEN. down failed: update or delete on table "project" violates foreign key constraint "FK_d82bfb4c7432a69dc2419083a0e" on table "app_credential"   
+- CreateTemplateTable1764777773932: BROKEN → BROKEN. down did not restore the schema of public.template   
+- DropProjectIdFromPieceMetadata1764866386989: LOSSY → LOSSY. piece_metadata.projectId stays lost in 1 row   
+- RemovePlatformSMTP1764945141702: LOSSY → LOSSY. platform.smtp stays lost in 1 row   
+- AddOpenRouterKeyToPlatformPlan1765109187883: LOSSY → LOSSY. project_plan.aiCredits stays lost in 1 row   
+- AddStepsExecutedAndAICreditsToFlowRun1765461560795: BROKEN → BROKEN. down did not restore the schema of public.flow_run   
+- ChangeTeamsToPersonalInCommunity1765709274266: LOSSY → LOSSY. down changed public.project (1 rows before, 1 after)   
+- AddMinutesSavedToFlowForAnalytics1765732721451: BROKEN → BROKEN. down failed: column "uniquePiecesUsed" of relation "platform_analytics_report" contains null values   
+- MigrateOldTemplatesToNewSchema1765993826655: LOSSY → LOSSY. down changed public.template (1 rows before, 1 after)   
+- DropLegacyTables1766015156683: BROKEN → BROKEN. down did not restore the schema of public.ai_usage   
+- RecreateMcpToolTable1766072572000: BROKEN → BROKEN. down did not restore the schema of public.mcp_tool   
+- RemoveOpenRounterKeysFromPlatformPlan1766094015801: LOSSY → LOSSY. down changed public.ai_provider (1 rows before, 2 after)   
+- AddPlatformAiCreditsPaymentTable1766186963979: LOSSY → LOSSY. platform_plan.aiCreditsOverageLimit, aiCreditsOverageState stays lost in 1 row   
+- AddAuthConfigInAiProviders1766328841463: LOSSY → LOSSY. down changed public.ai_provider (1 rows before, 1 after)   
+- AnalyticsAndOwnerToFlowId1767127482383: LOSSY → LOSSY. down changed public.flow_version (1 rows before, 1 after)   
+- AddFlowOwnerIndex1767610587266: LOSSY → LOSSY. down changed public.user_badge (1 rows before, 0 after)   
+- UpdateCacheStructure1767904545112: LOSSY → LOSSY. down changed public.platform_analytics_report (1 rows before, 0 after)   
+- AddOutdatedToReport1767994436597: LOSSY → LOSSY. down changed public.platform_analytics_report (1 rows before, 0 after)   
+- RemoveUsageCountFromTemplates1768738475196: LOSSY → LOSSY. down did not restore the schema of public.template   
+- AddEventStreaming1769084311004: BROKEN → BROKEN. down failed: column "mcpsEnabled" of relation "platform_plan" contains null values   
+- RemoveOperatorRole1769613456917: LOSSY → LOSSY. down changed public.project_member (1 rows before, 1 after)   
+- AddTableFolderForeignKey1769638834373: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- DropWaitpointTimeoutSeconds1776342514732: LOSSY → LOSSY. waitpoint.timeoutSeconds stays lost in 1 row   
+- ReplacesSandboxWithVercelAiSdk1785000000000: BROKEN → dry_run (partial). down did not restore the schema of public.sandbox_events chat_conversation.sandboxSessionId, summary stays lost in 1 row; 1 row of sandbox_events stays lost; 1 row of sandbox_sessions stays lost; 1 row of user_sandbox stays lost Both empty and seeded runs show that down omits sandbox_events, sandbox_sessions and user_sandbox. Restore all three tables in down with their original column types, nullability, defaults, named primary keys, indexes and the user_sandbox.userId foreign key with ON DELETE CASCADE. The released up migration retained no recovery copy, so schema restoration cannot recover deleted data. Restore origina 
+- MakeChatConversationPlatformWide1787000000000: LOSSY → LOSSY. down did not restore the schema of public.chat_conversation   
+- RemoveMcpServerStatus1790000000000: LOSSY → LOSSY. down did not restore the schema of public.mcp_server   
+- DropDataManipulationEnabledFromPlatformPlan1803000000000: LOSSY → LOSSY. down did not restore the schema of public.platform_plan   
+- DropBadges1804000000000: LOSSY → LOSSY. 1 row of user_badge stays lost   
+- DropPlatformPieceFilters1809000000000: LOSSY → LOSSY. down did not restore the schema of public.platform   
+- DropPieceTags1819000000000: LOSSY → LOSSY. 1 row of piece_tag stays lost; 1 row of tag stays lost   
+- AddAgentTable1825000000000: BROKEN → exhausted. down changed public.agent (1 rows before, 0 after) up dropped both legacy tables with CASCADE, destroying all original agent records and agent_run history. The seeded rehearsal confirms one lost row from each table. down drops the replacement agent table but never recreates either legacy table. Restore public.agent first, then public.agent_run, matching their pre-up column types, nullability, defaults, named primary keys, cascading foreign keys and indexes exactly. The schema is repairable, but the released up migration retained no copy of the original rows. Data restoration requires a verified pre-migration  
+- DropChatbot1828000000000: LOSSY → LOSSY. 1 row of chatbot stays lost   
+- DropTeamsBotInstallation1836000000000: LOSSY → LOSSY. 1 row of teams_bot_installation stays lost   
+- DropChatRolloutUserTable1870000000000: BROKEN → dry_run (partial). down did not restore the schema of public.chat_rollout_user 1 row of chat_rollout_user stays lost The released migration drops public.chat_rollout_user with CASCADE, but down() is a no-op. Both seeded and empty runs confirm the table remains absent. Repair down(queryRunner: QueryRunner) to recreate all eight original columns with their exact types, nullability and defaults, the named primary key, both ON DELETE CASCADE foreign keys, the unique userId index, and the partial indexes on non-null  
+- ClearAiUsageCopiedFromSharedCustomers1881000000000: LOSSY → LOSSY. down changed public.ai_usage_5m (1 rows before, 0 after)   
+
+## Cannot be undone
+
+None.
+
+## Mistakes or untested
+
+- encryptCredentials1676505294811: UNTESTED → UNTESTED. up failed: column "seed_3_id" does not exist   
+- removeCollectionVersion1678492809093: UNTESTED → UNTESTED. up failed: column "displayname" of relation "collection" does not exist   
+- ChangeVariableSyntax1683898241599: UNTESTED → UNTESTED. up failed: Cannot read properties of undefined (reading 'input')   
+- MakeStripeSubscriptionNullable1685053959806: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddTemplates1685538145476: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- ChangeToJsonToKeepKeysOrder1685991260335: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddPinnedAndBlogUrlToTemplates1686133672743: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddPinnedOrder1686154285890: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddProjectIdToTemplate1688083336934: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddBillingParameters1688739844617: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddAppSumo1688943462327: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddProjectMembers1689177797092: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddTasksPerDays1689336533370: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- RemoveCalculatedMetrics1689806173642: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddReferral1690459469381: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddAppConnectionTypeToTopLevel1691703023866: UNTESTED → UNTESTED. up failed: column "type" of relation "app_connection" contains null values   
+- FlowTemplateAddUserIdAndImageUrl1694379223109: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- ProjectMemberRelations1694381968985: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddFeaturedDescriptionAndFlagToTemplates1694604120205: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- ModifyBilling1694902537045: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddDatasourcesLimit1695916063833: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddPlatform1697717995884: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddCustomDomain1698077078271: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddTriggerTestStrategy1707087022764: UNTESTED → UNTESTED. up failed: Cannot create property 'testStrategy' on number '16'   
+- LogFileRelationWithFlowRun1725639666232: UNTESTED → UNTESTED. up failed: insert or update on table "flow_run" violates foreign key constraint "fk_flow_run_logs_file_id"   
+- FieldAndRecordAndCellProjectId1734969829406: UNTESTED → UNTESTED. up failed: column "projectId" of relation "field" contains null values   
+- AddMetadataFieldToFlowTemplates1744780800000: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- RenameTodoPostiveVariantName1745272231418: UNTESTED → UNTESTED. up failed: statusOptions is not iterable   
+- AddConnectionIdsToFlowVersion1745530653784: UNTESTED → UNTESTED. up failed: Unsupported: flowStructureUtil.extractFlowConnectionIds is not provided by the rehearsal profile   
+- AIProviderRedactorPostgres1748871900624: UNTESTED → UNTESTED. up failed: Unsupported: decryptObject of external data is not provided by the rehearsal profile   
+- AddAgents1749405724276: UNTESTED → UNTESTED. up failed: column "mcpId" of relation "agent" contains null values   
+- AddAgentOutput1749859119064: UNTESTED → UNTESTED. up failed: column "outputType" of relation "agent" contains null values   
+- SplitUpPieceMetadataIntoTools1752004202722: UNTESTED → UNTESTED. up failed: actionNames is not iterable   
+- AddTriggerNameToTriggerSource1757018269905: UNTESTED → UNTESTED. up failed: column "triggerName" of relation "trigger_source" contains null values   
+- RestrictOnDeleteProjectForFlow1760376319952: UNTESTED → UNTESTED. up failed: update or delete on table "project" violates foreign key constraint "FK_d82bfb4c7432a69dc2419083a0e" on table "app_credential"   
+- UnifyCommunityWithEnterprise1764867709704: UNTESTED → UNTESTED. up failed: column "pieces" of relation "project_plan" contains null values   
+- AddPersonalProjectsForAllUsers1765107860778: UNTESTED → UNTESTED. up failed: insert or update on table "project" violates foreign key constraint "fk_project_platform_id"   
+- RenameEnabledToolsToDisabledTools1791000000000: UNTESTED → UNTESTED. up failed: cannot extract elements from an object   
+- AddAgentTable1825000000000: BROKEN → exhausted. down changed public.agent (1 rows before, 0 after) up dropped both legacy tables with CASCADE, destroying all original agent records and agent_run history. The seeded rehearsal confirms one lost row from each table. down drops the replacement agent table but never recreates either legacy table. Restore public.agent first, then public.agent_run, matching their pre-up column types, nullability, defaults, named primary keys, cascading foreign keys and indexes exactly. The schema is repairable, but the released up migration retained no copy of the original rows. Data restoration requires a verified pre-migration  
+- BackfillEmailDomainFromPlatform1884000000000: UNTESTED → UNTESTED. up failed: null value in column "verificationStatus" of relation "email_domain" violates not-null constraint   
+
+## Full list
+
+- FlowAndFileProjectId1674788714498: SAFE → SAFE. Schema and data restored   
+- initializeSchema1676238396411: SAFE → SAFE. Schema and data restored   
+- encryptCredentials1676505294811: UNTESTED → UNTESTED. up failed: column "seed_3_id" does not exist   
+- removeStoreAction1676649852890: SAFE → SAFE. Schema and data restored   
+- billing1677286751592: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- addVersionToPieceSteps1677521257188: SAFE → SAFE. Schema and data restored   
+- productEmbed1677894800372: BROKEN → BROKEN. down failed: relation "connection_key" does not exist   
+- addEventRouting1678382946390: SAFE → SAFE. Schema and data restored   
+- removeCollectionVersion1678492809093: UNTESTED → UNTESTED. up failed: column "displayname" of relation "collection" does not exist   
+- addtriggerevents1678621361185: SAFE → SAFE. Schema and data restored   
+- bumpFixPieceVersions1678928503715: SAFE → SAFE. Schema and data restored   
+- migrateSchedule1679014156667: SAFE → SAFE. Schema and data restored   
+- addNotificationsStatus1680563747425: SAFE → SAFE. Schema and data restored   
+- CreateWebhookSimulationSchema1680698259291: SAFE → SAFE. Schema and data restored   
+- RemoveCollections1680986182074: BROKEN → BROKEN. down failed: column "collectionDisplayName" of relation "flow_run" contains null values   
+- StoreAllPeriods1681019096716: SAFE → SAFE. Schema and data restored   
+- AddInputUiInfo1681107443963: SAFE → SAFE. Schema and data restored   
+- AllowNullableStoreEntryAndTrigger1683040965874: SAFE → SAFE. Schema and data restored   
+- RenameNotifications1683195711242: SAFE → SAFE. Schema and data restored   
+- ListFlowRunsIndices1683199709317: SAFE → SAFE. Schema and data restored   
+- ProjectNotifyStatusNotNull1683458275525: SAFE → SAFE. Schema and data restored   
+- FlowRunPauseMetadata1683552928243: SAFE → SAFE. Schema and data restored   
+- ChangeVariableSyntax1683898241599: UNTESTED → UNTESTED. up failed: Cannot read properties of undefined (reading 'input')   
+- MakeStripeSubscriptionNullable1685053959806: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- PieceMetadata1685537054805: SAFE → SAFE. Schema and data restored   
+- AddTemplates1685538145476: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- ChangeToJsonToKeepKeysOrder1685991260335: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddProjectIdToPieceMetadata1686090319016: SAFE → SAFE. Schema and data restored   
+- AddPinnedAndBlogUrlToTemplates1686133672743: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- UnifyPieceName1686138629812: SAFE → SAFE. Schema and data restored   
+- AddPinnedOrder1686154285890: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddScheduleOptions1687384796637: SAFE → SAFE. Schema and data restored   
+- AddProjectIdToTemplate1688083336934: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddBillingParameters1688739844617: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddAuthToPiecesMetadata1688922241747: SAFE → SAFE. Schema and data restored   
+- AddAppSumo1688943462327: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddProjectMembers1689177797092: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddUpdatedByInFlowVersion1689292797727: SAFE → SAFE. Schema and data restored   
+- AddTasksPerDays1689336533370: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddTasksToRun1689351564290: SAFE → SAFE. Schema and data restored   
+- RemoveCalculatedMetrics1689806173642: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddReferral1690459469381: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddAppConnectionTypeToTopLevel1691703023866: UNTESTED → UNTESTED. up failed: column "type" of relation "app_connection" contains null values   
+- AddTagsToRun1692106375081: SAFE → SAFE. Schema and data restored   
+- AddFileToPostgres1693004806926: SAFE → SAFE. Schema and data restored   
+- AddStatusToConnections1693402930301: SAFE → SAFE. Schema and data restored   
+- AddUserMetaInformation1693850082449: SAFE → SAFE. Schema and data restored   
+- FixPieceMetadataOrderBug1694367186954: BROKEN → BROKEN. down failed: column "my_json" does not exist   
+- FlowTemplateAddUserIdAndImageUrl1694379223109: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- ProjectMemberRelations1694381968985: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddFeaturedDescriptionAndFlagToTemplates1694604120205: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- FileTypeCompression1694691554696: SAFE → SAFE. Schema and data restored   
+- Chatbot1694902537040: SAFE → SAFE. Schema and data restored   
+- ModifyBilling1694902537045: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddVisibilityStatusToChatbot1695719749099: SAFE → SAFE. Schema and data restored   
+- AddDatasourcesLimit1695916063833: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddPieceTypeAndPackageTypeToPieceMetadata1695992551156: SAFE → SAFE. Schema and data restored   
+- AddPieceTypeAndPackageTypeToFlowVersion1696245170061: SAFE → SAFE. Schema and data restored   
+- AddPieceTypeAndPackageTypeToFlowTemplate1696245170062: SAFE → SAFE. Schema and data restored   
+- AddArchiveIdToPieceMetadata1696950789636: SAFE → SAFE. Schema and data restored   
+- AddPlatform1697717995884: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- StoreCodeInsideFlow1697969398200: SAFE → SAFE. Schema and data restored   
+- AddPlatformToProject1698065083750: SAFE → SAFE. Schema and data restored   
+- AddCustomDomain1698077078271: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddTerminationReason1698323987669: SAFE → SAFE. Schema and data restored   
+- AddSigningKey1698602417745: SAFE → SAFE. Schema and data restored   
+- AddDisplayNameToSigningKey1698698190965: SAFE → SAFE. Schema and data restored   
+- ManagedAuthnInitial1698700720482: SAFE → SAFE. Schema and data restored   
+- AddOAuth2AppEntiity1699221414907: SAFE → SAFE. Schema and data restored   
+- AddFilteredPiecesToPlatform1699281870038: SAFE → SAFE. Schema and data restored   
+- AddSmtpAndPrivacyUrlToPlatform1699491705906: SAFE → SAFE. Schema and data restored   
+- UpdateUserStatusRenameShadowToInvited1699818680567: SAFE → SAFE. Schema and data restored   
+- AddPlatformIdToUser1699901161457: SAFE → SAFE. Schema and data restored   
+- RemoveUnusedFieldsinBilling1700132368636: SAFE → SAFE. Schema and data restored   
+- AddOtpEntity1700396157624: SAFE → SAFE. Schema and data restored   
+- AddPlatformDefaultLanguage1700406308445: SAFE → SAFE. Schema and data restored   
+- AddPlatformIdToPieceMetadata1700522340280: SAFE → SAFE. Schema and data restored   
+- MakeStripeCustomerIdNullable1700751925992: SAFE → SAFE. Schema and data restored   
+- AddStateToOtp1701084418793: SAFE → SAFE. Schema and data restored   
+- AddPartialUniqueIndexForEmailAndPlatformIdIsNull1701096458822: BROKEN → BROKEN. down failed: index "user_partial_unique_email_platform_id_is_null" does not exist   
+- MigrateEeUsersToOldestPlatform1701261357197: SAFE → SAFE. Schema and data restored   
+- ModifyProjectMembersAndRemoveUserId1701647565290: SAFE → SAFE. Schema and data restored   
+- AddApiKeys1701716639135: SAFE → SAFE. Schema and data restored   
+- AddEmbeddingFeatureToPlatform1701794452891: SAFE → SAFE. Schema and data restored   
+- AddPlatformIdToFile1701807681821: SAFE → SAFE. Schema and data restored   
+- RemoveFlowInstance1702379794665: SAFE → SAFE. Schema and data restored   
+- AddPlatformIdToFlowTemplates1703411318826: SAFE → SAFE. Schema and data restored   
+- RenameAppNameToPieceName1703711596105: SAFE → SAFE. Schema and data restored   
+- AddVerifiedAndChangeStatus1703769034497: LOSSY → LOSSY. down changed public."user" (1 rows before, 1 after)   
+- AddGitRepoMigrationPostgres1704503804056: SAFE → SAFE. Schema and data restored   
+- AddGitSyncEnabledToPlatform1704636362533: SAFE → SAFE. Schema and data restored   
+- AddAuthOptionsToPlatform1704667304953: SAFE → SAFE. Schema and data restored   
+- AddEnableEmailAuthToPlatform1704797979825: SAFE → SAFE. Schema and data restored   
+- RemoveUniqueonAppNameAppCredentials1705586178452: SAFE → SAFE. Schema and data restored   
+- MakePlatformNotNullable1705969874745: SAFE → SAFE. Schema and data restored   
+- AddTriggerTestStrategy1707087022764: UNTESTED → UNTESTED. up failed: Cannot create property 'testStrategy' on number '16'   
+- AddCategoriesToPieceMetadataPostgres1707231704973: SAFE → SAFE. Schema and data restored   
+- AddAuditEvents1707614902283: SAFE → SAFE. Schema and data restored   
+- CreateActivityTable1708515756040: SAFE → SAFE. Schema and data restored   
+- AddUniqueStoreConstraint1708521505204: SAFE → SAFE. Schema and data restored   
+- AddLengthLimitsToActivity1708529586342: SAFE → SAFE. Schema and data restored   
+- AddProjectBilling1708811745694: SAFE → SAFE. Schema and data restored   
+- AddShowActivityLogToPlatform1708861032399: SAFE → SAFE. Schema and data restored   
+- AddPlatformToPostgres1709052740378: SAFE → SAFE. Schema and data restored   
+- AddSlugToGitRepo1709151540095: SAFE → SAFE. Schema and data restored   
+- AddUserEmailToReferral1709500213947: SAFE → SAFE. Schema and data restored   
+- DropUnusedPlatformIndex1709500873378: SAFE → SAFE. Schema and data restored   
+- SetNotNullOnPlatform1709505632771: SAFE → SAFE. Schema and data restored   
+- AddPlatformForeignKeyToProjectPostgres1709566642531: SAFE → SAFE. Schema and data restored   
+- MigrateWebhook1709581196563: SAFE → SAFE. Schema and data restored   
+- MigrateWebhookTemplate1709581196564: SAFE → SAFE. Schema and data restored   
+- SetFlowVersionUpdatedByToNullIfUserIsDeletedPostgres1709641016072: SAFE → SAFE. Schema and data restored   
+- MoveGeneratedByFromSigningKeyToAuditEventPostgres1709669091258: SAFE → SAFE. Schema and data restored   
+- AddMappingStateToGit1709753080714: SAFE → SAFE. Schema and data restored   
+- AddAuthorsToPieces1710098373707: SAFE → SAFE. Schema and data restored   
+- AddDeletedToProjectPostgres1710243591721: SAFE → SAFE. Schema and data restored   
+- CascadeProjectDeleteAppCredentialsAndConnectionKey1710720610669: SAFE → SAFE. Schema and data restored   
+- CascadeProjectDeleteToActivity1710720610670: SAFE → SAFE. Schema and data restored   
+- AddBranchTypeToGit1711073772867: SAFE → SAFE. Schema and data restored   
+- MigrateInputUiInfo1711411372480: SAFE → SAFE. Schema and data restored   
+- AddProjectUsageColumnToPiece1711768296861: SAFE → SAFE. Schema and data restored   
+- AddPieceTags1712107871405: SAFE → SAFE. Schema and data restored   
+- PiecesProjectLimits1712279318440: SAFE → SAFE. Schema and data restored   
+- RemoveUniqueEmailOnUser1713221809186: SAFE → SAFE. Schema and data restored   
+- AddPlatformRoleToUser1713302610746: LOSSY → LOSSY. down did not restore the schema of public."user"   
+- AddUniqueNameToFolder1713643694049: SAFE → SAFE. Schema and data restored   
+- AddFeaturesToPlatform1714145914415: SAFE → SAFE. Schema and data restored   
+- UnifyEnterpriseWithCloud1714249840058: SAFE → SAFE. Schema and data restored   
+- AddIssueEntityPostgres1714904516114: SAFE → SAFE. Schema and data restored   
+- RemoveShowActivityLog1716105958530: LOSSY → LOSSY. down changed public.platform (1 rows before, 1 after)   
+- AddDurationForRuns1716725027424: SAFE → SAFE. Schema and data restored   
+- AddAlertsEntityPostgres1716989780835: BROKEN → BROKEN. down did not restore the schema of public.platform   
+- AddPremiumPiecesColumnPostgres1717370717678: SAFE → SAFE. Schema and data restored   
+- AddUserInvitation1717960689650: SAFE → SAFE. Schema and data restored   
+- ModifyProjectMembers1717961669938: SAFE → SAFE. Schema and data restored   
+- AddWorkerMachine1720101280025: SAFE → SAFE. Schema and data restored   
+- MigrateAuditEventSchema1723489038729: SAFE → SAFE. Schema and data restored   
+- ChangeEventRoutingConstraint1723549873495: SAFE → SAFE. Schema and data restored   
+- AddAnalyticsToPlatform1725113652923: SAFE → SAFE. Schema and data restored   
+- RemoveUniqueConstraintOnStepFile1725570317713: SAFE → SAFE. Schema and data restored   
+- LogFileRelationWithFlowRun1725639666232: UNTESTED → UNTESTED. up failed: insert or update on table "flow_run" violates foreign key constraint "fk_flow_run_logs_file_id"   
+- AddLogsFileIdIndex1725699690971: SAFE → SAFE. Schema and data restored   
+- SupportS3Files1726364421096: SAFE → SAFE. Schema and data restored   
+- AddAiProviderTable1726445983043: SAFE → SAFE. Schema and data restored   
+- AddAiTokensForProjectPlan1726446092010: SAFE → SAFE. Schema and data restored   
+- AddUserSessionId1727130193726: SAFE → SAFE. Schema and data restored   
+- RemovePremiumPieces1727865841722: BROKEN → BROKEN. down failed: column "premiumPieces" of relation "platform" contains null values   
+- AddLicenseKeyIntoPlatform1728827704109: SAFE → SAFE. Schema and data restored   
+- ChangeProjectUniqueConstraintToPartialIndex1729098769827: SAFE → SAFE. Schema and data restored   
+- MigrateSMTPInPlatform1729602169179: LOSSY → LOSSY. down changed public.platform (1 rows before, 1 after)   
+- AddPinnedPieces1729776414647: SAFE → SAFE. Schema and data restored   
+- AddConnectionOwner1730123432651: BROKEN → BROKEN. down failed: zero-length delimited identifier at or near """"   
+- AppConnectionsSetNull1730627612799: SAFE → SAFE. Schema and data restored   
+- AddFlowSchemaVersion1730760434336: SAFE → SAFE. Schema and data restored   
+- SwitchToRouter1731019013340: BROKEN → BROKEN. down failed: SwitchToRouter1731019013340: down - no rollback supported   
+- StoreTriggerEventsInFile1731247581852: LOSSY → LOSSY. down changed public.trigger_event (1 rows before, 0 after)   
+- CreateProjectRoleTable1731424289830: LOSSY → LOSSY. user_invitation.projectRole stays lost in 1 row   
+- MigrateConnectionNames1731428722977: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- AddGlobalConnectionsAndRbacForPlatform1731532843905: DRIFT → DRIFT. down did not restore the schema of public.app_connection   
+- AddAuditLogIndicies1731711188507: SAFE → SAFE. Schema and data restored   
+- AddIndiciesToRunAndTriggerData1732324567513: SAFE → SAFE. Schema and data restored   
+- AddProjectRelationInUserInvitation1732790412900: LOSSY → LOSSY. down changed public.user_invitation (1 rows before, 0 after)   
+- TablesProduct1734355488179: SAFE → SAFE. Schema and data restored   
+- CreateProjectReleaseTable1734418823028: SAFE → SAFE. Schema and data restored   
+- RemoveWorkerType1734439097357: BROKEN → BROKEN. down failed: column "type" of relation "worker_machine" contains null values   
+- AddCopilotSettings1734479886363: SAFE → SAFE. Schema and data restored   
+- FieldAndRecordAndCellProjectId1734969829406: UNTESTED → UNTESTED. up failed: column "projectId" of relation "field" contains null values   
+- AddPlatformBilling1734971881345: SAFE → SAFE. Schema and data restored   
+- AddCellUniqueIndex1735057498882: SAFE → SAFE. Schema and data restored   
+- AddExternalIdForFlow1735262417593: SAFE → SAFE. Schema and data restored   
+- AddEnvironmentsEnabled1735267452262: SAFE → SAFE. Schema and data restored   
+- AddUserIdentity1735590074879: BROKEN → BROKEN. down failed: column "verified" of relation "user" contains null values   
+- RemoveUnusedProjectBillingFields1736607721367: SAFE → SAFE. Schema and data restored   
+- RenameGitRepoPermission1736813103505: SAFE → SAFE. Schema and data restored   
+- RestrictPieces1739546878775: SAFE → SAFE. Schema and data restored   
+- ProjectIdNullableInTemplate1741357285896: SAFE → SAFE. Schema and data restored   
+- CreateTableWebhooks1741669458075: DRIFT → DRIFT. down did not restore the schema of public."table"   
+- UpdateNotifyStatusOnEmbedding1741963410825: SAFE → SAFE. Schema and data restored   
+- AddManualTaskTable1742304857701: SAFE → SAFE. Schema and data restored   
+- AddManualTaskCommentTable1742305104390: SAFE → SAFE. Schema and data restored   
+- AddDataColumnToFieldEntity1742395892304: SAFE → SAFE. Schema and data restored   
+- ChangeManualTasksToTodo1742432827826: BROKEN → BROKEN. down did not restore the schema of public.manual_task   
+- ChangeManualTasksCommentsToTodoComments1742433144687: SAFE → SAFE. Schema and data restored   
+- RenameApprovalUrlToResolveUrl1742991137557: SAFE → SAFE. Schema and data restored   
+- AddMCP1743128816786: SAFE → SAFE. Schema and data restored   
+- AddMetadataFields1743780156664: SAFE → SAFE. Schema and data restored   
+- AddLastChangelogDismissed1744053592923: SAFE → SAFE. Schema and data restored   
+- AddRecordIndexForTableIdAndProjectIdAndRecordId1744187975994: SAFE → SAFE. Schema and data restored   
+- AddMetadataFieldToFlowTemplates1744780800000: UNTESTED → UNTESTED. skip failed: Separately licensed (ee); not read or run   
+- AddMcpPiece1744822233873: BROKEN → BROKEN. down failed: column ac.mcppieceid does not exist   
+- RenameTodoPostiveVariantName1745272231418: UNTESTED → UNTESTED. up failed: statusOptions is not iterable   
+- AddConnectionIdsToFlowVersion1745530653784: UNTESTED → UNTESTED. up failed: Unsupported: flowStructureUtil.extractFlowConnectionIds is not provided by the rehearsal profile   
+- AddExternalIdForTablesAndFields1746356907629: SAFE → SAFE. Schema and data restored   
+- MakeExternalIdNotNullable1746531094548: SAFE → SAFE. Schema and data restored   
+- ChangeMcpPieceForeignKey1746543299109: SAFE → SAFE. Schema and data restored   
+- AddI18nColumnToPieceMetadata1746714836833: SAFE → SAFE. Schema and data restored   
+- AddHandshakeConfigurationToFlow1746848208563: SAFE → SAFE. Schema and data restored   
+- AddOrderToFolder1747095861746: SAFE → SAFE. Schema and data restored   
+- ChangeExternalIdsForTables1747346473001: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- RenameProjectBillingToPlatformPLan1747819919988: BROKEN → BROKEN. down failed: relation "platform_plan" does not exist   
+- AddLimitsOnPlatformPlan1747921788059: SAFE → SAFE. Schema and data restored   
+- UpgradePieceVersionsToLatest1748253670449: SAFE → SAFE. Schema and data restored   
+- AddMcpToolEntity1748352614033: BROKEN → BROKEN. down did not restore the schema of public.mcp_piece   
+- AddMcpRunEntity1748358415599: SAFE → SAFE. Schema and data restored   
+- AddAgentsModule1748456786940: SAFE → SAFE. Schema and data restored   
+- AddTodoActivity1748525529096: SAFE → SAFE. Schema and data restored   
+- AddPlanNameOnPlatformPlan1748549003744: SAFE → SAFE. Schema and data restored   
+- AddCreatedByUserIdInTodo1748565250553: SAFE → SAFE. Schema and data restored   
+- AddTodoEnvironment1748573003639: SAFE → SAFE. Schema and data restored   
+- DeprecateApproval1748648340742: SAFE → SAFE. Schema and data restored   
+- AIProviderRedactorPostgres1748871900624: UNTESTED → UNTESTED. up failed: Unsupported: decryptObject of external data is not provided by the rehearsal profile   
+- MigrateMcpFlowsToBeTools1748996336492: SAFE → SAFE. Schema and data restored   
+- AddMcpToolFlowCascadeDelete1749128866314: SAFE → SAFE. Schema and data restored   
+- AddAgents1749405724276: UNTESTED → UNTESTED. up failed: column "mcpId" of relation "agent" contains null values   
+- RemoveDefaultLocaleFromPlatform1749733527371: LOSSY → LOSSY. platform.defaultLocale stays lost in 1 row   
+- AddAgentOutput1749859119064: UNTESTED → UNTESTED. up failed: column "outputType" of relation "agent" contains null values   
+- AddAgentsLimitToPlatformPlan1749917984363: SAFE → SAFE. Schema and data restored   
+- AddStepToIssuesTable1750017637712: LOSSY → LOSSY. down did not restore the schema of public.issue   
+- MakeStepNameOptional1750025401754: SAFE → SAFE. Schema and data restored   
+- AIUsagePostgres1750090291551: SAFE → SAFE. Schema and data restored   
+- RemoveUniqueOnFlow1750093037011: SAFE → SAFE. Schema and data restored   
+- ChangeTodoActivityContentFormat1750354589729: LOSSY → LOSSY. down changed public.todo_activity (1 rows before, 0 after)   
+- RevertDescriptionTodoNaming1750389164014: SAFE → SAFE. Schema and data restored   
+- RegenerateIssuesTable1750392148590: SAFE → SAFE. Schema and data restored   
+- AddPlatformIdToAiUsage1750526457504: SAFE → SAFE. Schema and data restored   
+- AddBillingCycleDates1750704192423: SAFE → SAFE. Schema and data restored   
+- RemoveProjectIdFromIndex1750712746125: SAFE → SAFE. Schema and data restored   
+- ReplaceTasksLimitWithIncludedTasks1750720173459: SAFE → SAFE. Schema and data restored   
+- RenameIncludedTasksToTasksLimit1750722071472: SAFE → SAFE. Schema and data restored   
+- AddPaymentMethodToPlatformPlan1751021111433: SAFE → SAFE. Schema and data restored   
+- RevertTodoActivties1751217652277: LOSSY → LOSSY. down changed public.todo (1 rows before, 0 after)   
+- AddAgentsEnabledToPlatformPlan1751309258332: SAFE → SAFE. Schema and data restored   
+- AddTrialFlagInPlatform1751394161203: SAFE → SAFE. Schema and data restored   
+- UpdateAiCredits1751404517528: SAFE → SAFE. Schema and data restored   
+- AddAiOverageState1751466404493: SAFE → SAFE. Schema and data restored   
+- RemoveTerminationReason1751728035816: LOSSY → LOSSY. flow_run.terminationReason stays lost in 1 row   
+- AddLockedColumnToProjectPlan1751878623268: SAFE → SAFE. Schema and data restored   
+- AddFlowVersionToIssue1751927222122: LOSSY → LOSSY. down changed public.issue (1 rows before, 0 after)   
+- AddMcpsEnabled1751989232042: SAFE → SAFE. Schema and data restored   
+- SplitUpPieceMetadataIntoTools1752004202722: UNTESTED → UNTESTED. up failed: actionNames is not iterable   
+- AddIndexForSchemaVersionInFlowVersion1752151941009: SAFE → SAFE. Schema and data restored   
+- AddCreatedToFlowVersionFlowIdIdxPostgres1752511716028: SAFE → SAFE. Schema and data restored   
+- AddAgentRunsEntityPostgres1752583341290: SAFE → SAFE. Schema and data restored   
+- AddPlatformAnalyticsReportEntity1753091760355: SAFE → SAFE. Schema and data restored   
+- AddAgentIdToTable1753315220453: SAFE → SAFE. Schema and data restored   
+- MakeTriggerNullable1753366163403: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- AddIndexForAgentTable1753400133786: SAFE → SAFE. Schema and data restored   
+- AddAIUsageMetadatapostgres1753624069238: SAFE → SAFE. Schema and data restored   
+- AddExternalIdToAgentId1753641361099: SAFE → SAFE. Schema and data restored   
+- AddParentRunIdToFlowRun1753699877817: SAFE → SAFE. Schema and data restored   
+- AddCascadeOnAgents1753727379513: SAFE → SAFE. Schema and data restored   
+- AddExternalIdToMCPPostgres1753787093467: SAFE → SAFE. Schema and data restored   
+- AddExternalidToMCPToolPostgres1754214833292: SAFE → SAFE. Schema and data restored   
+- AddStepNameToTestInFlowRunEntity1754330492027: SAFE → SAFE. Schema and data restored   
+- AddTriggerSource1754478770608: LOSSY → LOSSY. flow.handshakeConfiguration, schedule stays lost in 1 row   
+- AddJobIdToTriggerRun1754510611628: LOSSY → LOSSY. down changed public.trigger_run (1 rows before, 0 after)   
+- AddBillingCycle1754559781173: SAFE → SAFE. Schema and data restored   
+- EligibileForTrial1754852385518: SAFE → SAFE. Schema and data restored   
+- RemoveAgentTestPrompt1754863565929: BROKEN → BROKEN. down failed: column "testPrompt" of relation "agent" contains null values   
+- RemoveAgentRelationToTables1755954192258: LOSSY → LOSSY. "table".agentId stays lost in 1 row   
+- AddIndexToIssues1756775080449: SAFE → SAFE. Schema and data restored   
+- AddTriggerNameToTriggerSource1757018269905: UNTESTED → UNTESTED. up failed: column "triggerName" of relation "trigger_source" contains null values   
+- AddFlowIndexToTriggerSource1757555419075: SAFE → SAFE. Schema and data restored   
+- AddIndexOnTriggerRun1757557714045: LOSSY → LOSSY. trigger_run.flowId stays lost in 1 row   
+- DeleteHandshakeFromTriggerSource1758108135968: LOSSY → LOSSY. trigger_source.handshakeConfiguration stays lost in 1 row   
+- AddIndexForAppEvents1759392852559: SAFE → SAFE. Schema and data restored   
+- RemoveFlowRunDisplayName1759772332795: BROKEN → BROKEN. down failed: column "flowDisplayName" of relation "flow_run" contains null values   
+- AddFlowVersionBackupFile1759964470862: SAFE → SAFE. Schema and data restored   
+- AddRunFlowVersionIdForForeignKeyPostgres1760346454506: SAFE → SAFE. Schema and data restored   
+- RestrictOnDeleteProjectForFlow1760376319952: UNTESTED → UNTESTED. up failed: update or delete on table "project" violates foreign key constraint "FK_d82bfb4c7432a69dc2419083a0e" on table "app_credential"   
+- RemoveAgentidFromMcpEntity1760452015041: LOSSY → LOSSY. mcp.agentId stays lost in 1 row   
+- RemoveAgentLimitFromPlatfromPlanEntity1760607967671: SAFE → SAFE. Schema and data restored   
+- RemoveTriggerRunEntity1760993216501: LOSSY → LOSSY. down changed public.trigger_run (1 rows before, 0 after)   
+- AddDedicatedWorkersToPlatformPlanPostgres1760998784106: SAFE → SAFE. Schema and data restored   
+- RemoveProjectNotifyStatus1761056570728: LOSSY → LOSSY. down did not restore the schema of public.project   
+- DeprecateCopilot1761221158764: LOSSY → LOSSY. platform.copilotSettings stays lost in 1 row   
+- AddMaximumConcurrentJobsPerProject1761245180906: SAFE → SAFE. Schema and data restored   
+- RemoveTasksAndTasksLimit1761570485475: LOSSY → LOSSY. project_plan.tasks stays lost in 1 row   
+- RemoveEligibleForTrial1761588441492: SAFE → SAFE. Schema and data restored   
+- AddRunUsageForPlatformAnalyticsReport1761668284685: SAFE → SAFE. Schema and data restored   
+- RemoveUserSeatsLimitColumn1761762177701: SAFE → SAFE. Schema and data restored   
+- DeleteLastChangelogDismissedAt1762018344394: BROKEN → BROKEN. down did not restore the schema of public."user"   
+- RemoveMcpAndTablesLimitsAndBillingCycles1762103191643: SAFE → SAFE. Schema and data restored   
+- RemoveProjectIdFromPieceMetadata1762358403172: LOSSY → LOSSY. down changed public.piece_metadata (1 rows before, 1 after)   
+- RemoveUnusedPaymentMethodColoumn1762709208569: SAFE → SAFE. Schema and data restored   
+- AddFailedStepAndDurationToRunPostgres1762886424449: LOSSY → LOSSY. flow_run.failedStepName stays lost in 1 row   
+- AddIconToProject1763377380235: SAFE → SAFE. Schema and data restored   
+- RemoveDurationAndAddArchivedAtIdxPostgres1763378445659: LOSSY → LOSSY. down did not restore the schema of public.flow_run   
+- AddLastUsedAtToApiKey1763378445660: SAFE → SAFE. Schema and data restored   
+- AddProjectType1763644863137: BROKEN → BROKEN. down failed: update or delete on table "project" violates foreign key constraint "FK_d82bfb4c7432a69dc2419083a0e" on table "app_credential"   
+- AddFlowOperationStatusField1764079041445: SAFE → SAFE. Schema and data restored   
+- RenameManageProjectsToTeamProjectLimits1764100884963: SAFE → SAFE. Schema and data restored   
+- AddMcpServer1764606838149: SAFE → SAFE. Schema and data restored   
+- CreateTemplateTable1764777773932: BROKEN → BROKEN. down did not restore the schema of public.template   
+- AddPieceVersionToAppConnection1764841091811: SAFE → SAFE. Schema and data restored   
+- DropProjectIdFromPieceMetadata1764866386989: LOSSY → LOSSY. piece_metadata.projectId stays lost in 1 row   
+- UnifyCommunityWithEnterprise1764867709704: UNTESTED → UNTESTED. up failed: column "pieces" of relation "project_plan" contains null values   
+- RemovePlatformSMTP1764945141702: LOSSY → LOSSY. platform.smtp stays lost in 1 row   
+- AddPersonalProjectsForAllUsers1765107860778: UNTESTED → UNTESTED. up failed: insert or update on table "project" violates foreign key constraint "fk_project_platform_id"   
+- AddOpenRouterKeyToPlatformPlan1765109187883: LOSSY → LOSSY. project_plan.aiCredits stays lost in 1 row   
+- MigrateSqliteToPglite1765308234291: SAFE → SAFE. Schema and data restored   
+- AddLastActiveToUser1765325909187: SAFE → SAFE. Schema and data restored   
+- AddStepsExecutedAndAICreditsToFlowRun1765461560795: BROKEN → BROKEN. down did not restore the schema of public.flow_run   
+- ChangeTeamsToPersonalInCommunity1765709274266: LOSSY → LOSSY. down changed public.project (1 rows before, 1 after)   
+- AddMinutesSavedToFlowForAnalytics1765732721451: BROKEN → BROKEN. down failed: column "uniquePiecesUsed" of relation "platform_analytics_report" contains null values   
+- AddDisplayNameToAiProviders1765757655723: SAFE → SAFE. Schema and data restored   
+- AddTemplateStatus1765894492098: SAFE → SAFE. Schema and data restored   
+- MigrateOldTemplatesToNewSchema1765993826655: LOSSY → LOSSY. down changed public.template (1 rows before, 1 after)   
+- DropLegacyTables1766015156683: BROKEN → BROKEN. down did not restore the schema of public.ai_usage   
+- RecreateMcpToolTable1766072572000: BROKEN → BROKEN. down did not restore the schema of public.mcp_tool   
+- RemoveOpenRounterKeysFromPlatformPlan1766094015801: LOSSY → LOSSY. down changed public.ai_provider (1 rows before, 2 after)   
+- AddPlatformAiCreditsPaymentTable1766186963979: LOSSY → LOSSY. platform_plan.aiCreditsOverageLimit, aiCreditsOverageState stays lost in 1 row   
+- AddAuthConfigInAiProviders1766328841463: LOSSY → LOSSY. down changed public.ai_provider (1 rows before, 1 after)   
+- PlatformIdAndProviderUnique1766375959255: SAFE → SAFE. Schema and data restored   
+- AddMaxAutoTopUpCreditsMonthlyToPlatformPlan1767016169819: SAFE → SAFE. Schema and data restored   
+- AnalyticsAndOwnerToFlowId1767127482383: LOSSY → LOSSY. down changed public.flow_version (1 rows before, 1 after)   
+- AddBadges1767141831647: SAFE → SAFE. Schema and data restored   
+- AddFlowOwnerIndex1767610587266: LOSSY → LOSSY. down changed public.user_badge (1 rows before, 0 after)   
+- MigrateOldTemplateCategoriesToDynamicOne1767624311536: SAFE → SAFE. Schema and data restored   
+- AddTriggeredBy1767697998391: SAFE → SAFE. Schema and data restored   
+- UpdateCacheStructure1767904545112: LOSSY → LOSSY. down changed public.platform_analytics_report (1 rows before, 0 after)   
+- AddOutdatedToReport1767994436597: LOSSY → LOSSY. down changed public.platform_analytics_report (1 rows before, 0 after)   
+- AddNotesToFlowVersion1768130030028: SAFE → SAFE. Schema and data restored   
+- AddTablesIntoTemplateEntity1768306510367: SAFE → SAFE. Schema and data restored   
+- AddImageToUser1768502658760: SAFE → SAFE. Schema and data restored   
+- RemoveUsageCountFromTemplates1768738475196: LOSSY → LOSSY. down did not restore the schema of public.template   
+- AddTemplateIdToFlowEntity1768829135202: SAFE → SAFE. Schema and data restored   
+- AddEventStreaming1769084311004: BROKEN → BROKEN. down failed: column "mcpsEnabled" of relation "platform_plan" contains null values   
+- RemoveOperatorRole1769613456917: LOSSY → LOSSY. down changed public.project_member (1 rows before, 1 after)   
+- AddFolderColumnToTable1769638834372: SAFE → SAFE. Schema and data restored   
+- AddTableFolderForeignKey1769638834373: LOSSY → LOSSY. down changed public."table" (1 rows before, 1 after)   
+- AddScimEnabled1769720000000: SAFE → SAFE. Schema and data restored   
+- AddSecretManagersEntity1770717998442: SAFE → SAFE. Schema and data restored   
+- AddSecretManagersFlag1771167183104: SAFE → SAFE. Schema and data restored   
+- AddSecretManagerConnectionEntity1772000000000: SAFE → SAFE. Schema and data restored   
+- AddPreSelectForNewProjectsToAppConnection1772027509095: SAFE → SAFE. Schema and data restored   
+- AddEnabledToolsToMcpServer1772027509096: SAFE → SAFE. Schema and data restored   
+- AddFlowProjectIdStatusIndex1772027509097: SAFE → SAFE. Schema and data restored   
+- AddPgVectorExtension1773627989514: SAFE → SAFE. Schema and data restored   
+- AddKnowledgeBaseChunkTable1773627989515: SAFE → SAFE. Schema and data restored   
+- AddProjectPlatformIdIndex1773930744000: SAFE → SAFE. Schema and data restored   
+- ReAddAgentsEnabledToPlatformPlan1774000000000: SAFE → SAFE. Schema and data restored   
+- AddMissingCascadeDeleteIndices1774100000000: SAFE → SAFE. Schema and data restored   
+- AddUserIdentityIdIndex1774400000000: SAFE → SAFE. Schema and data restored   
+- AddUserFkIndices1774449358000: SAFE → SAFE. Schema and data restored   
+- AddMcpOAuthTables1774500000000: SAFE → SAFE. Schema and data restored   
+- AddCanaryToPlatformPlan1774600000000: SAFE → SAFE. Schema and data restored   
+- MergeCanaryAndDedicatedWorkersIntoWorkerGroupId1775656136000: SAFE → SAFE. Schema and data restored   
+- AddAiProvidersEnabledToPlatformPlan1775728983000: SAFE → SAFE. Schema and data restored   
+- AddWaitpointTable1775747638323: SAFE → SAFE. Schema and data restored   
+- AddConcurrencyPoolTable1775800000000: SAFE → SAFE. Schema and data restored   
+- AddDefaultToAiProvidersEnabled1776000000000: SAFE → SAFE. Schema and data restored   
+- AddChatTables1776200000000: SAFE → SAFE. Schema and data restored   
+- DropWaitpointTimeoutSeconds1776342514732: LOSSY → LOSSY. waitpoint.timeoutSeconds stays lost in 1 row   
+- AddMcpServerTokenIndex1776400000000: SAFE → SAFE. Schema and data restored   
+- AddRunStatusCoverIndex1777370308000: SAFE → SAFE. Schema and data restored   
+- AddLastLoggedInPlatformIdToUserIdentity1777491000474: SAFE → SAFE. Schema and data restored   
+- AddUiMessagesToChatConversation1778983371000: SAFE → SAFE. Schema and data restored   
+- AddStatusToChatConversation1779500000000: SAFE → SAFE. Schema and data restored   
+- AddThemeColorsToPlatform1781206955649: SAFE → SAFE. Schema and data restored   
+- DropChatTokenColumns1782000000000: SAFE → SAFE. Schema and data restored   
+- AddUserSandboxTable1784000000000: SAFE → SAFE. Schema and data restored   
+- ReplacesSandboxWithVercelAiSdk1785000000000: BROKEN → dry_run (partial). down did not restore the schema of public.sandbox_events chat_conversation.sandboxSessionId, summary stays lost in 1 row; 1 row of sandbox_events stays lost; 1 row of sandbox_sessions stays lost; 1 row of user_sandbox stays lost Both empty and seeded runs show that down omits sandbox_events, sandbox_sessions and user_sandbox. Restore all three tables in down with their original column types, nullability, defaults, named primary keys, indexes and the user_sandbox.userId foreign key with ON DELETE CASCADE. The released up migration retained no recovery copy, so schema restoration cannot recover deleted data. Restore origina 
+- AddChatCompactionColumns1786000000000: SAFE → SAFE. Schema and data restored   
+- AddEmbedSubdomainTable1787000000000: SAFE → SAFE. Schema and data restored   
+- MakeChatConversationPlatformWide1787000000000: LOSSY → LOSSY. down did not restore the schema of public.chat_conversation   
+- AddSsoDomainVerification1787100000000: SAFE → SAFE. Schema and data restored   
+- AddProjectIdsGinIndexToAppConnection1787200000000: SAFE → SAFE. Schema and data restored   
+- AddPlatformMcpServer1788000000000: SAFE → SAFE. Schema and data restored   
+- MakeMcpOAuthProjectIdNullable1789000000000: SAFE → SAFE. Schema and data restored   
+- RemoveMcpServerStatus1790000000000: LOSSY → LOSSY. down did not restore the schema of public.mcp_server   
+- RenameEnabledToolsToDisabledTools1791000000000: UNTESTED → UNTESTED. up failed: cannot extract elements from an object   
+- AddTriggerSourceFlowVersionIdIndex1792000000000: SAFE → SAFE. Schema and data restored   
+- AddVariableTable1793000000000: SAFE → SAFE. Schema and data restored   
+- AddCreatedByToFlow1794000000000: SAFE → SAFE. Schema and data restored   
+- AddDataManipulationEnabledToPlatformPlan1794000000000: SAFE → SAFE. Schema and data restored   
+- AddExternalIdToFolder1795000000000: SAFE → SAFE. Schema and data restored   
+- AddPieceSelectorConfigToPlatform1796000000000: SAFE → SAFE. Schema and data restored   
+- AddWorkerGroupsEnabledToPlatformPlan1797000000000: SAFE → SAFE. Schema and data restored   
+- AddAiToolConfigTable1797000000000: SAFE → SAFE. Schema and data restored   
+- AddWorkerGroupIdToProject1798000000000: SAFE → SAFE. Schema and data restored   
+- AddChatConversationActiveRunId1798000000000: SAFE → SAFE. Schema and data restored   
+- AddChatRolloutUserTable1799000000000: SAFE → SAFE. Schema and data restored   
+- AddTimelineToFlowRun1800000000000: SAFE → SAFE. Schema and data restored   
+- AddToolSearchIndexTable1801000000000: SAFE → SAFE. Schema and data restored   
+- AddChatRolloutFreeCreditGrant1802000000000: SAFE → SAFE. Schema and data restored   
+- DropDataManipulationEnabledFromPlatformPlan1803000000000: LOSSY → LOSSY. down did not restore the schema of public.platform_plan   
+- DropBadges1804000000000: LOSSY → LOSSY. 1 row of user_badge stays lost   
+- AddConnectionIdsGinIndexToFlowVersion1806000000000: SAFE → SAFE. Schema and data restored   
+- CreatePieceSetTable1807000000000: SAFE → SAFE. Schema and data restored   
+- AddProjectPieceSetIdIndex1808000000000: SAFE → SAFE. Schema and data restored   
+- DropPlatformPieceFilters1809000000000: LOSSY → LOSSY. down did not restore the schema of public.platform   
+- AddChatConversationStreamingUpdatedIndex1810000000000: SAFE → SAFE. Schema and data restored   
+- AddNotifyFlowOwnerOnFailureToProject1811000000000: SAFE → SAFE. Schema and data restored   
+- AddDeprecatedToPieceMetadata1811000000000: SAFE → SAFE. Schema and data restored   
+- AddProjectExecutionDataRetentionDays1812000000000: SAFE → SAFE. Schema and data restored   
+- AddActiveFlowsLimitToProjectPlan1814000000000: SAFE → SAFE. Schema and data restored   
+- AddSampleDataFlowIdIndexToFile1815000000000: SAFE → SAFE. Schema and data restored   
+- AddTeamsBotInstallation1816000000000: SAFE → SAFE. Schema and data restored   
+- AddUserChatMemory1817000000000: SAFE → SAFE. Schema and data restored   
+- AddCellCascadeIndices1818000000000: SAFE → SAFE. Schema and data restored   
+- AddAutumnBillingColumnsToPlatformPlan1818000000000: SAFE → SAFE. Schema and data restored   
+- AddFieldPosition1818000000000: SAFE → SAFE. Schema and data restored   
+- DropPieceTags1819000000000: LOSSY → LOSSY. 1 row of piece_tag stays lost; 1 row of tag stays lost   
+- AddAgentConversationSource1819000000000: SAFE → SAFE. Schema and data restored   
+- AddAuditEventPlatformIdCreatedIdIndex1820000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentConversationFlowStepRetentionIndex1821000000000: SAFE → SAFE. Schema and data restored   
+- AddWaitpointSignals1821000000000: SAFE → SAFE. Schema and data restored   
+- RenameChatTablesToAgent1822000000000: SAFE → SAFE. Schema and data restored   
+- AddRenamedChatTableCompatViews1823000000000: SAFE → SAFE. Schema and data restored   
+- AddAttemptsToOtp1824000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentTable1825000000000: BROKEN → exhausted. down changed public.agent (1 rows before, 0 after) up dropped both legacy tables with CASCADE, destroying all original agent records and agent_run history. The seeded rehearsal confirms one lost row from each table. down drops the replacement agent table but never recreates either legacy table. Restore public.agent first, then public.agent_run, matching their pre-up column types, nullability, defaults, named primary keys, cascading foreign keys and indexes exactly. The schema is repairable, but the released up migration retained no copy of the original rows. Data restoration requires a verified pre-migration  
+- AddAgentIdToAgentConversation1826000000000: SAFE → SAFE. Schema and data restored   
+- AddVersionToOtp1827000000000: SAFE → SAFE. Schema and data restored   
+- DropChatbot1828000000000: LOSSY → LOSSY. 1 row of chatbot stays lost   
+- AddFilePlatformIdIndex1829000000000: SAFE → SAFE. Schema and data restored   
+- AddAiProviderScopes1830000000000: SAFE → SAFE. Schema and data restored   
+- AddChatPersonalization1831000000000: SAFE → SAFE. Schema and data restored   
+- BackfillChatPersonalizationForExistingUsers1832000000000: SAFE → SAFE. Schema and data restored   
+- ClearRoleFromCompanyPersonalization1833000000000: SAFE → SAFE. Schema and data restored   
+- AddAutoCreatePersonalProjectsToPlatform1834000000000: SAFE → SAFE. Schema and data restored   
+- WidenMcpOAuthState1835000000000: SAFE → SAFE. Schema and data restored   
+- DropTeamsBotInstallation1836000000000: LOSSY → LOSSY. 1 row of teams_bot_installation stays lost   
+- AddAiProviderStatus1837000000000: SAFE → SAFE. Schema and data restored   
+- AddMcpOAuthTokenLastUsedAndClientKey1838000000000: SAFE → SAFE. Schema and data restored   
+- AddFlowProjectIdExternalIdUniqueIndex1839000000000: SAFE → SAFE. Schema and data restored   
+- AddFlowApprovalWorkflow1840000000000: SAFE → SAFE. Schema and data restored   
+- AddPlatformConfiguration1841000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentRunsIndex1842000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentConversationFlowRunId1843000000000: SAFE → SAFE. Schema and data restored   
+- AddMcpActivity1844000000000: SAFE → SAFE. Schema and data restored   
+- AddMaxBarrierSignalsToPlatformConfiguration1845000000000: SAFE → SAFE. Schema and data restored   
+- NullOrphanFolderReferences1846000000000: SAFE → SAFE. Schema and data restored   
+- IndexWaitpointLookups1847000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentConversationAiCredits1850000000000: SAFE → SAFE. Schema and data restored   
+- AddMcpOAuthCodeNonce1851000000000: SAFE → SAFE. Schema and data restored   
+- UniqueProjectRoleNamePerPlatform1852000000000: SAFE → SAFE. Schema and data restored   
+- FlowExternalIdUniqueIgnoresDeleting1855000000000: SAFE → SAFE. Schema and data restored   
+- AddFlowTombstoneIndex1856000000000: SAFE → SAFE. Schema and data restored   
+- AddWaitpointDeadLetteredAt1857000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentFolderId1858000000000: SAFE → SAFE. Schema and data restored   
+- AddPlatformModelTier1859000000000: SAFE → SAFE. Schema and data restored   
+- AddPieceSetRequiredActions1860000000000: SAFE → SAFE. Schema and data restored   
+- AddEventDestinationEnabledAndFormat1862000000000: SAFE → SAFE. Schema and data restored   
+- AddEventDestinationHeaders1863000000000: SAFE → SAFE. Schema and data restored   
+- AddWorkerGroupIdToFlow1864000000000: SAFE → SAFE. Schema and data restored   
+- AddPlatformTierFastAndConversationTier1864000000000: SAFE → SAFE. Schema and data restored   
+- AddAuditLogRetentionDaysToPlatform1865000000000: SAFE → SAFE. Schema and data restored   
+- AddAiSpecificModelsVisibleToPlatformConfiguration1866000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentTask1867000000000: SAFE → SAFE. Schema and data restored   
+- AddProviderConfigIdToAgentConversation1868000000000: SAFE → SAFE. Schema and data restored   
+- DropChatRolloutUserTable1870000000000: BROKEN → dry_run (partial). down did not restore the schema of public.chat_rollout_user 1 row of chat_rollout_user stays lost The released migration drops public.chat_rollout_user with CASCADE, but down() is a no-op. Both seeded and empty runs confirm the table remains absent. Repair down(queryRunner: QueryRunner) to recreate all eight original columns with their exact types, nullability and defaults, the named primary key, both ON DELETE CASCADE foreign keys, the unique userId index, and the partial indexes on non-null  
+- AddBarrierChildAttribution1871000000000: SAFE → SAFE. Schema and data restored   
+- AddPieceTranslationTable1873000000000: SAFE → SAFE. Schema and data restored   
+- AddDefaultChatModelToPlatformConfiguration1875000000000: SAFE → SAFE. Schema and data restored   
+- AddAgentConversationWaitpointId1876000000000: SAFE → SAFE. Schema and data restored   
+- AddIsDefaultToProject1877000000000: SAFE → SAFE. Schema and data restored   
+- AddAiUsageTables1878000000000: SAFE → SAFE. Schema and data restored   
+- AddReplaceAppConnectionPermission1879000000000: SAFE → SAFE. Schema and data restored   
+- AddImportNudgeShownAtToUserMemory1880000000000: SAFE → SAFE. Schema and data restored   
+- ClearAiUsageCopiedFromSharedCustomers1881000000000: LOSSY → LOSSY. down changed public.ai_usage_5m (1 rows before, 0 after)   
+- AddCustomPiecesEnabledToPlatformPlan1882000000000: SAFE → SAFE. Schema and data restored   
+- AddEmailDomainAndSsoProviderTables1883000000000: SAFE → SAFE. Schema and data restored   
+- BackfillEmailDomainFromPlatform1884000000000: UNTESTED → UNTESTED. up failed: null value in column "verificationStatus" of relation "email_domain" violates not-null constraint   
+- AddMultipleEmailDomainsEnabledToPlatformPlan1885000000000: SAFE → SAFE. Schema and data restored   
+- TurnOffPlatformAdminWriteForMcpClients1886000000000: SAFE → SAFE. Schema and data restored   
+- BackfillSsoProviderFromPlatform1887000000000: SAFE → SAFE. Schema and data restored   
+- AddEmbeddedWithToKnowledgeBaseChunk1888000000000: SAFE → SAFE. Schema and data restored   

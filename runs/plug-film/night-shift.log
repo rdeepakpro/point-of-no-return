@@ -1,0 +1,494 @@
+2026-12-23T03:51:08.710Z [92968] Crew start  {"recovered":false}
+2026-12-23T03:52:08.728Z [92968] Crew heartbeat  {}
+2026-12-23T03:53:08.733Z [92968] Crew heartbeat  {}
+2026-12-23T03:54:08.735Z [92968] Crew heartbeat  {}
+2026-12-23T03:55:08.738Z [92968] Crew heartbeat  {}
+2026-12-23T03:56:08.749Z [92968] Crew heartbeat  {}
+2026-12-23T03:57:10.344Z [92968] Crew heartbeat  {}
+2026-12-23T03:58:10.408Z [92968] Crew heartbeat  {}
+2026-12-23T03:59:10.364Z [92968] Crew heartbeat  {}
+2026-12-23T04:00:10.366Z [92968] Crew heartbeat  {}
+2026-12-23T04:01:10.374Z [92968] Crew heartbeat  {}
+2026-12-23T04:02:10.377Z [92968] Crew heartbeat  {}
+2026-12-23T04:03:10.439Z [92968] Crew heartbeat  {}
+2026-12-23T04:04:01.384Z [92968] Rehearser verdict FlowAndFileProjectId1674788714498:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.393Z [92968] Rehearser verdict initializeSchema1676238396411:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.420Z [92968] Rehearser verdict encryptCredentials1676505294811:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"seed_3_id\" does not exist"}
+2026-12-23T04:04:01.430Z [92968] Rehearser verdict removeStoreAction1676649852890:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.437Z [92968] Rehearser verdict billing1677286751592:0:scan {"verdict":"DRIFT","released":false,"detail":"down did not restore the schema of public.app_connection"}
+2026-12-23T04:04:01.445Z [92968] Rehearser verdict addVersionToPieceSteps1677521257188:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.453Z [92968] Rehearser verdict productEmbed1677894800372:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: relation \"connection_key\" does not exist"}
+2026-12-23T04:04:01.460Z [92968] Rehearser verdict addEventRouting1678382946390:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.468Z [92968] Rehearser verdict removeCollectionVersion1678492809093:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"displayname\" of relation \"collection\" does not exist"}
+2026-12-23T04:04:01.474Z [92968] Rehearser verdict addtriggerevents1678621361185:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.481Z [92968] Rehearser verdict bumpFixPieceVersions1678928503715:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.489Z [92968] Rehearser verdict migrateSchedule1679014156667:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.495Z [92968] Rehearser verdict addNotificationsStatus1680563747425:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.503Z [92968] Rehearser verdict CreateWebhookSimulationSchema1680698259291:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.512Z [92968] Rehearser verdict RemoveCollections1680986182074:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"collectionDisplayName\" of relation \"flow_run\" contains null values"}
+2026-12-23T04:04:01.519Z [92968] Rehearser verdict StoreAllPeriods1681019096716:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.526Z [92968] Rehearser verdict AddInputUiInfo1681107443963:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.534Z [92968] Rehearser verdict AllowNullableStoreEntryAndTrigger1683040965874:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.541Z [92968] Rehearser verdict RenameNotifications1683195711242:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.547Z [92968] Rehearser verdict ListFlowRunsIndices1683199709317:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.556Z [92968] Rehearser verdict ProjectNotifyStatusNotNull1683458275525:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.565Z [92968] Rehearser verdict FlowRunPauseMetadata1683552928243:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.572Z [92968] Rehearser verdict ChangeVariableSyntax1683898241599:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: Cannot read properties of undefined (reading 'input')"}
+2026-12-23T04:04:01.581Z [92968] Rehearser verdict MakeStripeSubscriptionNullable1685053959806:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.589Z [92968] Rehearser verdict PieceMetadata1685537054805:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.596Z [92968] Rehearser verdict AddTemplates1685538145476:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.605Z [92968] Rehearser verdict ChangeToJsonToKeepKeysOrder1685991260335:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.614Z [92968] Rehearser verdict AddProjectIdToPieceMetadata1686090319016:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.621Z [92968] Rehearser verdict AddPinnedAndBlogUrlToTemplates1686133672743:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.629Z [92968] Rehearser verdict UnifyPieceName1686138629812:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.636Z [92968] Rehearser verdict AddPinnedOrder1686154285890:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.644Z [92968] Rehearser verdict AddScheduleOptions1687384796637:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.651Z [92968] Rehearser verdict AddProjectIdToTemplate1688083336934:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.658Z [92968] Rehearser verdict AddBillingParameters1688739844617:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.666Z [92968] Rehearser verdict AddAuthToPiecesMetadata1688922241747:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.673Z [92968] Rehearser verdict AddAppSumo1688943462327:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.680Z [92968] Rehearser verdict AddProjectMembers1689177797092:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.687Z [92968] Rehearser verdict AddUpdatedByInFlowVersion1689292797727:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.694Z [92968] Rehearser verdict AddTasksPerDays1689336533370:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.702Z [92968] Rehearser verdict AddTasksToRun1689351564290:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.708Z [92968] Rehearser verdict RemoveCalculatedMetrics1689806173642:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.716Z [92968] Rehearser verdict AddReferral1690459469381:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.723Z [92968] Rehearser verdict AddAppConnectionTypeToTopLevel1691703023866:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"type\" of relation \"app_connection\" contains null values"}
+2026-12-23T04:04:01.730Z [92968] Rehearser verdict AddTagsToRun1692106375081:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.739Z [92968] Rehearser verdict AddFileToPostgres1693004806926:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.746Z [92968] Rehearser verdict AddStatusToConnections1693402930301:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.755Z [92968] Rehearser verdict AddUserMetaInformation1693850082449:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.763Z [92968] Rehearser verdict FixPieceMetadataOrderBug1694367186954:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"my_json\" does not exist"}
+2026-12-23T04:04:01.776Z [92968] Rehearser verdict FlowTemplateAddUserIdAndImageUrl1694379223109:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.782Z [92968] Rehearser verdict ProjectMemberRelations1694381968985:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.789Z [92968] Rehearser verdict AddFeaturedDescriptionAndFlagToTemplates1694604120205:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.799Z [92968] Rehearser verdict FileTypeCompression1694691554696:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.806Z [92968] Rehearser verdict Chatbot1694902537040:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.815Z [92968] Rehearser verdict ModifyBilling1694902537045:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.821Z [92968] Rehearser verdict AddVisibilityStatusToChatbot1695719749099:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.829Z [92968] Rehearser verdict AddDatasourcesLimit1695916063833:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.838Z [92968] Rehearser verdict AddPieceTypeAndPackageTypeToPieceMetadata1695992551156:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.845Z [92968] Rehearser verdict AddPieceTypeAndPackageTypeToFlowVersion1696245170061:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.854Z [92968] Rehearser verdict AddPieceTypeAndPackageTypeToFlowTemplate1696245170062:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.861Z [92968] Rehearser verdict AddArchiveIdToPieceMetadata1696950789636:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.869Z [92968] Rehearser verdict AddPlatform1697717995884:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.877Z [92968] Rehearser verdict StoreCodeInsideFlow1697969398200:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.885Z [92968] Rehearser verdict AddPlatformToProject1698065083750:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.892Z [92968] Rehearser verdict AddCustomDomain1698077078271:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:01.901Z [92968] Rehearser verdict AddTerminationReason1698323987669:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.909Z [92968] Rehearser verdict AddSigningKey1698602417745:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.916Z [92968] Rehearser verdict AddDisplayNameToSigningKey1698698190965:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.926Z [92968] Rehearser verdict ManagedAuthnInitial1698700720482:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.933Z [92968] Rehearser verdict AddOAuth2AppEntiity1699221414907:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.940Z [92968] Rehearser verdict AddFilteredPiecesToPlatform1699281870038:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.947Z [92968] Rehearser verdict AddSmtpAndPrivacyUrlToPlatform1699491705906:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.955Z [92968] Rehearser verdict UpdateUserStatusRenameShadowToInvited1699818680567:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.961Z [92968] Rehearser verdict AddPlatformIdToUser1699901161457:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.969Z [92968] Rehearser verdict RemoveUnusedFieldsinBilling1700132368636:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.976Z [92968] Rehearser verdict AddOtpEntity1700396157624:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.983Z [92968] Rehearser verdict AddPlatformDefaultLanguage1700406308445:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.990Z [92968] Rehearser verdict AddPlatformIdToPieceMetadata1700522340280:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:01.997Z [92968] Rehearser verdict MakeStripeCustomerIdNullable1700751925992:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.006Z [92968] Rehearser verdict AddStateToOtp1701084418793:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.015Z [92968] Rehearser verdict AddPartialUniqueIndexForEmailAndPlatformIdIsNull1701096458822:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: index \"user_partial_unique_email_platform_id_is_null\" does not exist"}
+2026-12-23T04:04:02.024Z [92968] Rehearser verdict MigrateEeUsersToOldestPlatform1701261357197:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.031Z [92968] Rehearser verdict ModifyProjectMembersAndRemoveUserId1701647565290:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.039Z [92968] Rehearser verdict AddApiKeys1701716639135:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.048Z [92968] Rehearser verdict AddEmbeddingFeatureToPlatform1701794452891:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.055Z [92968] Rehearser verdict AddPlatformIdToFile1701807681821:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.065Z [92968] Rehearser verdict RemoveFlowInstance1702379794665:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.075Z [92968] Rehearser verdict AddPlatformIdToFlowTemplates1703411318826:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.087Z [92968] Rehearser verdict RenameAppNameToPieceName1703711596105:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.096Z [92968] Rehearser verdict AddVerifiedAndChangeStatus1703769034497:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.\"user\" (1 rows before, 1 after)"}
+2026-12-23T04:04:02.104Z [92968] Rehearser verdict AddGitRepoMigrationPostgres1704503804056:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.112Z [92968] Rehearser verdict AddGitSyncEnabledToPlatform1704636362533:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.121Z [92968] Rehearser verdict AddAuthOptionsToPlatform1704667304953:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.129Z [92968] Rehearser verdict AddEnableEmailAuthToPlatform1704797979825:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.136Z [92968] Rehearser verdict RemoveUniqueonAppNameAppCredentials1705586178452:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.146Z [92968] Rehearser verdict MakePlatformNotNullable1705969874745:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.160Z [92968] Rehearser verdict AddTriggerTestStrategy1707087022764:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: Cannot create property 'testStrategy' on number '16'"}
+2026-12-23T04:04:02.167Z [92968] Rehearser verdict AddCategoriesToPieceMetadataPostgres1707231704973:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.175Z [92968] Rehearser verdict AddAuditEvents1707614902283:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.184Z [92968] Rehearser verdict CreateActivityTable1708515756040:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.191Z [92968] Rehearser verdict AddUniqueStoreConstraint1708521505204:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.200Z [92968] Rehearser verdict AddLengthLimitsToActivity1708529586342:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.207Z [92968] Rehearser verdict AddProjectBilling1708811745694:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.215Z [92968] Rehearser verdict AddShowActivityLogToPlatform1708861032399:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.223Z [92968] Rehearser verdict AddPlatformToPostgres1709052740378:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.230Z [92968] Rehearser verdict AddSlugToGitRepo1709151540095:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.239Z [92968] Rehearser verdict AddUserEmailToReferral1709500213947:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.246Z [92968] Rehearser verdict DropUnusedPlatformIndex1709500873378:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.256Z [92968] Rehearser verdict SetNotNullOnPlatform1709505632771:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.263Z [92968] Rehearser verdict AddPlatformForeignKeyToProjectPostgres1709566642531:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.269Z [92968] Rehearser verdict MigrateWebhook1709581196563:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.276Z [92968] Rehearser verdict MigrateWebhookTemplate1709581196564:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.282Z [92968] Rehearser verdict SetFlowVersionUpdatedByToNullIfUserIsDeletedPostgres1709641016072:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.289Z [92968] Rehearser verdict MoveGeneratedByFromSigningKeyToAuditEventPostgres1709669091258:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.296Z [92968] Rehearser verdict AddMappingStateToGit1709753080714:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.305Z [92968] Rehearser verdict AddAuthorsToPieces1710098373707:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.317Z [92968] Rehearser verdict AddDeletedToProjectPostgres1710243591721:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.324Z [92968] Rehearser verdict CascadeProjectDeleteAppCredentialsAndConnectionKey1710720610669:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.331Z [92968] Rehearser verdict CascadeProjectDeleteToActivity1710720610670:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.340Z [92968] Rehearser verdict AddBranchTypeToGit1711073772867:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.349Z [92968] Rehearser verdict MigrateInputUiInfo1711411372480:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.357Z [92968] Rehearser verdict AddProjectUsageColumnToPiece1711768296861:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.366Z [92968] Rehearser verdict AddPieceTags1712107871405:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.375Z [92968] Rehearser verdict PiecesProjectLimits1712279318440:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.385Z [92968] Rehearser verdict RemoveUniqueEmailOnUser1713221809186:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.395Z [92968] Rehearser verdict AddPlatformRoleToUser1713302610746:0:scan {"verdict":"LOSSY","released":false,"detail":"down did not restore the schema of public.\"user\""}
+2026-12-23T04:04:02.404Z [92968] Rehearser verdict AddUniqueNameToFolder1713643694049:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.412Z [92968] Rehearser verdict AddFeaturesToPlatform1714145914415:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.421Z [92968] Rehearser verdict UnifyEnterpriseWithCloud1714249840058:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.430Z [92968] Rehearser verdict AddIssueEntityPostgres1714904516114:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.438Z [92968] Rehearser verdict RemoveShowActivityLog1716105958530:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.platform (1 rows before, 1 after)"}
+2026-12-23T04:04:02.445Z [92968] Rehearser verdict AddDurationForRuns1716725027424:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.454Z [92968] Rehearser verdict AddAlertsEntityPostgres1716989780835:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.platform"}
+2026-12-23T04:04:02.463Z [92968] Rehearser verdict AddPremiumPiecesColumnPostgres1717370717678:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.471Z [92968] Rehearser verdict AddUserInvitation1717960689650:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.480Z [92968] Rehearser verdict ModifyProjectMembers1717961669938:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.489Z [92968] Rehearser verdict AddWorkerMachine1720101280025:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.497Z [92968] Rehearser verdict MigrateAuditEventSchema1723489038729:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.506Z [92968] Rehearser verdict ChangeEventRoutingConstraint1723549873495:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.516Z [92968] Rehearser verdict AddAnalyticsToPlatform1725113652923:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.525Z [92968] Rehearser verdict RemoveUniqueConstraintOnStepFile1725570317713:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.536Z [92968] Rehearser verdict LogFileRelationWithFlowRun1725639666232:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: insert or update on table \"flow_run\" violates foreign key constraint \"fk_flow_run_logs_file_id\""}
+2026-12-23T04:04:02.542Z [92968] Rehearser verdict AddLogsFileIdIndex1725699690971:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.551Z [92968] Rehearser verdict SupportS3Files1726364421096:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.559Z [92968] Rehearser verdict AddAiProviderTable1726445983043:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.569Z [92968] Rehearser verdict AddAiTokensForProjectPlan1726446092010:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.576Z [92968] Rehearser verdict AddUserSessionId1727130193726:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.586Z [92968] Rehearser verdict RemovePremiumPieces1727865841722:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"premiumPieces\" of relation \"platform\" contains null values"}
+2026-12-23T04:04:02.593Z [92968] Rehearser verdict AddLicenseKeyIntoPlatform1728827704109:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.600Z [92968] Rehearser verdict ChangeProjectUniqueConstraintToPartialIndex1729098769827:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.606Z [92968] Rehearser verdict MigrateSMTPInPlatform1729602169179:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.platform (1 rows before, 1 after)"}
+2026-12-23T04:04:02.615Z [92968] Rehearser verdict AddPinnedPieces1729776414647:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.624Z [92968] Rehearser verdict AddConnectionOwner1730123432651:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: zero-length delimited identifier at or near \"\"\"\""}
+2026-12-23T04:04:02.632Z [92968] Rehearser verdict AppConnectionsSetNull1730627612799:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.639Z [92968] Rehearser verdict AddFlowSchemaVersion1730760434336:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.647Z [92968] Rehearser verdict SwitchToRouter1731019013340:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: SwitchToRouter1731019013340: down - no rollback supported"}
+2026-12-23T04:04:02.655Z [92968] Rehearser verdict StoreTriggerEventsInFile1731247581852:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.trigger_event (1 rows before, 0 after)"}
+2026-12-23T04:04:02.663Z [92968] Rehearser verdict CreateProjectRoleTable1731424289830:0:scan {"verdict":"LOSSY","released":false,"detail":"user_invitation.projectRole stays lost in 1 row"}
+2026-12-23T04:04:02.672Z [92968] Rehearser verdict MigrateConnectionNames1731428722977:0:scan {"verdict":"DRIFT","released":false,"detail":"down did not restore the schema of public.app_connection"}
+2026-12-23T04:04:02.679Z [92968] Rehearser verdict AddGlobalConnectionsAndRbacForPlatform1731532843905:0:scan {"verdict":"DRIFT","released":false,"detail":"down did not restore the schema of public.app_connection"}
+2026-12-23T04:04:02.688Z [92968] Rehearser verdict AddAuditLogIndicies1731711188507:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.695Z [92968] Rehearser verdict AddIndiciesToRunAndTriggerData1732324567513:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.702Z [92968] Rehearser verdict AddProjectRelationInUserInvitation1732790412900:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.user_invitation (1 rows before, 0 after)"}
+2026-12-23T04:04:02.711Z [92968] Rehearser verdict TablesProduct1734355488179:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.717Z [92968] Rehearser verdict CreateProjectReleaseTable1734418823028:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.724Z [92968] Rehearser verdict RemoveWorkerType1734439097357:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"type\" of relation \"worker_machine\" contains null values"}
+2026-12-23T04:04:02.733Z [92968] Rehearser verdict AddCopilotSettings1734479886363:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.740Z [92968] Rehearser verdict FieldAndRecordAndCellProjectId1734969829406:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"projectId\" of relation \"field\" contains null values"}
+2026-12-23T04:04:02.748Z [92968] Rehearser verdict AddPlatformBilling1734971881345:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.756Z [92968] Rehearser verdict AddCellUniqueIndex1735057498882:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.765Z [92968] Rehearser verdict AddExternalIdForFlow1735262417593:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.772Z [92968] Rehearser verdict AddEnvironmentsEnabled1735267452262:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.781Z [92968] Rehearser verdict AddUserIdentity1735590074879:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"verified\" of relation \"user\" contains null values"}
+2026-12-23T04:04:02.789Z [92968] Rehearser verdict RemoveUnusedProjectBillingFields1736607721367:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.796Z [92968] Rehearser verdict RenameGitRepoPermission1736813103505:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.805Z [92968] Rehearser verdict RestrictPieces1739546878775:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.812Z [92968] Rehearser verdict ProjectIdNullableInTemplate1741357285896:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.819Z [92968] Rehearser verdict CreateTableWebhooks1741669458075:0:scan {"verdict":"DRIFT","released":false,"detail":"down did not restore the schema of public.\"table\""}
+2026-12-23T04:04:02.827Z [92968] Rehearser verdict UpdateNotifyStatusOnEmbedding1741963410825:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.835Z [92968] Rehearser verdict AddManualTaskTable1742304857701:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.845Z [92968] Rehearser verdict AddManualTaskCommentTable1742305104390:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.854Z [92968] Rehearser verdict AddDataColumnToFieldEntity1742395892304:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.861Z [92968] Rehearser verdict ChangeManualTasksToTodo1742432827826:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.manual_task"}
+2026-12-23T04:04:02.871Z [92968] Rehearser verdict ChangeManualTasksCommentsToTodoComments1742433144687:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.878Z [92968] Rehearser verdict RenameApprovalUrlToResolveUrl1742991137557:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.887Z [92968] Rehearser verdict AddMCP1743128816786:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.894Z [92968] Rehearser verdict AddMetadataFields1743780156664:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.902Z [92968] Rehearser verdict AddLastChangelogDismissed1744053592923:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.912Z [92968] Rehearser verdict AddRecordIndexForTableIdAndProjectIdAndRecordId1744187975994:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.919Z [92968] Rehearser verdict AddMetadataFieldToFlowTemplates1744780800000:0:scan {"verdict":"UNTESTED","released":false,"detail":"skip failed: Separately licensed (ee); not read or run"}
+2026-12-23T04:04:02.928Z [92968] Rehearser verdict AddMcpPiece1744822233873:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column ac.mcppieceid does not exist"}
+2026-12-23T04:04:02.937Z [92968] Rehearser verdict RenameTodoPostiveVariantName1745272231418:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: statusOptions is not iterable"}
+2026-12-23T04:04:02.945Z [92968] Rehearser verdict AddConnectionIdsToFlowVersion1745530653784:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: Unsupported: flowStructureUtil.extractFlowConnectionIds is not provided by the rehearsal profile"}
+2026-12-23T04:04:02.956Z [92968] Rehearser verdict AddExternalIdForTablesAndFields1746356907629:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.965Z [92968] Rehearser verdict MakeExternalIdNotNullable1746531094548:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.974Z [92968] Rehearser verdict ChangeMcpPieceForeignKey1746543299109:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.981Z [92968] Rehearser verdict AddI18nColumnToPieceMetadata1746714836833:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.989Z [92968] Rehearser verdict AddHandshakeConfigurationToFlow1746848208563:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:02.996Z [92968] Rehearser verdict AddOrderToFolder1747095861746:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.006Z [92968] Rehearser verdict ChangeExternalIdsForTables1747346473001:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.\"table\" (1 rows before, 1 after)"}
+2026-12-23T04:04:03.012Z [92968] Rehearser verdict RenameProjectBillingToPlatformPLan1747819919988:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: relation \"platform_plan\" does not exist"}
+2026-12-23T04:04:03.021Z [92968] Rehearser verdict AddLimitsOnPlatformPlan1747921788059:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.031Z [92968] Rehearser verdict UpgradePieceVersionsToLatest1748253670449:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.039Z [92968] Rehearser verdict AddMcpToolEntity1748352614033:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.mcp_piece"}
+2026-12-23T04:04:03.046Z [92968] Rehearser verdict AddMcpRunEntity1748358415599:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.052Z [92968] Rehearser verdict AddAgentsModule1748456786940:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.060Z [92968] Rehearser verdict AddTodoActivity1748525529096:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.073Z [92968] Rehearser verdict AddPlanNameOnPlatformPlan1748549003744:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.085Z [92968] Rehearser verdict AddCreatedByUserIdInTodo1748565250553:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.093Z [92968] Rehearser verdict AddTodoEnvironment1748573003639:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.101Z [92968] Rehearser verdict DeprecateApproval1748648340742:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.109Z [92968] Rehearser verdict AIProviderRedactorPostgres1748871900624:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: Unsupported: decryptObject of external data is not provided by the rehearsal profile"}
+2026-12-23T04:04:03.116Z [92968] Rehearser verdict MigrateMcpFlowsToBeTools1748996336492:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.124Z [92968] Rehearser verdict AddMcpToolFlowCascadeDelete1749128866314:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.132Z [92968] Rehearser verdict AddAgents1749405724276:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"mcpId\" of relation \"agent\" contains null values"}
+2026-12-23T04:04:03.139Z [92968] Rehearser verdict RemoveDefaultLocaleFromPlatform1749733527371:0:scan {"verdict":"LOSSY","released":false,"detail":"platform.defaultLocale stays lost in 1 row"}
+2026-12-23T04:04:03.146Z [92968] Rehearser verdict AddAgentOutput1749859119064:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"outputType\" of relation \"agent\" contains null values"}
+2026-12-23T04:04:03.155Z [92968] Rehearser verdict AddAgentsLimitToPlatformPlan1749917984363:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.162Z [92968] Rehearser verdict AddStepToIssuesTable1750017637712:0:scan {"verdict":"LOSSY","released":false,"detail":"down did not restore the schema of public.issue"}
+2026-12-23T04:04:03.169Z [92968] Rehearser verdict MakeStepNameOptional1750025401754:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.177Z [92968] Rehearser verdict AIUsagePostgres1750090291551:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.184Z [92968] Rehearser verdict RemoveUniqueOnFlow1750093037011:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.193Z [92968] Rehearser verdict ChangeTodoActivityContentFormat1750354589729:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.todo_activity (1 rows before, 0 after)"}
+2026-12-23T04:04:03.201Z [92968] Rehearser verdict RevertDescriptionTodoNaming1750389164014:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.209Z [92968] Rehearser verdict RegenerateIssuesTable1750392148590:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.217Z [92968] Rehearser verdict AddPlatformIdToAiUsage1750526457504:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.225Z [92968] Rehearser verdict AddBillingCycleDates1750704192423:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.232Z [92968] Rehearser verdict RemoveProjectIdFromIndex1750712746125:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.242Z [92968] Rehearser verdict ReplaceTasksLimitWithIncludedTasks1750720173459:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.249Z [92968] Rehearser verdict RenameIncludedTasksToTasksLimit1750722071472:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.258Z [92968] Rehearser verdict AddPaymentMethodToPlatformPlan1751021111433:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.265Z [92968] Rehearser verdict RevertTodoActivties1751217652277:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.todo (1 rows before, 0 after)"}
+2026-12-23T04:04:03.272Z [92968] Rehearser verdict AddAgentsEnabledToPlatformPlan1751309258332:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.281Z [92968] Rehearser verdict AddTrialFlagInPlatform1751394161203:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.289Z [92968] Rehearser verdict UpdateAiCredits1751404517528:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.296Z [92968] Rehearser verdict AddAiOverageState1751466404493:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.305Z [92968] Rehearser verdict RemoveTerminationReason1751728035816:0:scan {"verdict":"LOSSY","released":false,"detail":"flow_run.terminationReason stays lost in 1 row"}
+2026-12-23T04:04:03.311Z [92968] Rehearser verdict AddLockedColumnToProjectPlan1751878623268:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.319Z [92968] Rehearser verdict AddFlowVersionToIssue1751927222122:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.issue (1 rows before, 0 after)"}
+2026-12-23T04:04:03.327Z [92968] Rehearser verdict AddMcpsEnabled1751989232042:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.335Z [92968] Rehearser verdict SplitUpPieceMetadataIntoTools1752004202722:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: actionNames is not iterable"}
+2026-12-23T04:04:03.342Z [92968] Rehearser verdict AddIndexForSchemaVersionInFlowVersion1752151941009:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.350Z [92968] Rehearser verdict AddCreatedToFlowVersionFlowIdIdxPostgres1752511716028:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.358Z [92968] Rehearser verdict AddAgentRunsEntityPostgres1752583341290:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.365Z [92968] Rehearser verdict AddPlatformAnalyticsReportEntity1753091760355:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.373Z [92968] Rehearser verdict AddAgentIdToTable1753315220453:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.381Z [92968] Rehearser verdict MakeTriggerNullable1753366163403:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.\"table\" (1 rows before, 1 after)"}
+2026-12-23T04:04:03.389Z [92968] Rehearser verdict AddIndexForAgentTable1753400133786:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.397Z [92968] Rehearser verdict AddAIUsageMetadatapostgres1753624069238:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.406Z [92968] Rehearser verdict AddExternalIdToAgentId1753641361099:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.414Z [92968] Rehearser verdict AddParentRunIdToFlowRun1753699877817:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.421Z [92968] Rehearser verdict AddCascadeOnAgents1753727379513:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.428Z [92968] Rehearser verdict AddExternalIdToMCPPostgres1753787093467:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.436Z [92968] Rehearser verdict AddExternalidToMCPToolPostgres1754214833292:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.445Z [92968] Rehearser verdict AddStepNameToTestInFlowRunEntity1754330492027:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.453Z [92968] Rehearser verdict AddTriggerSource1754478770608:0:scan {"verdict":"LOSSY","released":false,"detail":"flow.handshakeConfiguration, schedule stays lost in 1 row"}
+2026-12-23T04:04:03.461Z [92968] Rehearser verdict AddJobIdToTriggerRun1754510611628:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.trigger_run (1 rows before, 0 after)"}
+2026-12-23T04:04:03.469Z [92968] Rehearser verdict AddBillingCycle1754559781173:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.477Z [92968] Rehearser verdict EligibileForTrial1754852385518:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.484Z [92968] Rehearser verdict RemoveAgentTestPrompt1754863565929:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"testPrompt\" of relation \"agent\" contains null values"}
+2026-12-23T04:04:03.492Z [92968] Rehearser verdict RemoveAgentRelationToTables1755954192258:0:scan {"verdict":"LOSSY","released":false,"detail":"\"table\".agentId stays lost in 1 row"}
+2026-12-23T04:04:03.500Z [92968] Rehearser verdict AddIndexToIssues1756775080449:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.507Z [92968] Rehearser verdict AddTriggerNameToTriggerSource1757018269905:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"triggerName\" of relation \"trigger_source\" contains null values"}
+2026-12-23T04:04:03.515Z [92968] Rehearser verdict AddFlowIndexToTriggerSource1757555419075:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.523Z [92968] Rehearser verdict AddIndexOnTriggerRun1757557714045:0:scan {"verdict":"LOSSY","released":false,"detail":"trigger_run.flowId stays lost in 1 row"}
+2026-12-23T04:04:03.530Z [92968] Rehearser verdict DeleteHandshakeFromTriggerSource1758108135968:0:scan {"verdict":"LOSSY","released":false,"detail":"trigger_source.handshakeConfiguration stays lost in 1 row"}
+2026-12-23T04:04:03.537Z [92968] Rehearser verdict AddIndexForAppEvents1759392852559:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.545Z [92968] Rehearser verdict RemoveFlowRunDisplayName1759772332795:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"flowDisplayName\" of relation \"flow_run\" contains null values"}
+2026-12-23T04:04:03.553Z [92968] Rehearser verdict AddFlowVersionBackupFile1759964470862:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.561Z [92968] Rehearser verdict AddRunFlowVersionIdForForeignKeyPostgres1760346454506:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.570Z [92968] Rehearser verdict RestrictOnDeleteProjectForFlow1760376319952:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: update or delete on table \"project\" violates foreign key constraint \"FK_d82bfb4c7432a69dc2419083a0e\" on table \"app_credential\""}
+2026-12-23T04:04:03.578Z [92968] Rehearser verdict RemoveAgentidFromMcpEntity1760452015041:0:scan {"verdict":"LOSSY","released":false,"detail":"mcp.agentId stays lost in 1 row"}
+2026-12-23T04:04:03.587Z [92968] Rehearser verdict RemoveAgentLimitFromPlatfromPlanEntity1760607967671:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.594Z [92968] Rehearser verdict RemoveTriggerRunEntity1760993216501:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.trigger_run (1 rows before, 0 after)"}
+2026-12-23T04:04:03.603Z [92968] Rehearser verdict AddDedicatedWorkersToPlatformPlanPostgres1760998784106:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.610Z [92968] Rehearser verdict RemoveProjectNotifyStatus1761056570728:0:scan {"verdict":"LOSSY","released":false,"detail":"down did not restore the schema of public.project"}
+2026-12-23T04:04:03.618Z [92968] Rehearser verdict DeprecateCopilot1761221158764:0:scan {"verdict":"LOSSY","released":false,"detail":"platform.copilotSettings stays lost in 1 row"}
+2026-12-23T04:04:03.626Z [92968] Rehearser verdict AddMaximumConcurrentJobsPerProject1761245180906:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.633Z [92968] Rehearser verdict RemoveTasksAndTasksLimit1761570485475:0:scan {"verdict":"LOSSY","released":false,"detail":"project_plan.tasks stays lost in 1 row"}
+2026-12-23T04:04:03.641Z [92968] Rehearser verdict RemoveEligibleForTrial1761588441492:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.647Z [92968] Rehearser verdict AddRunUsageForPlatformAnalyticsReport1761668284685:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.655Z [92968] Rehearser verdict RemoveUserSeatsLimitColumn1761762177701:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.663Z [92968] Rehearser verdict DeleteLastChangelogDismissedAt1762018344394:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.\"user\""}
+2026-12-23T04:04:03.671Z [92968] Rehearser verdict RemoveMcpAndTablesLimitsAndBillingCycles1762103191643:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.678Z [92968] Rehearser verdict RemoveProjectIdFromPieceMetadata1762358403172:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.piece_metadata (1 rows before, 1 after)"}
+2026-12-23T04:04:03.685Z [92968] Rehearser verdict RemoveUnusedPaymentMethodColoumn1762709208569:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.692Z [92968] Rehearser verdict AddFailedStepAndDurationToRunPostgres1762886424449:0:scan {"verdict":"LOSSY","released":false,"detail":"flow_run.failedStepName stays lost in 1 row"}
+2026-12-23T04:04:03.699Z [92968] Rehearser verdict AddIconToProject1763377380235:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.708Z [92968] Rehearser verdict RemoveDurationAndAddArchivedAtIdxPostgres1763378445659:0:scan {"verdict":"LOSSY","released":false,"detail":"down did not restore the schema of public.flow_run"}
+2026-12-23T04:04:03.715Z [92968] Rehearser verdict AddLastUsedAtToApiKey1763378445660:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.724Z [92968] Rehearser verdict AddProjectType1763644863137:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: update or delete on table \"project\" violates foreign key constraint \"FK_d82bfb4c7432a69dc2419083a0e\" on table \"app_credential\""}
+2026-12-23T04:04:03.731Z [92968] Rehearser verdict AddFlowOperationStatusField1764079041445:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.738Z [92968] Rehearser verdict RenameManageProjectsToTeamProjectLimits1764100884963:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.745Z [92968] Rehearser verdict AddMcpServer1764606838149:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.751Z [92968] Rehearser verdict CreateTemplateTable1764777773932:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.template"}
+2026-12-23T04:04:03.759Z [92968] Rehearser verdict AddPieceVersionToAppConnection1764841091811:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.765Z [92968] Rehearser verdict DropProjectIdFromPieceMetadata1764866386989:0:scan {"verdict":"LOSSY","released":false,"detail":"piece_metadata.projectId stays lost in 1 row"}
+2026-12-23T04:04:03.773Z [92968] Rehearser verdict UnifyCommunityWithEnterprise1764867709704:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: column \"pieces\" of relation \"project_plan\" contains null values"}
+2026-12-23T04:04:03.781Z [92968] Rehearser verdict RemovePlatformSMTP1764945141702:0:scan {"verdict":"LOSSY","released":false,"detail":"platform.smtp stays lost in 1 row"}
+2026-12-23T04:04:03.789Z [92968] Rehearser verdict AddPersonalProjectsForAllUsers1765107860778:0:scan {"verdict":"UNTESTED","released":false,"detail":"up failed: insert or update on table \"project\" violates foreign key constraint \"fk_project_platform_id\""}
+2026-12-23T04:04:03.796Z [92968] Rehearser verdict AddOpenRouterKeyToPlatformPlan1765109187883:0:scan {"verdict":"LOSSY","released":false,"detail":"project_plan.aiCredits stays lost in 1 row"}
+2026-12-23T04:04:03.802Z [92968] Rehearser verdict MigrateSqliteToPglite1765308234291:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.810Z [92968] Rehearser verdict AddLastActiveToUser1765325909187:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.819Z [92968] Rehearser verdict AddStepsExecutedAndAICreditsToFlowRun1765461560795:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.flow_run"}
+2026-12-23T04:04:03.826Z [92968] Rehearser verdict ChangeTeamsToPersonalInCommunity1765709274266:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.project (1 rows before, 1 after)"}
+2026-12-23T04:04:03.835Z [92968] Rehearser verdict AddMinutesSavedToFlowForAnalytics1765732721451:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"uniquePiecesUsed\" of relation \"platform_analytics_report\" contains null values"}
+2026-12-23T04:04:03.844Z [92968] Rehearser verdict AddDisplayNameToAiProviders1765757655723:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.854Z [92968] Rehearser verdict AddTemplateStatus1765894492098:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.862Z [92968] Rehearser verdict MigrateOldTemplatesToNewSchema1765993826655:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.template (1 rows before, 1 after)"}
+2026-12-23T04:04:03.870Z [92968] Rehearser verdict DropLegacyTables1766015156683:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.ai_usage"}
+2026-12-23T04:04:03.878Z [92968] Rehearser verdict RecreateMcpToolTable1766072572000:0:scan {"verdict":"BROKEN","released":false,"detail":"down did not restore the schema of public.mcp_tool"}
+2026-12-23T04:04:03.886Z [92968] Rehearser verdict RemoveOpenRounterKeysFromPlatformPlan1766094015801:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.ai_provider (1 rows before, 2 after)"}
+2026-12-23T04:04:03.895Z [92968] Rehearser verdict AddPlatformAiCreditsPaymentTable1766186963979:0:scan {"verdict":"LOSSY","released":false,"detail":"platform_plan.aiCreditsOverageLimit, aiCreditsOverageState stays lost in 1 row"}
+2026-12-23T04:04:03.903Z [92968] Rehearser verdict AddAuthConfigInAiProviders1766328841463:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.ai_provider (1 rows before, 1 after)"}
+2026-12-23T04:04:03.911Z [92968] Rehearser verdict PlatformIdAndProviderUnique1766375959255:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.919Z [92968] Rehearser verdict AddMaxAutoTopUpCreditsMonthlyToPlatformPlan1767016169819:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.928Z [92968] Rehearser verdict AnalyticsAndOwnerToFlowId1767127482383:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.flow_version (1 rows before, 1 after)"}
+2026-12-23T04:04:03.937Z [92968] Rehearser verdict AddBadges1767141831647:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.944Z [92968] Rehearser verdict AddFlowOwnerIndex1767610587266:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.user_badge (1 rows before, 0 after)"}
+2026-12-23T04:04:03.952Z [92968] Rehearser verdict MigrateOldTemplateCategoriesToDynamicOne1767624311536:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.959Z [92968] Rehearser verdict AddTriggeredBy1767697998391:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.967Z [92968] Rehearser verdict UpdateCacheStructure1767904545112:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.platform_analytics_report (1 rows before, 0 after)"}
+2026-12-23T04:04:03.975Z [92968] Rehearser verdict AddOutdatedToReport1767994436597:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.platform_analytics_report (1 rows before, 0 after)"}
+2026-12-23T04:04:03.983Z [92968] Rehearser verdict AddNotesToFlowVersion1768130030028:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:03.992Z [92968] Rehearser verdict AddTablesIntoTemplateEntity1768306510367:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.000Z [92968] Rehearser verdict AddImageToUser1768502658760:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.010Z [92968] Rehearser verdict RemoveUsageCountFromTemplates1768738475196:0:scan {"verdict":"LOSSY","released":false,"detail":"down did not restore the schema of public.template"}
+2026-12-23T04:04:04.017Z [92968] Rehearser verdict AddTemplateIdToFlowEntity1768829135202:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.024Z [92968] Rehearser verdict AddEventStreaming1769084311004:0:scan {"verdict":"BROKEN","released":false,"detail":"down failed: column \"mcpsEnabled\" of relation \"platform_plan\" contains null values"}
+2026-12-23T04:04:04.031Z [92968] Rehearser verdict RemoveOperatorRole1769613456917:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.project_member (1 rows before, 1 after)"}
+2026-12-23T04:04:04.040Z [92968] Rehearser verdict AddFolderColumnToTable1769638834372:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.049Z [92968] Rehearser verdict AddTableFolderForeignKey1769638834373:0:scan {"verdict":"LOSSY","released":false,"detail":"down changed public.\"table\" (1 rows before, 1 after)"}
+2026-12-23T04:04:04.058Z [92968] Rehearser verdict AddScimEnabled1769720000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.064Z [92968] Rehearser verdict AddSecretManagersEntity1770717998442:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.073Z [92968] Rehearser verdict AddSecretManagersFlag1771167183104:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.080Z [92968] Rehearser verdict AddSecretManagerConnectionEntity1772000000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.088Z [92968] Rehearser verdict AddPreSelectForNewProjectsToAppConnection1772027509095:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.097Z [92968] Rehearser verdict AddEnabledToolsToMcpServer1772027509096:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.105Z [92968] Rehearser verdict AddFlowProjectIdStatusIndex1772027509097:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.115Z [92968] Rehearser verdict AddPgVectorExtension1773627989514:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.123Z [92968] Rehearser verdict AddKnowledgeBaseChunkTable1773627989515:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.131Z [92968] Rehearser verdict AddProjectPlatformIdIndex1773930744000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.139Z [92968] Rehearser verdict ReAddAgentsEnabledToPlatformPlan1774000000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.146Z [92968] Rehearser verdict AddMissingCascadeDeleteIndices1774100000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.154Z [92968] Rehearser verdict AddUserIdentityIdIndex1774400000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.162Z [92968] Rehearser verdict AddUserFkIndices1774449358000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.169Z [92968] Rehearser verdict AddMcpOAuthTables1774500000000:0:scan {"verdict":"SAFE","released":false,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.176Z [92968] Rehearser verdict AddCanaryToPlatformPlan1774600000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.185Z [92968] Rehearser verdict MergeCanaryAndDedicatedWorkersIntoWorkerGroupId1775656136000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.193Z [92968] Rehearser verdict AddAiProvidersEnabledToPlatformPlan1775728983000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.200Z [92968] Rehearser verdict AddWaitpointTable1775747638323:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.210Z [92968] Rehearser verdict AddConcurrencyPoolTable1775800000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.216Z [92968] Rehearser verdict AddDefaultToAiProvidersEnabled1776000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.223Z [92968] Rehearser verdict AddChatTables1776200000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.230Z [92968] Rehearser verdict DropWaitpointTimeoutSeconds1776342514732:0:scan {"verdict":"LOSSY","released":true,"detail":"waitpoint.timeoutSeconds stays lost in 1 row"}
+2026-12-23T04:04:04.239Z [92968] Rehearser verdict AddMcpServerTokenIndex1776400000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.247Z [92968] Rehearser verdict AddRunStatusCoverIndex1777370308000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.256Z [92968] Rehearser verdict AddLastLoggedInPlatformIdToUserIdentity1777491000474:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.265Z [92968] Rehearser verdict AddUiMessagesToChatConversation1778983371000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.273Z [92968] Rehearser verdict AddStatusToChatConversation1779500000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.283Z [92968] Rehearser verdict AddThemeColorsToPlatform1781206955649:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.291Z [92968] Rehearser verdict DropChatTokenColumns1782000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.299Z [92968] Rehearser verdict AddUserSandboxTable1784000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.306Z [92968] Rehearser verdict ReplacesSandboxWithVercelAiSdk1785000000000:0:scan {"verdict":"BROKEN","released":true,"detail":"down did not restore the schema of public.sandbox_events"}
+2026-12-23T04:04:04.315Z [92968] Rehearser verdict AddChatCompactionColumns1786000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.323Z [92968] Rehearser verdict AddEmbedSubdomainTable1787000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.330Z [92968] Rehearser verdict MakeChatConversationPlatformWide1787000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"down did not restore the schema of public.chat_conversation"}
+2026-12-23T04:04:04.339Z [92968] Rehearser verdict AddSsoDomainVerification1787100000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.346Z [92968] Rehearser verdict AddProjectIdsGinIndexToAppConnection1787200000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.356Z [92968] Rehearser verdict AddPlatformMcpServer1788000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.363Z [92968] Rehearser verdict MakeMcpOAuthProjectIdNullable1789000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.370Z [92968] Rehearser verdict RemoveMcpServerStatus1790000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"down did not restore the schema of public.mcp_server"}
+2026-12-23T04:04:04.377Z [92968] Rehearser verdict RenameEnabledToolsToDisabledTools1791000000000:0:scan {"verdict":"UNTESTED","released":true,"detail":"up failed: cannot extract elements from an object"}
+2026-12-23T04:04:04.388Z [92968] Rehearser verdict AddTriggerSourceFlowVersionIdIndex1792000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.397Z [92968] Rehearser verdict AddVariableTable1793000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.404Z [92968] Rehearser verdict AddCreatedByToFlow1794000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.411Z [92968] Rehearser verdict AddDataManipulationEnabledToPlatformPlan1794000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.417Z [92968] Rehearser verdict AddExternalIdToFolder1795000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.425Z [92968] Rehearser verdict AddPieceSelectorConfigToPlatform1796000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.432Z [92968] Rehearser verdict AddWorkerGroupsEnabledToPlatformPlan1797000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.439Z [92968] Rehearser verdict AddAiToolConfigTable1797000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.447Z [92968] Rehearser verdict AddWorkerGroupIdToProject1798000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.454Z [92968] Rehearser verdict AddChatConversationActiveRunId1798000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.461Z [92968] Rehearser verdict AddChatRolloutUserTable1799000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.468Z [92968] Rehearser verdict AddTimelineToFlowRun1800000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.476Z [92968] Rehearser verdict AddToolSearchIndexTable1801000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.484Z [92968] Rehearser verdict AddChatRolloutFreeCreditGrant1802000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.490Z [92968] Rehearser verdict DropDataManipulationEnabledFromPlatformPlan1803000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"down did not restore the schema of public.platform_plan"}
+2026-12-23T04:04:04.499Z [92968] Rehearser verdict DropBadges1804000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"1 row of user_badge stays lost"}
+2026-12-23T04:04:04.507Z [92968] Rehearser verdict AddConnectionIdsGinIndexToFlowVersion1806000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.514Z [92968] Rehearser verdict CreatePieceSetTable1807000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.522Z [92968] Rehearser verdict AddProjectPieceSetIdIndex1808000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.528Z [92968] Rehearser verdict DropPlatformPieceFilters1809000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"down did not restore the schema of public.platform"}
+2026-12-23T04:04:04.537Z [92968] Rehearser verdict AddChatConversationStreamingUpdatedIndex1810000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.545Z [92968] Rehearser verdict AddNotifyFlowOwnerOnFailureToProject1811000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.553Z [92968] Rehearser verdict AddDeprecatedToPieceMetadata1811000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.560Z [92968] Rehearser verdict AddProjectExecutionDataRetentionDays1812000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.568Z [92968] Rehearser verdict AddActiveFlowsLimitToProjectPlan1814000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.576Z [92968] Rehearser verdict AddSampleDataFlowIdIndexToFile1815000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.583Z [92968] Rehearser verdict AddTeamsBotInstallation1816000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.591Z [92968] Rehearser verdict AddUserChatMemory1817000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.598Z [92968] Rehearser verdict AddCellCascadeIndices1818000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.606Z [92968] Rehearser verdict AddAutumnBillingColumnsToPlatformPlan1818000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.614Z [92968] Rehearser verdict AddFieldPosition1818000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.622Z [92968] Rehearser verdict DropPieceTags1819000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"1 row of piece_tag stays lost; 1 row of tag stays lost"}
+2026-12-23T04:04:04.629Z [92968] Rehearser verdict AddAgentConversationSource1819000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.638Z [92968] Rehearser verdict AddAuditEventPlatformIdCreatedIdIndex1820000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.646Z [92968] Rehearser verdict AddAgentConversationFlowStepRetentionIndex1821000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.654Z [92968] Rehearser verdict AddWaitpointSignals1821000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.661Z [92968] Rehearser verdict RenameChatTablesToAgent1822000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.668Z [92968] Rehearser verdict AddRenamedChatTableCompatViews1823000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.675Z [92968] Rehearser verdict AddAttemptsToOtp1824000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.683Z [92968] Rehearser verdict AddAgentTable1825000000000:0:scan {"verdict":"BROKEN","released":true,"detail":"down did not restore the schema of public.agent"}
+2026-12-23T04:04:04.691Z [92968] Rehearser verdict AddAgentIdToAgentConversation1826000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.697Z [92968] Rehearser verdict AddVersionToOtp1827000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.705Z [92968] Rehearser verdict DropChatbot1828000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"1 row of chatbot stays lost"}
+2026-12-23T04:04:04.714Z [92968] Rehearser verdict AddFilePlatformIdIndex1829000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.721Z [92968] Rehearser verdict AddAiProviderScopes1830000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.728Z [92968] Rehearser verdict AddChatPersonalization1831000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.736Z [92968] Rehearser verdict BackfillChatPersonalizationForExistingUsers1832000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.744Z [92968] Rehearser verdict ClearRoleFromCompanyPersonalization1833000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.752Z [92968] Rehearser verdict AddAutoCreatePersonalProjectsToPlatform1834000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.762Z [92968] Rehearser verdict WidenMcpOAuthState1835000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.769Z [92968] Rehearser verdict DropTeamsBotInstallation1836000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"1 row of teams_bot_installation stays lost"}
+2026-12-23T04:04:04.778Z [92968] Rehearser verdict AddAiProviderStatus1837000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.785Z [92968] Rehearser verdict AddMcpOAuthTokenLastUsedAndClientKey1838000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.792Z [92968] Rehearser verdict AddFlowProjectIdExternalIdUniqueIndex1839000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.800Z [92968] Rehearser verdict AddFlowApprovalWorkflow1840000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.808Z [92968] Rehearser verdict AddPlatformConfiguration1841000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.816Z [92968] Rehearser verdict AddAgentRunsIndex1842000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.823Z [92968] Rehearser verdict AddAgentConversationFlowRunId1843000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.830Z [92968] Rehearser verdict AddMcpActivity1844000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.838Z [92968] Rehearser verdict AddMaxBarrierSignalsToPlatformConfiguration1845000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.847Z [92968] Rehearser verdict NullOrphanFolderReferences1846000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.854Z [92968] Rehearser verdict IndexWaitpointLookups1847000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.860Z [92968] Rehearser verdict AddAgentConversationAiCredits1850000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.868Z [92968] Rehearser verdict AddMcpOAuthCodeNonce1851000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.875Z [92968] Rehearser verdict UniqueProjectRoleNamePerPlatform1852000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.884Z [92968] Rehearser verdict FlowExternalIdUniqueIgnoresDeleting1855000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.891Z [92968] Rehearser verdict AddFlowTombstoneIndex1856000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.900Z [92968] Rehearser verdict AddWaitpointDeadLetteredAt1857000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.909Z [92968] Rehearser verdict AddAgentFolderId1858000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.917Z [92968] Rehearser verdict AddPlatformModelTier1859000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.924Z [92968] Rehearser verdict AddPieceSetRequiredActions1860000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.933Z [92968] Rehearser verdict AddEventDestinationEnabledAndFormat1862000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.940Z [92968] Rehearser verdict AddEventDestinationHeaders1863000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.947Z [92968] Rehearser verdict AddWorkerGroupIdToFlow1864000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.959Z [92968] Rehearser verdict AddPlatformTierFastAndConversationTier1864000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.966Z [92968] Rehearser verdict AddAuditLogRetentionDaysToPlatform1865000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.972Z [92968] Rehearser verdict AddAiSpecificModelsVisibleToPlatformConfiguration1866000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.980Z [92968] Rehearser verdict AddAgentTask1867000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.989Z [92968] Rehearser verdict AddProviderConfigIdToAgentConversation1868000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:04.996Z [92968] Rehearser verdict DropChatRolloutUserTable1870000000000:0:scan {"verdict":"BROKEN","released":true,"detail":"down did not restore the schema of public.chat_rollout_user"}
+2026-12-23T04:04:05.004Z [92968] Rehearser verdict AddBarrierChildAttribution1871000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.011Z [92968] Rehearser verdict AddPieceTranslationTable1873000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.019Z [92968] Rehearser verdict AddDefaultChatModelToPlatformConfiguration1875000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.027Z [92968] Rehearser verdict AddAgentConversationWaitpointId1876000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.037Z [92968] Rehearser verdict AddIsDefaultToProject1877000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.045Z [92968] Rehearser verdict AddAiUsageTables1878000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.053Z [92968] Rehearser verdict AddReplaceAppConnectionPermission1879000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.059Z [92968] Rehearser verdict AddImportNudgeShownAtToUserMemory1880000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.066Z [92968] Rehearser verdict ClearAiUsageCopiedFromSharedCustomers1881000000000:0:scan {"verdict":"LOSSY","released":true,"detail":"down changed public.ai_usage_5m (1 rows before, 0 after)"}
+2026-12-23T04:04:05.074Z [92968] Rehearser verdict AddCustomPiecesEnabledToPlatformPlan1882000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.081Z [92968] Rehearser verdict AddEmailDomainAndSsoProviderTables1883000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.088Z [92968] Rehearser verdict BackfillEmailDomainFromPlatform1884000000000:0:scan {"verdict":"UNTESTED","released":true,"detail":"up failed: null value in column \"verificationStatus\" of relation \"email_domain\" violates not-null constraint"}
+2026-12-23T04:04:05.095Z [92968] Rehearser verdict AddMultipleEmailDomainsEnabledToPlatformPlan1885000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.103Z [92968] Rehearser verdict TurnOffPlatformAdminWriteForMcpClients1886000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.110Z [92968] Rehearser verdict BackfillSsoProviderFromPlatform1887000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.118Z [92968] Rehearser verdict AddEmbeddedWithToKnowledgeBaseChunk1888000000000:0:scan {"verdict":"SAFE","released":true,"detail":"Schema and data restored"}
+2026-12-23T04:04:05.126Z [92968] Crew scan  {"found":468,"failures":84}
+2026-12-23T04:04:05.201Z [92968] Rehearser step DropChatRolloutUserTable1870000000000:1:step_rehearse_before {"node":"rehearse_before"}
+2026-12-23T04:04:05.209Z [92968] Rehearser before DropChatRolloutUserTable1870000000000:1:before {"verdict":"BROKEN"}
+2026-12-23T04:04:05.221Z [92968] Rehearser finished DropChatRolloutUserTable1870000000000:1:step_rehearse_before {"node":"rehearse_before","next":"diagnose"}
+2026-12-23T04:04:05.246Z [92968] Surveyor step DropChatRolloutUserTable1870000000000:1:step_diagnose {"node":"diagnose"}
+2026-12-23T04:04:05.475Z [92968] Crew reserve DropChatRolloutUserTable1870000000000:1:diagnose_turn1_1 {"cap":"models"}
+2026-12-23T04:04:10.441Z [92968] Crew heartbeat  {}
+2026-12-23T04:04:25.954Z [8763] Crew resume  {"recovered":false}
+2026-12-23T04:04:26.874Z [8763] Crew workflow_resume DropChatRolloutUserTable1870000000000:1:workflow {"skipped":"rehearse_before","next":"diagnose"}
+2026-12-23T04:04:26.894Z [8763] Crew repeat DropChatRolloutUserTable1870000000000:1:step_diagnose {}
+2026-12-23T04:04:26.901Z [8763] Surveyor step DropChatRolloutUserTable1870000000000:1:step_diagnose {"node":"diagnose"}
+2026-12-23T04:04:27.006Z [8763] Crew repeat DropChatRolloutUserTable1870000000000:1:diagnose_turn1_1 {}
+2026-12-23T04:04:27.013Z [8763] Crew reserve DropChatRolloutUserTable1870000000000:1:diagnose_turn1_1 {"cap":"models"}
