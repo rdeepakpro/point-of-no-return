@@ -1,14 +1,13 @@
-// node site/morning.mjs <events.jsonl> <out.html>: the morning report as one page. Every fact comes from the log.
-import { readFileSync, writeFileSync } from 'node:fs';
+// node site/morning.mjs < events.jsonl > morning.html: the morning report as one page. Every fact comes from the log.
+import { readFileSync } from 'node:fs';
 
-const [, , from, to] = process.argv;
-const rows = readFileSync(from, 'utf8').split('\n').flatMap(line => { try { return [JSON.parse(line)]; } catch { return []; } });
+const rows = readFileSync(0, 'utf8').split('\n').flatMap(line => { try { return [JSON.parse(line)]; } catch { return []; } });
 const fork = 'https://github.com/rdeepakpro/activepieces/pull/';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const last = type => new Map(rows.filter(r => r.type === type).map(r => [r.migration, r.data]));
 const at = row => new Date(row.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
 const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
-const short = name => name.replace(/\d{10,}$/, '');
+const short = name => /^\d{13}$/.test(name.slice(-13)) ? name.slice(0, -13) : name;
 const sentence = text => { const s = String(text ?? '').trim(); return s ? s[0].toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? '' : '.') : ''; };
 
 const outcomes = last('outcome'), pulls = last('pull'), verdicts = last('verdict');
@@ -73,4 +72,4 @@ ${section('The night', `<ol>${night.map(([r, text]) => `<li><span>${at(r)}</span
 <p class="small">${verdicts.size} rehearsed, ${count('SAFE')} safe, ${count('UNTESTED')} could not be tested, ${[...verdicts].filter(([n, d]) => ['BROKEN', 'LOSSY', 'DRIFT'].includes(d.verdict) && !outcomes.has(n)).length} not reached. ${many(events('model').length, 'model call')}. ${rows.length} log entries, each chained to the one before. Last link ${esc(rows.at(-1).hash?.slice(0, 16))}. Repairs are on a public fork, tested with generated rows.</p>
 </main></div></body></html>
 `;
-writeFileSync(to, html);
+process.stdout.write(html);

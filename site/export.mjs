@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 // Turns a run's events.jsonl into the small file the staircase replays.
-// node site/export.mjs <events.jsonl> <out.json>. Nothing is added: every beat is a logged event.
-import { readFileSync, writeFileSync } from 'node:fs';
+// node site/export.mjs < events.jsonl > run.json. Nothing is added: every beat is a logged event.
+import { readFileSync } from 'node:fs';
 
-const [, , from, to] = process.argv;
-if (!from || !to) throw new Error('Usage: export.mjs <events.jsonl> <out.json>');
-const lines = readFileSync(from, 'utf8').split('\n').filter(Boolean);
+const lines = readFileSync(0, 'utf8').split('\n').filter(Boolean);
 const rows = [];
 for (const [i, line] of lines.entries()) {
   try { rows.push(JSON.parse(line)); } catch (error) {
@@ -42,6 +40,6 @@ for (const r of rows) {
   }
 }
 const scan = rows.find(r => r.type === 'scan');
-writeFileSync(to, JSON.stringify({ started: rows[0].at, seconds: at(rows.at(-1)), scanned: scan ? at(scan) : 0,
+process.stdout.write(JSON.stringify({ started: rows[0].at, seconds: at(rows.at(-1)), scanned: scan ? at(scan) : 0,
   finished: rows.at(-1).type === 'stop', events: rows.length, head: rows.at(-1).hash, steps, beats }));
-console.log(`${steps.length} steps, ${beats.length} beats`);
+console.error(`${steps.length} steps, ${beats.length} beats`);
