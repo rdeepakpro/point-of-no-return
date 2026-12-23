@@ -120,8 +120,18 @@ The worker starts with an empty environment, a 128 MiB V8 old-space limit, a 30-
 
 ## Tools used
 
-- **Tirion** wrote the project.
-- **Claude Code** planned, reviewed and tested the project, and helped with research, the brief and repository setup.
+- **Tirion** wrote the rehearsal engine, the night crew and their tests (`src/`, `tests/`, `targets/`). During a night, it also writes every repair.
+- **Omega** runs the crew: the workflow, its journal and the Surveyor, Inspector and Clerk agents.
+- **SonarQube Cloud** checks every pull request here and on the fork, with the default gate.
+- **Claude Code** planned, reviewed and tested the project, and helped with research, the brief and repository setup. It also designed and wrote the staircase page, its Blender script and the morning page (`site/`), and made the demo video.
+- **Kokoro** (Apache-2.0) speaks the video's narration. It is a synthetic voice.
+
+## What is real and what is a stand-in
+
+- The migrations are the real, pinned history of [Activepieces](https://github.com/activepieces/activepieces). Its `ee` folder is excluded. Nothing was sent upstream: repairs go to [a public fork](https://github.com/rdeepakpro/activepieces/pulls?q=is%3Apr).
+- The database is PGlite (PostgreSQL compiled to WebAssembly) with generated rows, not anyone's production data. SAFE means safe for those rows.
+- A few imports use reviewed shims, listed in the target profile. Migrations that cannot run this way are reported UNTESTED, never SAFE.
+- On the fork, SonarQube analyzes the migration files, and its coverage is lines executed by the rehearsal rather than by hand-written tests.
 
 ## License
 
