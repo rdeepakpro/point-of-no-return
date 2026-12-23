@@ -10,3 +10,4 @@ coverage/
 .worktrees/
 state/
 runs/*/private/
+dist-site/

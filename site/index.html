@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Point of No Return</title>
+<meta name="description" content="Every database rollback in Activepieces, rehearsed and drawn as a staircase. Replay the night an unattended crew repaired it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <canvas class="sky" id="sky" role="presentation"></canvas>
+  <canvas class="well" id="well" role="img" aria-label="A staircase with one step for every migration"></canvas>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="scroller" id="scroller">
+    <header class="bar">
+      <nav class="nav" aria-label="Page">
+        <a class="logo" href="#stage">point of no return</a>
+        <a class="item" href="#stage">Replay</a>
+        <a class="item" href="#steps">Steps</a>
+      </nav>
+      <div class="side">
+        <span class="pill" id="when"></span>
+        <a class="pill dark" href="https://github.com/rdeepakpro/point-of-no-return">Code <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <section class="stage" id="stage">
+      <div class="title" id="title">
+        <h1><span id="headline">Going back is a staircase.</span> <span class="quiet" id="tail">Some of the steps are missing.</span></h1>
+        <p id="intro">Each step is one database change. To undo a release, you walk down.</p>
+      </div>
+      <aside class="bubble" id="card">
+        <h2 id="name">The first step</h2>
+        <p id="what"></p>
+        <a id="link" hidden></a>
+        <svg class="tip" viewBox="0 0 19 14" aria-hidden="true"><path d="M0 0h19c-5 1-7 5-8 11-.5 3-2.500 3-3 0C7 5 5 1 0 0z"/></svg>
+      </aside>
+      <nav class="gauge" id="gauge" aria-label="All steps, newest at the top"></nav>
+      <div class="controls">
+        <button id="play" type="button">Pause</button>
+        <label for="time" class="sr">Time in the run</label>
+        <input id="time" type="range" min="0" max="1000" value="0">
+        <output id="clock" for="time"></output>
+        <button id="view" type="button" aria-pressed="false">Look down</button>
+      </div>
+    </section>
+    <main class="steps" id="steps">
+      <div class="filters" id="filters" role="group" aria-label="Show"></div>
+      <p class="about" id="about"></p>
+      <ol id="list"></ol>
+      <p class="proof" id="proof"></p>
+    </main>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
