@@ -1,0 +1,622 @@
+# Night shift
+
+Of 468 total, 345 were recorded as safe. The merged, open, and limits counts were all 0.
+
+Rehearsed: 468; SAFE before: 345; merged: 0; open: 0.
+
+Elapsed: 793015 ms. Calls: 13 (308000 ms); reported input/output tokens: 586658/9052. Usage limits: 0; returns: 9.
+
+## Repaired and merged
+
+None.
+
+## Open
+
+None.
+
+## Needs a human
+
+- billing1677286751592: DRIFT → DRIFT. DRIFT  
+- productEmbed1677894800372: BROKEN → BROKEN. BROKEN  
+- RemoveCollections1680986182074: BROKEN → BROKEN. BROKEN  
+- FixPieceMetadataOrderBug1694367186954: BROKEN → BROKEN. BROKEN  
+- AddPartialUniqueIndexForEmailAndPlatformIdIsNull1701096458822: BROKEN → BROKEN. BROKEN  
+- AddVerifiedAndChangeStatus1703769034497: LOSSY → LOSSY. LOSSY  
+- AddPlatformRoleToUser1713302610746: LOSSY → LOSSY. LOSSY  
+- RemoveShowActivityLog1716105958530: LOSSY → LOSSY. LOSSY  
+- AddAlertsEntityPostgres1716989780835: BROKEN → BROKEN. BROKEN  
+- RemovePremiumPieces1727865841722: BROKEN → BROKEN. BROKEN  
+- MigrateSMTPInPlatform1729602169179: LOSSY → LOSSY. LOSSY  
+- AddConnectionOwner1730123432651: BROKEN → BROKEN. BROKEN  
+- SwitchToRouter1731019013340: BROKEN → BROKEN. BROKEN  
+- StoreTriggerEventsInFile1731247581852: LOSSY → LOSSY. LOSSY  
+- CreateProjectRoleTable1731424289830: LOSSY → LOSSY. LOSSY  
+- MigrateConnectionNames1731428722977: DRIFT → DRIFT. DRIFT  
+- AddGlobalConnectionsAndRbacForPlatform1731532843905: DRIFT → DRIFT. DRIFT  
+- AddProjectRelationInUserInvitation1732790412900: LOSSY → LOSSY. LOSSY  
+- RemoveWorkerType1734439097357: BROKEN → BROKEN. BROKEN  
+- AddUserIdentity1735590074879: BROKEN → BROKEN. BROKEN  
+- CreateTableWebhooks1741669458075: DRIFT → DRIFT. DRIFT  
+- ChangeManualTasksToTodo1742432827826: BROKEN → BROKEN. BROKEN  
+- AddMcpPiece1744822233873: BROKEN → BROKEN. BROKEN  
+- ChangeExternalIdsForTables1747346473001: LOSSY → LOSSY. LOSSY  
+- RenameProjectBillingToPlatformPLan1747819919988: BROKEN → BROKEN. BROKEN  
+- AddMcpToolEntity1748352614033: BROKEN → BROKEN. BROKEN  
+- RemoveDefaultLocaleFromPlatform1749733527371: LOSSY → LOSSY. LOSSY  
+- AddStepToIssuesTable1750017637712: LOSSY → LOSSY. LOSSY  
+- ChangeTodoActivityContentFormat1750354589729: LOSSY → LOSSY. LOSSY  
+- RevertTodoActivties1751217652277: LOSSY → LOSSY. LOSSY  
+- RemoveTerminationReason1751728035816: LOSSY → LOSSY. LOSSY  
+- AddFlowVersionToIssue1751927222122: LOSSY → LOSSY. LOSSY  
+- MakeTriggerNullable1753366163403: LOSSY → LOSSY. LOSSY  
+- AddTriggerSource1754478770608: LOSSY → LOSSY. LOSSY  
+- AddJobIdToTriggerRun1754510611628: LOSSY → LOSSY. LOSSY  
+- RemoveAgentTestPrompt1754863565929: BROKEN → BROKEN. BROKEN  
+- RemoveAgentRelationToTables1755954192258: LOSSY → LOSSY. LOSSY  
+- AddIndexOnTriggerRun1757557714045: LOSSY → LOSSY. LOSSY  
+- DeleteHandshakeFromTriggerSource1758108135968: LOSSY → LOSSY. LOSSY  
+- RemoveFlowRunDisplayName1759772332795: BROKEN → BROKEN. BROKEN  
+- RemoveAgentidFromMcpEntity1760452015041: LOSSY → LOSSY. LOSSY  
+- RemoveTriggerRunEntity1760993216501: LOSSY → LOSSY. LOSSY  
+- RemoveProjectNotifyStatus1761056570728: LOSSY → LOSSY. LOSSY  
+- DeprecateCopilot1761221158764: LOSSY → LOSSY. LOSSY  
+- RemoveTasksAndTasksLimit1761570485475: LOSSY → LOSSY. LOSSY  
+- DeleteLastChangelogDismissedAt1762018344394: BROKEN → BROKEN. BROKEN  
+- RemoveProjectIdFromPieceMetadata1762358403172: LOSSY → LOSSY. LOSSY  
+- AddFailedStepAndDurationToRunPostgres1762886424449: LOSSY → LOSSY. LOSSY  
+- RemoveDurationAndAddArchivedAtIdxPostgres1763378445659: LOSSY → LOSSY. LOSSY  
+- AddProjectType1763644863137: BROKEN → BROKEN. BROKEN  
+- CreateTemplateTable1764777773932: BROKEN → BROKEN. BROKEN  
+- DropProjectIdFromPieceMetadata1764866386989: LOSSY → LOSSY. LOSSY  
+- RemovePlatformSMTP1764945141702: LOSSY → LOSSY. LOSSY  
+- AddOpenRouterKeyToPlatformPlan1765109187883: LOSSY → LOSSY. LOSSY  
+- AddStepsExecutedAndAICreditsToFlowRun1765461560795: BROKEN → BROKEN. BROKEN  
+- ChangeTeamsToPersonalInCommunity1765709274266: LOSSY → LOSSY. LOSSY  
+- AddMinutesSavedToFlowForAnalytics1765732721451: BROKEN → BROKEN. BROKEN  
+- MigrateOldTemplatesToNewSchema1765993826655: LOSSY → LOSSY. LOSSY  
+- DropLegacyTables1766015156683: BROKEN → BROKEN. BROKEN  
+- RecreateMcpToolTable1766072572000: BROKEN → BROKEN. BROKEN  
+- RemoveOpenRounterKeysFromPlatformPlan1766094015801: LOSSY → LOSSY. LOSSY  
+- AddPlatformAiCreditsPaymentTable1766186963979: LOSSY → LOSSY. LOSSY  
+- AddAuthConfigInAiProviders1766328841463: LOSSY → LOSSY. LOSSY  
+- AnalyticsAndOwnerToFlowId1767127482383: LOSSY → LOSSY. LOSSY  
+- AddFlowOwnerIndex1767610587266: LOSSY → LOSSY. LOSSY  
+- UpdateCacheStructure1767904545112: LOSSY → LOSSY. LOSSY  
+- AddOutdatedToReport1767994436597: LOSSY → LOSSY. LOSSY  
+- RemoveUsageCountFromTemplates1768738475196: LOSSY → LOSSY. LOSSY  
+- AddEventStreaming1769084311004: BROKEN → BROKEN. BROKEN  
+- RemoveOperatorRole1769613456917: LOSSY → LOSSY. LOSSY  
+- AddTableFolderForeignKey1769638834373: LOSSY → LOSSY. LOSSY  
+- DropWaitpointTimeoutSeconds1776342514732: LOSSY → LOSSY. LOSSY  
+- ReplacesSandboxWithVercelAiSdk1785000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_conversation","beforeCount":1,"afterCount":1,"before":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,seed_5_sandboxSessionId,IDLE,seed_6_summary,seed_7_title,\"{\\\"rehearsal\\\": 8}\",\"2001-02-03 04:05:06+00\",seed_3_id}","after":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,NULL,IDLE,N up() destroyed all rows in sandbox_events, sandbox_sessions and user_sandbox, plus the original chat_conversation.sandboxSessionId and summary values. The rehearsal confirms one lost row per table and both conversation values lost. 
+- MakeChatConversationPlatformWide1787000000000: LOSSY → LOSSY. LOSSY  
+- RemoveMcpServerStatus1790000000000: LOSSY → LOSSY. LOSSY  
+- DropDataManipulationEnabledFromPlatformPlan1803000000000: LOSSY → LOSSY. LOSSY  
+- DropBadges1804000000000: LOSSY → LOSSY. LOSSY  
+- DropPlatformPieceFilters1809000000000: LOSSY → LOSSY. LOSSY  
+- DropPieceTags1819000000000: LOSSY → LOSSY. LOSSY  
+- AddAgentTable1825000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.agent","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",seed_2_description,seed_3_displayName,seed_4_externalId,seed_5_id,106,seed_7_mcpId,\"{\\\"rehearsal\\\": 8}\",seed_9_outputType,seed_8_id,seed_11_profilePictureUrl,seed_7_id,seed_13_systemPrompt,\"2001-02-03 04:05:06+00\"}","after":null},{"name":"public.age up dropped both legacy tables with CASCADE, destroying their original agent records and run history. The rehearsal confirms one lost row in each table. Their values cannot be recovered from the replacement schema. 
+- DropChatbot1828000000000: LOSSY → LOSSY. LOSSY  
+- DropTeamsBotInstallation1836000000000: LOSSY → LOSSY. LOSSY  
+- DropChatRolloutUserTable1870000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_rollout_user","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",seed_4_id,\"2001-02-03 04:05:06+00\",seed_9_id,\"2001-02-03 04:05:06+00\",seed_3_id}","after":null}]}},{"verdict":"SAFE","changed":{"schema":[],"data":[]}}] up destroyed the table and all its rows, including one observed seeded row. No retained copy is shown. 
+- ClearAiUsageCopiedFromSharedCustomers1881000000000: LOSSY → LOSSY. LOSSY  
+
+## Cannot be undone
+
+None.
+
+## Mistakes or untested
+
+- encryptCredentials1676505294811: UNTESTED → UNTESTED. Incomplete at up  
+- removeCollectionVersion1678492809093: UNTESTED → UNTESTED. Incomplete at up  
+- ChangeVariableSyntax1683898241599: UNTESTED → UNTESTED. Incomplete at up  
+- MakeStripeSubscriptionNullable1685053959806: UNTESTED → UNTESTED. Incomplete at skip  
+- AddTemplates1685538145476: UNTESTED → UNTESTED. Incomplete at skip  
+- ChangeToJsonToKeepKeysOrder1685991260335: UNTESTED → UNTESTED. Incomplete at skip  
+- AddPinnedAndBlogUrlToTemplates1686133672743: UNTESTED → UNTESTED. Incomplete at skip  
+- AddPinnedOrder1686154285890: UNTESTED → UNTESTED. Incomplete at skip  
+- AddProjectIdToTemplate1688083336934: UNTESTED → UNTESTED. Incomplete at skip  
+- AddBillingParameters1688739844617: UNTESTED → UNTESTED. Incomplete at skip  
+- AddAppSumo1688943462327: UNTESTED → UNTESTED. Incomplete at skip  
+- AddProjectMembers1689177797092: UNTESTED → UNTESTED. Incomplete at skip  
+- AddTasksPerDays1689336533370: UNTESTED → UNTESTED. Incomplete at skip  
+- RemoveCalculatedMetrics1689806173642: UNTESTED → UNTESTED. Incomplete at skip  
+- AddReferral1690459469381: UNTESTED → UNTESTED. Incomplete at skip  
+- AddAppConnectionTypeToTopLevel1691703023866: UNTESTED → UNTESTED. Incomplete at up  
+- FlowTemplateAddUserIdAndImageUrl1694379223109: UNTESTED → UNTESTED. Incomplete at skip  
+- ProjectMemberRelations1694381968985: UNTESTED → UNTESTED. Incomplete at skip  
+- AddFeaturedDescriptionAndFlagToTemplates1694604120205: UNTESTED → UNTESTED. Incomplete at skip  
+- ModifyBilling1694902537045: UNTESTED → UNTESTED. Incomplete at skip  
+- AddDatasourcesLimit1695916063833: UNTESTED → UNTESTED. Incomplete at skip  
+- AddPlatform1697717995884: UNTESTED → UNTESTED. Incomplete at skip  
+- AddCustomDomain1698077078271: UNTESTED → UNTESTED. Incomplete at skip  
+- AddTriggerTestStrategy1707087022764: UNTESTED → UNTESTED. Incomplete at up  
+- LogFileRelationWithFlowRun1725639666232: UNTESTED → UNTESTED. Incomplete at up  
+- FieldAndRecordAndCellProjectId1734969829406: UNTESTED → UNTESTED. Incomplete at up  
+- AddMetadataFieldToFlowTemplates1744780800000: UNTESTED → UNTESTED. Incomplete at skip  
+- RenameTodoPostiveVariantName1745272231418: UNTESTED → UNTESTED. Incomplete at up  
+- AddConnectionIdsToFlowVersion1745530653784: UNTESTED → UNTESTED. Incomplete at up  
+- AIProviderRedactorPostgres1748871900624: UNTESTED → UNTESTED. Incomplete at up  
+- AddAgents1749405724276: UNTESTED → UNTESTED. Incomplete at up  
+- AddAgentOutput1749859119064: UNTESTED → UNTESTED. Incomplete at up  
+- SplitUpPieceMetadataIntoTools1752004202722: UNTESTED → UNTESTED. Incomplete at up  
+- AddTriggerNameToTriggerSource1757018269905: UNTESTED → UNTESTED. Incomplete at up  
+- RestrictOnDeleteProjectForFlow1760376319952: UNTESTED → UNTESTED. Incomplete at up  
+- UnifyCommunityWithEnterprise1764867709704: UNTESTED → UNTESTED. Incomplete at up  
+- AddPersonalProjectsForAllUsers1765107860778: UNTESTED → UNTESTED. Incomplete at up  
+- ReplacesSandboxWithVercelAiSdk1785000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_conversation","beforeCount":1,"afterCount":1,"before":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,seed_5_sandboxSessionId,IDLE,seed_6_summary,seed_7_title,\"{\\\"rehearsal\\\": 8}\",\"2001-02-03 04:05:06+00\",seed_3_id}","after":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,NULL,IDLE,N up() destroyed all rows in sandbox_events, sandbox_sessions and user_sandbox, plus the original chat_conversation.sandboxSessionId and summary values. The rehearsal confirms one lost row per table and both conversation values lost. 
+- RenameEnabledToolsToDisabledTools1791000000000: UNTESTED → UNTESTED. Incomplete at up  
+- AddAgentTable1825000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.agent","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",seed_2_description,seed_3_displayName,seed_4_externalId,seed_5_id,106,seed_7_mcpId,\"{\\\"rehearsal\\\": 8}\",seed_9_outputType,seed_8_id,seed_11_profilePictureUrl,seed_7_id,seed_13_systemPrompt,\"2001-02-03 04:05:06+00\"}","after":null},{"name":"public.age up dropped both legacy tables with CASCADE, destroying their original agent records and run history. The rehearsal confirms one lost row in each table. Their values cannot be recovered from the replacement schema. 
+- DropChatRolloutUserTable1870000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_rollout_user","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",seed_4_id,\"2001-02-03 04:05:06+00\",seed_9_id,\"2001-02-03 04:05:06+00\",seed_3_id}","after":null}]}},{"verdict":"SAFE","changed":{"schema":[],"data":[]}}] up destroyed the table and all its rows, including one observed seeded row. No retained copy is shown. 
+- BackfillEmailDomainFromPlatform1884000000000: UNTESTED → UNTESTED. Incomplete at up  
+
+## Full list
+
+- FlowAndFileProjectId1674788714498: SAFE → SAFE. SAFE  
+- initializeSchema1676238396411: SAFE → SAFE. SAFE  
+- encryptCredentials1676505294811: UNTESTED → UNTESTED. Incomplete at up  
+- removeStoreAction1676649852890: SAFE → SAFE. SAFE  
+- billing1677286751592: DRIFT → DRIFT. DRIFT  
+- addVersionToPieceSteps1677521257188: SAFE → SAFE. SAFE  
+- productEmbed1677894800372: BROKEN → BROKEN. BROKEN  
+- addEventRouting1678382946390: SAFE → SAFE. SAFE  
+- removeCollectionVersion1678492809093: UNTESTED → UNTESTED. Incomplete at up  
+- addtriggerevents1678621361185: SAFE → SAFE. SAFE  
+- bumpFixPieceVersions1678928503715: SAFE → SAFE. SAFE  
+- migrateSchedule1679014156667: SAFE → SAFE. SAFE  
+- addNotificationsStatus1680563747425: SAFE → SAFE. SAFE  
+- CreateWebhookSimulationSchema1680698259291: SAFE → SAFE. SAFE  
+- RemoveCollections1680986182074: BROKEN → BROKEN. BROKEN  
+- StoreAllPeriods1681019096716: SAFE → SAFE. SAFE  
+- AddInputUiInfo1681107443963: SAFE → SAFE. SAFE  
+- AllowNullableStoreEntryAndTrigger1683040965874: SAFE → SAFE. SAFE  
+- RenameNotifications1683195711242: SAFE → SAFE. SAFE  
+- ListFlowRunsIndices1683199709317: SAFE → SAFE. SAFE  
+- ProjectNotifyStatusNotNull1683458275525: SAFE → SAFE. SAFE  
+- FlowRunPauseMetadata1683552928243: SAFE → SAFE. SAFE  
+- ChangeVariableSyntax1683898241599: UNTESTED → UNTESTED. Incomplete at up  
+- MakeStripeSubscriptionNullable1685053959806: UNTESTED → UNTESTED. Incomplete at skip  
+- PieceMetadata1685537054805: SAFE → SAFE. SAFE  
+- AddTemplates1685538145476: UNTESTED → UNTESTED. Incomplete at skip  
+- ChangeToJsonToKeepKeysOrder1685991260335: UNTESTED → UNTESTED. Incomplete at skip  
+- AddProjectIdToPieceMetadata1686090319016: SAFE → SAFE. SAFE  
+- AddPinnedAndBlogUrlToTemplates1686133672743: UNTESTED → UNTESTED. Incomplete at skip  
+- UnifyPieceName1686138629812: SAFE → SAFE. SAFE  
+- AddPinnedOrder1686154285890: UNTESTED → UNTESTED. Incomplete at skip  
+- AddScheduleOptions1687384796637: SAFE → SAFE. SAFE  
+- AddProjectIdToTemplate1688083336934: UNTESTED → UNTESTED. Incomplete at skip  
+- AddBillingParameters1688739844617: UNTESTED → UNTESTED. Incomplete at skip  
+- AddAuthToPiecesMetadata1688922241747: SAFE → SAFE. SAFE  
+- AddAppSumo1688943462327: UNTESTED → UNTESTED. Incomplete at skip  
+- AddProjectMembers1689177797092: UNTESTED → UNTESTED. Incomplete at skip  
+- AddUpdatedByInFlowVersion1689292797727: SAFE → SAFE. SAFE  
+- AddTasksPerDays1689336533370: UNTESTED → UNTESTED. Incomplete at skip  
+- AddTasksToRun1689351564290: SAFE → SAFE. SAFE  
+- RemoveCalculatedMetrics1689806173642: UNTESTED → UNTESTED. Incomplete at skip  
+- AddReferral1690459469381: UNTESTED → UNTESTED. Incomplete at skip  
+- AddAppConnectionTypeToTopLevel1691703023866: UNTESTED → UNTESTED. Incomplete at up  
+- AddTagsToRun1692106375081: SAFE → SAFE. SAFE  
+- AddFileToPostgres1693004806926: SAFE → SAFE. SAFE  
+- AddStatusToConnections1693402930301: SAFE → SAFE. SAFE  
+- AddUserMetaInformation1693850082449: SAFE → SAFE. SAFE  
+- FixPieceMetadataOrderBug1694367186954: BROKEN → BROKEN. BROKEN  
+- FlowTemplateAddUserIdAndImageUrl1694379223109: UNTESTED → UNTESTED. Incomplete at skip  
+- ProjectMemberRelations1694381968985: UNTESTED → UNTESTED. Incomplete at skip  
+- AddFeaturedDescriptionAndFlagToTemplates1694604120205: UNTESTED → UNTESTED. Incomplete at skip  
+- FileTypeCompression1694691554696: SAFE → SAFE. SAFE  
+- Chatbot1694902537040: SAFE → SAFE. SAFE  
+- ModifyBilling1694902537045: UNTESTED → UNTESTED. Incomplete at skip  
+- AddVisibilityStatusToChatbot1695719749099: SAFE → SAFE. SAFE  
+- AddDatasourcesLimit1695916063833: UNTESTED → UNTESTED. Incomplete at skip  
+- AddPieceTypeAndPackageTypeToPieceMetadata1695992551156: SAFE → SAFE. SAFE  
+- AddPieceTypeAndPackageTypeToFlowVersion1696245170061: SAFE → SAFE. SAFE  
+- AddPieceTypeAndPackageTypeToFlowTemplate1696245170062: SAFE → SAFE. SAFE  
+- AddArchiveIdToPieceMetadata1696950789636: SAFE → SAFE. SAFE  
+- AddPlatform1697717995884: UNTESTED → UNTESTED. Incomplete at skip  
+- StoreCodeInsideFlow1697969398200: SAFE → SAFE. SAFE  
+- AddPlatformToProject1698065083750: SAFE → SAFE. SAFE  
+- AddCustomDomain1698077078271: UNTESTED → UNTESTED. Incomplete at skip  
+- AddTerminationReason1698323987669: SAFE → SAFE. SAFE  
+- AddSigningKey1698602417745: SAFE → SAFE. SAFE  
+- AddDisplayNameToSigningKey1698698190965: SAFE → SAFE. SAFE  
+- ManagedAuthnInitial1698700720482: SAFE → SAFE. SAFE  
+- AddOAuth2AppEntiity1699221414907: SAFE → SAFE. SAFE  
+- AddFilteredPiecesToPlatform1699281870038: SAFE → SAFE. SAFE  
+- AddSmtpAndPrivacyUrlToPlatform1699491705906: SAFE → SAFE. SAFE  
+- UpdateUserStatusRenameShadowToInvited1699818680567: SAFE → SAFE. SAFE  
+- AddPlatformIdToUser1699901161457: SAFE → SAFE. SAFE  
+- RemoveUnusedFieldsinBilling1700132368636: SAFE → SAFE. SAFE  
+- AddOtpEntity1700396157624: SAFE → SAFE. SAFE  
+- AddPlatformDefaultLanguage1700406308445: SAFE → SAFE. SAFE  
+- AddPlatformIdToPieceMetadata1700522340280: SAFE → SAFE. SAFE  
+- MakeStripeCustomerIdNullable1700751925992: SAFE → SAFE. SAFE  
+- AddStateToOtp1701084418793: SAFE → SAFE. SAFE  
+- AddPartialUniqueIndexForEmailAndPlatformIdIsNull1701096458822: BROKEN → BROKEN. BROKEN  
+- MigrateEeUsersToOldestPlatform1701261357197: SAFE → SAFE. SAFE  
+- ModifyProjectMembersAndRemoveUserId1701647565290: SAFE → SAFE. SAFE  
+- AddApiKeys1701716639135: SAFE → SAFE. SAFE  
+- AddEmbeddingFeatureToPlatform1701794452891: SAFE → SAFE. SAFE  
+- AddPlatformIdToFile1701807681821: SAFE → SAFE. SAFE  
+- RemoveFlowInstance1702379794665: SAFE → SAFE. SAFE  
+- AddPlatformIdToFlowTemplates1703411318826: SAFE → SAFE. SAFE  
+- RenameAppNameToPieceName1703711596105: SAFE → SAFE. SAFE  
+- AddVerifiedAndChangeStatus1703769034497: LOSSY → LOSSY. LOSSY  
+- AddGitRepoMigrationPostgres1704503804056: SAFE → SAFE. SAFE  
+- AddGitSyncEnabledToPlatform1704636362533: SAFE → SAFE. SAFE  
+- AddAuthOptionsToPlatform1704667304953: SAFE → SAFE. SAFE  
+- AddEnableEmailAuthToPlatform1704797979825: SAFE → SAFE. SAFE  
+- RemoveUniqueonAppNameAppCredentials1705586178452: SAFE → SAFE. SAFE  
+- MakePlatformNotNullable1705969874745: SAFE → SAFE. SAFE  
+- AddTriggerTestStrategy1707087022764: UNTESTED → UNTESTED. Incomplete at up  
+- AddCategoriesToPieceMetadataPostgres1707231704973: SAFE → SAFE. SAFE  
+- AddAuditEvents1707614902283: SAFE → SAFE. SAFE  
+- CreateActivityTable1708515756040: SAFE → SAFE. SAFE  
+- AddUniqueStoreConstraint1708521505204: SAFE → SAFE. SAFE  
+- AddLengthLimitsToActivity1708529586342: SAFE → SAFE. SAFE  
+- AddProjectBilling1708811745694: SAFE → SAFE. SAFE  
+- AddShowActivityLogToPlatform1708861032399: SAFE → SAFE. SAFE  
+- AddPlatformToPostgres1709052740378: SAFE → SAFE. SAFE  
+- AddSlugToGitRepo1709151540095: SAFE → SAFE. SAFE  
+- AddUserEmailToReferral1709500213947: SAFE → SAFE. SAFE  
+- DropUnusedPlatformIndex1709500873378: SAFE → SAFE. SAFE  
+- SetNotNullOnPlatform1709505632771: SAFE → SAFE. SAFE  
+- AddPlatformForeignKeyToProjectPostgres1709566642531: SAFE → SAFE. SAFE  
+- MigrateWebhook1709581196563: SAFE → SAFE. SAFE  
+- MigrateWebhookTemplate1709581196564: SAFE → SAFE. SAFE  
+- SetFlowVersionUpdatedByToNullIfUserIsDeletedPostgres1709641016072: SAFE → SAFE. SAFE  
+- MoveGeneratedByFromSigningKeyToAuditEventPostgres1709669091258: SAFE → SAFE. SAFE  
+- AddMappingStateToGit1709753080714: SAFE → SAFE. SAFE  
+- AddAuthorsToPieces1710098373707: SAFE → SAFE. SAFE  
+- AddDeletedToProjectPostgres1710243591721: SAFE → SAFE. SAFE  
+- CascadeProjectDeleteAppCredentialsAndConnectionKey1710720610669: SAFE → SAFE. SAFE  
+- CascadeProjectDeleteToActivity1710720610670: SAFE → SAFE. SAFE  
+- AddBranchTypeToGit1711073772867: SAFE → SAFE. SAFE  
+- MigrateInputUiInfo1711411372480: SAFE → SAFE. SAFE  
+- AddProjectUsageColumnToPiece1711768296861: SAFE → SAFE. SAFE  
+- AddPieceTags1712107871405: SAFE → SAFE. SAFE  
+- PiecesProjectLimits1712279318440: SAFE → SAFE. SAFE  
+- RemoveUniqueEmailOnUser1713221809186: SAFE → SAFE. SAFE  
+- AddPlatformRoleToUser1713302610746: LOSSY → LOSSY. LOSSY  
+- AddUniqueNameToFolder1713643694049: SAFE → SAFE. SAFE  
+- AddFeaturesToPlatform1714145914415: SAFE → SAFE. SAFE  
+- UnifyEnterpriseWithCloud1714249840058: SAFE → SAFE. SAFE  
+- AddIssueEntityPostgres1714904516114: SAFE → SAFE. SAFE  
+- RemoveShowActivityLog1716105958530: LOSSY → LOSSY. LOSSY  
+- AddDurationForRuns1716725027424: SAFE → SAFE. SAFE  
+- AddAlertsEntityPostgres1716989780835: BROKEN → BROKEN. BROKEN  
+- AddPremiumPiecesColumnPostgres1717370717678: SAFE → SAFE. SAFE  
+- AddUserInvitation1717960689650: SAFE → SAFE. SAFE  
+- ModifyProjectMembers1717961669938: SAFE → SAFE. SAFE  
+- AddWorkerMachine1720101280025: SAFE → SAFE. SAFE  
+- MigrateAuditEventSchema1723489038729: SAFE → SAFE. SAFE  
+- ChangeEventRoutingConstraint1723549873495: SAFE → SAFE. SAFE  
+- AddAnalyticsToPlatform1725113652923: SAFE → SAFE. SAFE  
+- RemoveUniqueConstraintOnStepFile1725570317713: SAFE → SAFE. SAFE  
+- LogFileRelationWithFlowRun1725639666232: UNTESTED → UNTESTED. Incomplete at up  
+- AddLogsFileIdIndex1725699690971: SAFE → SAFE. SAFE  
+- SupportS3Files1726364421096: SAFE → SAFE. SAFE  
+- AddAiProviderTable1726445983043: SAFE → SAFE. SAFE  
+- AddAiTokensForProjectPlan1726446092010: SAFE → SAFE. SAFE  
+- AddUserSessionId1727130193726: SAFE → SAFE. SAFE  
+- RemovePremiumPieces1727865841722: BROKEN → BROKEN. BROKEN  
+- AddLicenseKeyIntoPlatform1728827704109: SAFE → SAFE. SAFE  
+- ChangeProjectUniqueConstraintToPartialIndex1729098769827: SAFE → SAFE. SAFE  
+- MigrateSMTPInPlatform1729602169179: LOSSY → LOSSY. LOSSY  
+- AddPinnedPieces1729776414647: SAFE → SAFE. SAFE  
+- AddConnectionOwner1730123432651: BROKEN → BROKEN. BROKEN  
+- AppConnectionsSetNull1730627612799: SAFE → SAFE. SAFE  
+- AddFlowSchemaVersion1730760434336: SAFE → SAFE. SAFE  
+- SwitchToRouter1731019013340: BROKEN → BROKEN. BROKEN  
+- StoreTriggerEventsInFile1731247581852: LOSSY → LOSSY. LOSSY  
+- CreateProjectRoleTable1731424289830: LOSSY → LOSSY. LOSSY  
+- MigrateConnectionNames1731428722977: DRIFT → DRIFT. DRIFT  
+- AddGlobalConnectionsAndRbacForPlatform1731532843905: DRIFT → DRIFT. DRIFT  
+- AddAuditLogIndicies1731711188507: SAFE → SAFE. SAFE  
+- AddIndiciesToRunAndTriggerData1732324567513: SAFE → SAFE. SAFE  
+- AddProjectRelationInUserInvitation1732790412900: LOSSY → LOSSY. LOSSY  
+- TablesProduct1734355488179: SAFE → SAFE. SAFE  
+- CreateProjectReleaseTable1734418823028: SAFE → SAFE. SAFE  
+- RemoveWorkerType1734439097357: BROKEN → BROKEN. BROKEN  
+- AddCopilotSettings1734479886363: SAFE → SAFE. SAFE  
+- FieldAndRecordAndCellProjectId1734969829406: UNTESTED → UNTESTED. Incomplete at up  
+- AddPlatformBilling1734971881345: SAFE → SAFE. SAFE  
+- AddCellUniqueIndex1735057498882: SAFE → SAFE. SAFE  
+- AddExternalIdForFlow1735262417593: SAFE → SAFE. SAFE  
+- AddEnvironmentsEnabled1735267452262: SAFE → SAFE. SAFE  
+- AddUserIdentity1735590074879: BROKEN → BROKEN. BROKEN  
+- RemoveUnusedProjectBillingFields1736607721367: SAFE → SAFE. SAFE  
+- RenameGitRepoPermission1736813103505: SAFE → SAFE. SAFE  
+- RestrictPieces1739546878775: SAFE → SAFE. SAFE  
+- ProjectIdNullableInTemplate1741357285896: SAFE → SAFE. SAFE  
+- CreateTableWebhooks1741669458075: DRIFT → DRIFT. DRIFT  
+- UpdateNotifyStatusOnEmbedding1741963410825: SAFE → SAFE. SAFE  
+- AddManualTaskTable1742304857701: SAFE → SAFE. SAFE  
+- AddManualTaskCommentTable1742305104390: SAFE → SAFE. SAFE  
+- AddDataColumnToFieldEntity1742395892304: SAFE → SAFE. SAFE  
+- ChangeManualTasksToTodo1742432827826: BROKEN → BROKEN. BROKEN  
+- ChangeManualTasksCommentsToTodoComments1742433144687: SAFE → SAFE. SAFE  
+- RenameApprovalUrlToResolveUrl1742991137557: SAFE → SAFE. SAFE  
+- AddMCP1743128816786: SAFE → SAFE. SAFE  
+- AddMetadataFields1743780156664: SAFE → SAFE. SAFE  
+- AddLastChangelogDismissed1744053592923: SAFE → SAFE. SAFE  
+- AddRecordIndexForTableIdAndProjectIdAndRecordId1744187975994: SAFE → SAFE. SAFE  
+- AddMetadataFieldToFlowTemplates1744780800000: UNTESTED → UNTESTED. Incomplete at skip  
+- AddMcpPiece1744822233873: BROKEN → BROKEN. BROKEN  
+- RenameTodoPostiveVariantName1745272231418: UNTESTED → UNTESTED. Incomplete at up  
+- AddConnectionIdsToFlowVersion1745530653784: UNTESTED → UNTESTED. Incomplete at up  
+- AddExternalIdForTablesAndFields1746356907629: SAFE → SAFE. SAFE  
+- MakeExternalIdNotNullable1746531094548: SAFE → SAFE. SAFE  
+- ChangeMcpPieceForeignKey1746543299109: SAFE → SAFE. SAFE  
+- AddI18nColumnToPieceMetadata1746714836833: SAFE → SAFE. SAFE  
+- AddHandshakeConfigurationToFlow1746848208563: SAFE → SAFE. SAFE  
+- AddOrderToFolder1747095861746: SAFE → SAFE. SAFE  
+- ChangeExternalIdsForTables1747346473001: LOSSY → LOSSY. LOSSY  
+- RenameProjectBillingToPlatformPLan1747819919988: BROKEN → BROKEN. BROKEN  
+- AddLimitsOnPlatformPlan1747921788059: SAFE → SAFE. SAFE  
+- UpgradePieceVersionsToLatest1748253670449: SAFE → SAFE. SAFE  
+- AddMcpToolEntity1748352614033: BROKEN → BROKEN. BROKEN  
+- AddMcpRunEntity1748358415599: SAFE → SAFE. SAFE  
+- AddAgentsModule1748456786940: SAFE → SAFE. SAFE  
+- AddTodoActivity1748525529096: SAFE → SAFE. SAFE  
+- AddPlanNameOnPlatformPlan1748549003744: SAFE → SAFE. SAFE  
+- AddCreatedByUserIdInTodo1748565250553: SAFE → SAFE. SAFE  
+- AddTodoEnvironment1748573003639: SAFE → SAFE. SAFE  
+- DeprecateApproval1748648340742: SAFE → SAFE. SAFE  
+- AIProviderRedactorPostgres1748871900624: UNTESTED → UNTESTED. Incomplete at up  
+- MigrateMcpFlowsToBeTools1748996336492: SAFE → SAFE. SAFE  
+- AddMcpToolFlowCascadeDelete1749128866314: SAFE → SAFE. SAFE  
+- AddAgents1749405724276: UNTESTED → UNTESTED. Incomplete at up  
+- RemoveDefaultLocaleFromPlatform1749733527371: LOSSY → LOSSY. LOSSY  
+- AddAgentOutput1749859119064: UNTESTED → UNTESTED. Incomplete at up  
+- AddAgentsLimitToPlatformPlan1749917984363: SAFE → SAFE. SAFE  
+- AddStepToIssuesTable1750017637712: LOSSY → LOSSY. LOSSY  
+- MakeStepNameOptional1750025401754: SAFE → SAFE. SAFE  
+- AIUsagePostgres1750090291551: SAFE → SAFE. SAFE  
+- RemoveUniqueOnFlow1750093037011: SAFE → SAFE. SAFE  
+- ChangeTodoActivityContentFormat1750354589729: LOSSY → LOSSY. LOSSY  
+- RevertDescriptionTodoNaming1750389164014: SAFE → SAFE. SAFE  
+- RegenerateIssuesTable1750392148590: SAFE → SAFE. SAFE  
+- AddPlatformIdToAiUsage1750526457504: SAFE → SAFE. SAFE  
+- AddBillingCycleDates1750704192423: SAFE → SAFE. SAFE  
+- RemoveProjectIdFromIndex1750712746125: SAFE → SAFE. SAFE  
+- ReplaceTasksLimitWithIncludedTasks1750720173459: SAFE → SAFE. SAFE  
+- RenameIncludedTasksToTasksLimit1750722071472: SAFE → SAFE. SAFE  
+- AddPaymentMethodToPlatformPlan1751021111433: SAFE → SAFE. SAFE  
+- RevertTodoActivties1751217652277: LOSSY → LOSSY. LOSSY  
+- AddAgentsEnabledToPlatformPlan1751309258332: SAFE → SAFE. SAFE  
+- AddTrialFlagInPlatform1751394161203: SAFE → SAFE. SAFE  
+- UpdateAiCredits1751404517528: SAFE → SAFE. SAFE  
+- AddAiOverageState1751466404493: SAFE → SAFE. SAFE  
+- RemoveTerminationReason1751728035816: LOSSY → LOSSY. LOSSY  
+- AddLockedColumnToProjectPlan1751878623268: SAFE → SAFE. SAFE  
+- AddFlowVersionToIssue1751927222122: LOSSY → LOSSY. LOSSY  
+- AddMcpsEnabled1751989232042: SAFE → SAFE. SAFE  
+- SplitUpPieceMetadataIntoTools1752004202722: UNTESTED → UNTESTED. Incomplete at up  
+- AddIndexForSchemaVersionInFlowVersion1752151941009: SAFE → SAFE. SAFE  
+- AddCreatedToFlowVersionFlowIdIdxPostgres1752511716028: SAFE → SAFE. SAFE  
+- AddAgentRunsEntityPostgres1752583341290: SAFE → SAFE. SAFE  
+- AddPlatformAnalyticsReportEntity1753091760355: SAFE → SAFE. SAFE  
+- AddAgentIdToTable1753315220453: SAFE → SAFE. SAFE  
+- MakeTriggerNullable1753366163403: LOSSY → LOSSY. LOSSY  
+- AddIndexForAgentTable1753400133786: SAFE → SAFE. SAFE  
+- AddAIUsageMetadatapostgres1753624069238: SAFE → SAFE. SAFE  
+- AddExternalIdToAgentId1753641361099: SAFE → SAFE. SAFE  
+- AddParentRunIdToFlowRun1753699877817: SAFE → SAFE. SAFE  
+- AddCascadeOnAgents1753727379513: SAFE → SAFE. SAFE  
+- AddExternalIdToMCPPostgres1753787093467: SAFE → SAFE. SAFE  
+- AddExternalidToMCPToolPostgres1754214833292: SAFE → SAFE. SAFE  
+- AddStepNameToTestInFlowRunEntity1754330492027: SAFE → SAFE. SAFE  
+- AddTriggerSource1754478770608: LOSSY → LOSSY. LOSSY  
+- AddJobIdToTriggerRun1754510611628: LOSSY → LOSSY. LOSSY  
+- AddBillingCycle1754559781173: SAFE → SAFE. SAFE  
+- EligibileForTrial1754852385518: SAFE → SAFE. SAFE  
+- RemoveAgentTestPrompt1754863565929: BROKEN → BROKEN. BROKEN  
+- RemoveAgentRelationToTables1755954192258: LOSSY → LOSSY. LOSSY  
+- AddIndexToIssues1756775080449: SAFE → SAFE. SAFE  
+- AddTriggerNameToTriggerSource1757018269905: UNTESTED → UNTESTED. Incomplete at up  
+- AddFlowIndexToTriggerSource1757555419075: SAFE → SAFE. SAFE  
+- AddIndexOnTriggerRun1757557714045: LOSSY → LOSSY. LOSSY  
+- DeleteHandshakeFromTriggerSource1758108135968: LOSSY → LOSSY. LOSSY  
+- AddIndexForAppEvents1759392852559: SAFE → SAFE. SAFE  
+- RemoveFlowRunDisplayName1759772332795: BROKEN → BROKEN. BROKEN  
+- AddFlowVersionBackupFile1759964470862: SAFE → SAFE. SAFE  
+- AddRunFlowVersionIdForForeignKeyPostgres1760346454506: SAFE → SAFE. SAFE  
+- RestrictOnDeleteProjectForFlow1760376319952: UNTESTED → UNTESTED. Incomplete at up  
+- RemoveAgentidFromMcpEntity1760452015041: LOSSY → LOSSY. LOSSY  
+- RemoveAgentLimitFromPlatfromPlanEntity1760607967671: SAFE → SAFE. SAFE  
+- RemoveTriggerRunEntity1760993216501: LOSSY → LOSSY. LOSSY  
+- AddDedicatedWorkersToPlatformPlanPostgres1760998784106: SAFE → SAFE. SAFE  
+- RemoveProjectNotifyStatus1761056570728: LOSSY → LOSSY. LOSSY  
+- DeprecateCopilot1761221158764: LOSSY → LOSSY. LOSSY  
+- AddMaximumConcurrentJobsPerProject1761245180906: SAFE → SAFE. SAFE  
+- RemoveTasksAndTasksLimit1761570485475: LOSSY → LOSSY. LOSSY  
+- RemoveEligibleForTrial1761588441492: SAFE → SAFE. SAFE  
+- AddRunUsageForPlatformAnalyticsReport1761668284685: SAFE → SAFE. SAFE  
+- RemoveUserSeatsLimitColumn1761762177701: SAFE → SAFE. SAFE  
+- DeleteLastChangelogDismissedAt1762018344394: BROKEN → BROKEN. BROKEN  
+- RemoveMcpAndTablesLimitsAndBillingCycles1762103191643: SAFE → SAFE. SAFE  
+- RemoveProjectIdFromPieceMetadata1762358403172: LOSSY → LOSSY. LOSSY  
+- RemoveUnusedPaymentMethodColoumn1762709208569: SAFE → SAFE. SAFE  
+- AddFailedStepAndDurationToRunPostgres1762886424449: LOSSY → LOSSY. LOSSY  
+- AddIconToProject1763377380235: SAFE → SAFE. SAFE  
+- RemoveDurationAndAddArchivedAtIdxPostgres1763378445659: LOSSY → LOSSY. LOSSY  
+- AddLastUsedAtToApiKey1763378445660: SAFE → SAFE. SAFE  
+- AddProjectType1763644863137: BROKEN → BROKEN. BROKEN  
+- AddFlowOperationStatusField1764079041445: SAFE → SAFE. SAFE  
+- RenameManageProjectsToTeamProjectLimits1764100884963: SAFE → SAFE. SAFE  
+- AddMcpServer1764606838149: SAFE → SAFE. SAFE  
+- CreateTemplateTable1764777773932: BROKEN → BROKEN. BROKEN  
+- AddPieceVersionToAppConnection1764841091811: SAFE → SAFE. SAFE  
+- DropProjectIdFromPieceMetadata1764866386989: LOSSY → LOSSY. LOSSY  
+- UnifyCommunityWithEnterprise1764867709704: UNTESTED → UNTESTED. Incomplete at up  
+- RemovePlatformSMTP1764945141702: LOSSY → LOSSY. LOSSY  
+- AddPersonalProjectsForAllUsers1765107860778: UNTESTED → UNTESTED. Incomplete at up  
+- AddOpenRouterKeyToPlatformPlan1765109187883: LOSSY → LOSSY. LOSSY  
+- MigrateSqliteToPglite1765308234291: SAFE → SAFE. SAFE  
+- AddLastActiveToUser1765325909187: SAFE → SAFE. SAFE  
+- AddStepsExecutedAndAICreditsToFlowRun1765461560795: BROKEN → BROKEN. BROKEN  
+- ChangeTeamsToPersonalInCommunity1765709274266: LOSSY → LOSSY. LOSSY  
+- AddMinutesSavedToFlowForAnalytics1765732721451: BROKEN → BROKEN. BROKEN  
+- AddDisplayNameToAiProviders1765757655723: SAFE → SAFE. SAFE  
+- AddTemplateStatus1765894492098: SAFE → SAFE. SAFE  
+- MigrateOldTemplatesToNewSchema1765993826655: LOSSY → LOSSY. LOSSY  
+- DropLegacyTables1766015156683: BROKEN → BROKEN. BROKEN  
+- RecreateMcpToolTable1766072572000: BROKEN → BROKEN. BROKEN  
+- RemoveOpenRounterKeysFromPlatformPlan1766094015801: LOSSY → LOSSY. LOSSY  
+- AddPlatformAiCreditsPaymentTable1766186963979: LOSSY → LOSSY. LOSSY  
+- AddAuthConfigInAiProviders1766328841463: LOSSY → LOSSY. LOSSY  
+- PlatformIdAndProviderUnique1766375959255: SAFE → SAFE. SAFE  
+- AddMaxAutoTopUpCreditsMonthlyToPlatformPlan1767016169819: SAFE → SAFE. SAFE  
+- AnalyticsAndOwnerToFlowId1767127482383: LOSSY → LOSSY. LOSSY  
+- AddBadges1767141831647: SAFE → SAFE. SAFE  
+- AddFlowOwnerIndex1767610587266: LOSSY → LOSSY. LOSSY  
+- MigrateOldTemplateCategoriesToDynamicOne1767624311536: SAFE → SAFE. SAFE  
+- AddTriggeredBy1767697998391: SAFE → SAFE. SAFE  
+- UpdateCacheStructure1767904545112: LOSSY → LOSSY. LOSSY  
+- AddOutdatedToReport1767994436597: LOSSY → LOSSY. LOSSY  
+- AddNotesToFlowVersion1768130030028: SAFE → SAFE. SAFE  
+- AddTablesIntoTemplateEntity1768306510367: SAFE → SAFE. SAFE  
+- AddImageToUser1768502658760: SAFE → SAFE. SAFE  
+- RemoveUsageCountFromTemplates1768738475196: LOSSY → LOSSY. LOSSY  
+- AddTemplateIdToFlowEntity1768829135202: SAFE → SAFE. SAFE  
+- AddEventStreaming1769084311004: BROKEN → BROKEN. BROKEN  
+- RemoveOperatorRole1769613456917: LOSSY → LOSSY. LOSSY  
+- AddFolderColumnToTable1769638834372: SAFE → SAFE. SAFE  
+- AddTableFolderForeignKey1769638834373: LOSSY → LOSSY. LOSSY  
+- AddScimEnabled1769720000000: SAFE → SAFE. SAFE  
+- AddSecretManagersEntity1770717998442: SAFE → SAFE. SAFE  
+- AddSecretManagersFlag1771167183104: SAFE → SAFE. SAFE  
+- AddSecretManagerConnectionEntity1772000000000: SAFE → SAFE. SAFE  
+- AddPreSelectForNewProjectsToAppConnection1772027509095: SAFE → SAFE. SAFE  
+- AddEnabledToolsToMcpServer1772027509096: SAFE → SAFE. SAFE  
+- AddFlowProjectIdStatusIndex1772027509097: SAFE → SAFE. SAFE  
+- AddPgVectorExtension1773627989514: SAFE → SAFE. SAFE  
+- AddKnowledgeBaseChunkTable1773627989515: SAFE → SAFE. SAFE  
+- AddProjectPlatformIdIndex1773930744000: SAFE → SAFE. SAFE  
+- ReAddAgentsEnabledToPlatformPlan1774000000000: SAFE → SAFE. SAFE  
+- AddMissingCascadeDeleteIndices1774100000000: SAFE → SAFE. SAFE  
+- AddUserIdentityIdIndex1774400000000: SAFE → SAFE. SAFE  
+- AddUserFkIndices1774449358000: SAFE → SAFE. SAFE  
+- AddMcpOAuthTables1774500000000: SAFE → SAFE. SAFE  
+- AddCanaryToPlatformPlan1774600000000: SAFE → SAFE. SAFE  
+- MergeCanaryAndDedicatedWorkersIntoWorkerGroupId1775656136000: SAFE → SAFE. SAFE  
+- AddAiProvidersEnabledToPlatformPlan1775728983000: SAFE → SAFE. SAFE  
+- AddWaitpointTable1775747638323: SAFE → SAFE. SAFE  
+- AddConcurrencyPoolTable1775800000000: SAFE → SAFE. SAFE  
+- AddDefaultToAiProvidersEnabled1776000000000: SAFE → SAFE. SAFE  
+- AddChatTables1776200000000: SAFE → SAFE. SAFE  
+- DropWaitpointTimeoutSeconds1776342514732: LOSSY → LOSSY. LOSSY  
+- AddMcpServerTokenIndex1776400000000: SAFE → SAFE. SAFE  
+- AddRunStatusCoverIndex1777370308000: SAFE → SAFE. SAFE  
+- AddLastLoggedInPlatformIdToUserIdentity1777491000474: SAFE → SAFE. SAFE  
+- AddUiMessagesToChatConversation1778983371000: SAFE → SAFE. SAFE  
+- AddStatusToChatConversation1779500000000: SAFE → SAFE. SAFE  
+- AddThemeColorsToPlatform1781206955649: SAFE → SAFE. SAFE  
+- DropChatTokenColumns1782000000000: SAFE → SAFE. SAFE  
+- AddUserSandboxTable1784000000000: SAFE → SAFE. SAFE  
+- ReplacesSandboxWithVercelAiSdk1785000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_conversation","beforeCount":1,"afterCount":1,"before":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,seed_5_sandboxSessionId,IDLE,seed_6_summary,seed_7_title,\"{\\\"rehearsal\\\": 8}\",\"2001-02-03 04:05:06+00\",seed_3_id}","after":"{\"2001-02-03 04:05:06+00\",seed_2_id,seed_3_modelName,seed_6_id,NULL,IDLE,N up() destroyed all rows in sandbox_events, sandbox_sessions and user_sandbox, plus the original chat_conversation.sandboxSessionId and summary values. The rehearsal confirms one lost row per table and both conversation values lost. 
+- AddChatCompactionColumns1786000000000: SAFE → SAFE. SAFE  
+- AddEmbedSubdomainTable1787000000000: SAFE → SAFE. SAFE  
+- MakeChatConversationPlatformWide1787000000000: LOSSY → LOSSY. LOSSY  
+- AddSsoDomainVerification1787100000000: SAFE → SAFE. SAFE  
+- AddProjectIdsGinIndexToAppConnection1787200000000: SAFE → SAFE. SAFE  
+- AddPlatformMcpServer1788000000000: SAFE → SAFE. SAFE  
+- MakeMcpOAuthProjectIdNullable1789000000000: SAFE → SAFE. SAFE  
+- RemoveMcpServerStatus1790000000000: LOSSY → LOSSY. LOSSY  
+- RenameEnabledToolsToDisabledTools1791000000000: UNTESTED → UNTESTED. Incomplete at up  
+- AddTriggerSourceFlowVersionIdIndex1792000000000: SAFE → SAFE. SAFE  
+- AddVariableTable1793000000000: SAFE → SAFE. SAFE  
+- AddCreatedByToFlow1794000000000: SAFE → SAFE. SAFE  
+- AddDataManipulationEnabledToPlatformPlan1794000000000: SAFE → SAFE. SAFE  
+- AddExternalIdToFolder1795000000000: SAFE → SAFE. SAFE  
+- AddPieceSelectorConfigToPlatform1796000000000: SAFE → SAFE. SAFE  
+- AddWorkerGroupsEnabledToPlatformPlan1797000000000: SAFE → SAFE. SAFE  
+- AddAiToolConfigTable1797000000000: SAFE → SAFE. SAFE  
+- AddWorkerGroupIdToProject1798000000000: SAFE → SAFE. SAFE  
+- AddChatConversationActiveRunId1798000000000: SAFE → SAFE. SAFE  
+- AddChatRolloutUserTable1799000000000: SAFE → SAFE. SAFE  
+- AddTimelineToFlowRun1800000000000: SAFE → SAFE. SAFE  
+- AddToolSearchIndexTable1801000000000: SAFE → SAFE. SAFE  
+- AddChatRolloutFreeCreditGrant1802000000000: SAFE → SAFE. SAFE  
+- DropDataManipulationEnabledFromPlatformPlan1803000000000: LOSSY → LOSSY. LOSSY  
+- DropBadges1804000000000: LOSSY → LOSSY. LOSSY  
+- AddConnectionIdsGinIndexToFlowVersion1806000000000: SAFE → SAFE. SAFE  
+- CreatePieceSetTable1807000000000: SAFE → SAFE. SAFE  
+- AddProjectPieceSetIdIndex1808000000000: SAFE → SAFE. SAFE  
+- DropPlatformPieceFilters1809000000000: LOSSY → LOSSY. LOSSY  
+- AddChatConversationStreamingUpdatedIndex1810000000000: SAFE → SAFE. SAFE  
+- AddNotifyFlowOwnerOnFailureToProject1811000000000: SAFE → SAFE. SAFE  
+- AddDeprecatedToPieceMetadata1811000000000: SAFE → SAFE. SAFE  
+- AddProjectExecutionDataRetentionDays1812000000000: SAFE → SAFE. SAFE  
+- AddActiveFlowsLimitToProjectPlan1814000000000: SAFE → SAFE. SAFE  
+- AddSampleDataFlowIdIndexToFile1815000000000: SAFE → SAFE. SAFE  
+- AddTeamsBotInstallation1816000000000: SAFE → SAFE. SAFE  
+- AddUserChatMemory1817000000000: SAFE → SAFE. SAFE  
+- AddCellCascadeIndices1818000000000: SAFE → SAFE. SAFE  
+- AddAutumnBillingColumnsToPlatformPlan1818000000000: SAFE → SAFE. SAFE  
+- AddFieldPosition1818000000000: SAFE → SAFE. SAFE  
+- DropPieceTags1819000000000: LOSSY → LOSSY. LOSSY  
+- AddAgentConversationSource1819000000000: SAFE → SAFE. SAFE  
+- AddAuditEventPlatformIdCreatedIdIndex1820000000000: SAFE → SAFE. SAFE  
+- AddAgentConversationFlowStepRetentionIndex1821000000000: SAFE → SAFE. SAFE  
+- AddWaitpointSignals1821000000000: SAFE → SAFE. SAFE  
+- RenameChatTablesToAgent1822000000000: SAFE → SAFE. SAFE  
+- AddRenamedChatTableCompatViews1823000000000: SAFE → SAFE. SAFE  
+- AddAttemptsToOtp1824000000000: SAFE → SAFE. SAFE  
+- AddAgentTable1825000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.agent","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",seed_2_description,seed_3_displayName,seed_4_externalId,seed_5_id,106,seed_7_mcpId,\"{\\\"rehearsal\\\": 8}\",seed_9_outputType,seed_8_id,seed_11_profilePictureUrl,seed_7_id,seed_13_systemPrompt,\"2001-02-03 04:05:06+00\"}","after":null},{"name":"public.age up dropped both legacy tables with CASCADE, destroying their original agent records and run history. The rehearsal confirms one lost row in each table. Their values cannot be recovered from the replacement schema. 
+- AddAgentIdToAgentConversation1826000000000: SAFE → SAFE. SAFE  
+- AddVersionToOtp1827000000000: SAFE → SAFE. SAFE  
+- DropChatbot1828000000000: LOSSY → LOSSY. LOSSY  
+- AddFilePlatformIdIndex1829000000000: SAFE → SAFE. SAFE  
+- AddAiProviderScopes1830000000000: SAFE → SAFE. SAFE  
+- AddChatPersonalization1831000000000: SAFE → SAFE. SAFE  
+- BackfillChatPersonalizationForExistingUsers1832000000000: SAFE → SAFE. SAFE  
+- ClearRoleFromCompanyPersonalization1833000000000: SAFE → SAFE. SAFE  
+- AddAutoCreatePersonalProjectsToPlatform1834000000000: SAFE → SAFE. SAFE  
+- WidenMcpOAuthState1835000000000: SAFE → SAFE. SAFE  
+- DropTeamsBotInstallation1836000000000: LOSSY → LOSSY. LOSSY  
+- AddAiProviderStatus1837000000000: SAFE → SAFE. SAFE  
+- AddMcpOAuthTokenLastUsedAndClientKey1838000000000: SAFE → SAFE. SAFE  
+- AddFlowProjectIdExternalIdUniqueIndex1839000000000: SAFE → SAFE. SAFE  
+- AddFlowApprovalWorkflow1840000000000: SAFE → SAFE. SAFE  
+- AddPlatformConfiguration1841000000000: SAFE → SAFE. SAFE  
+- AddAgentRunsIndex1842000000000: SAFE → SAFE. SAFE  
+- AddAgentConversationFlowRunId1843000000000: SAFE → SAFE. SAFE  
+- AddMcpActivity1844000000000: SAFE → SAFE. SAFE  
+- AddMaxBarrierSignalsToPlatformConfiguration1845000000000: SAFE → SAFE. SAFE  
+- NullOrphanFolderReferences1846000000000: SAFE → SAFE. SAFE  
+- IndexWaitpointLookups1847000000000: SAFE → SAFE. SAFE  
+- AddAgentConversationAiCredits1850000000000: SAFE → SAFE. SAFE  
+- AddMcpOAuthCodeNonce1851000000000: SAFE → SAFE. SAFE  
+- UniqueProjectRoleNamePerPlatform1852000000000: SAFE → SAFE. SAFE  
+- FlowExternalIdUniqueIgnoresDeleting1855000000000: SAFE → SAFE. SAFE  
+- AddFlowTombstoneIndex1856000000000: SAFE → SAFE. SAFE  
+- AddWaitpointDeadLetteredAt1857000000000: SAFE → SAFE. SAFE  
+- AddAgentFolderId1858000000000: SAFE → SAFE. SAFE  
+- AddPlatformModelTier1859000000000: SAFE → SAFE. SAFE  
+- AddPieceSetRequiredActions1860000000000: SAFE → SAFE. SAFE  
+- AddEventDestinationEnabledAndFormat1862000000000: SAFE → SAFE. SAFE  
+- AddEventDestinationHeaders1863000000000: SAFE → SAFE. SAFE  
+- AddWorkerGroupIdToFlow1864000000000: SAFE → SAFE. SAFE  
+- AddPlatformTierFastAndConversationTier1864000000000: SAFE → SAFE. SAFE  
+- AddAuditLogRetentionDaysToPlatform1865000000000: SAFE → SAFE. SAFE  
+- AddAiSpecificModelsVisibleToPlatformConfiguration1866000000000: SAFE → SAFE. SAFE  
+- AddAgentTask1867000000000: SAFE → SAFE. SAFE  
+- AddProviderConfigIdToAgentConversation1868000000000: SAFE → SAFE. SAFE  
+- DropChatRolloutUserTable1870000000000: BROKEN → exhausted. [{"verdict":"LOSSY","changed":{"schema":[],"data":[{"name":"public.chat_rollout_user","beforeCount":1,"afterCount":0,"before":"{\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",\"2001-02-03 04:05:06+00\",seed_4_id,\"2001-02-03 04:05:06+00\",seed_9_id,\"2001-02-03 04:05:06+00\",seed_3_id}","after":null}]}},{"verdict":"SAFE","changed":{"schema":[],"data":[]}}] up destroyed the table and all its rows, including one observed seeded row. No retained copy is shown. 
+- AddBarrierChildAttribution1871000000000: SAFE → SAFE. SAFE  
+- AddPieceTranslationTable1873000000000: SAFE → SAFE. SAFE  
+- AddDefaultChatModelToPlatformConfiguration1875000000000: SAFE → SAFE. SAFE  
+- AddAgentConversationWaitpointId1876000000000: SAFE → SAFE. SAFE  
+- AddIsDefaultToProject1877000000000: SAFE → SAFE. SAFE  
+- AddAiUsageTables1878000000000: SAFE → SAFE. SAFE  
+- AddReplaceAppConnectionPermission1879000000000: SAFE → SAFE. SAFE  
+- AddImportNudgeShownAtToUserMemory1880000000000: SAFE → SAFE. SAFE  
+- ClearAiUsageCopiedFromSharedCustomers1881000000000: LOSSY → LOSSY. LOSSY  
+- AddCustomPiecesEnabledToPlatformPlan1882000000000: SAFE → SAFE. SAFE  
+- AddEmailDomainAndSsoProviderTables1883000000000: SAFE → SAFE. SAFE  
+- BackfillEmailDomainFromPlatform1884000000000: UNTESTED → UNTESTED. Incomplete at up  
+- AddMultipleEmailDomainsEnabledToPlatformPlan1885000000000: SAFE → SAFE. SAFE  
+- TurnOffPlatformAdminWriteForMcpClients1886000000000: SAFE → SAFE. SAFE  
+- BackfillSsoProviderFromPlatform1887000000000: SAFE → SAFE. SAFE  
+- AddEmbeddedWithToKnowledgeBaseChunk1888000000000: SAFE → SAFE. SAFE  
